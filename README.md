@@ -3,7 +3,13 @@
 
 A scavenger hunt through real New Orleans murders.
 
+### Home page
+
+Open `index.html` in a browser. Styles are in `styles.css`, and `clues.js` checks the answers to the two clues.
+
 ### Home page mockups
+
+The home page is built from the third one.
 
 Open any of these in a browser. They are plain HTML with no build step.
 

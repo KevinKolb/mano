@@ -1,0 +1,98 @@
+:root {
+  --absinthe: #c9de4f;
+  --pale: #eef5c8;
+  --ink: #10160e;
+  --gutter: clamp(16px, 4vw, 56px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--absinthe);
+  color: var(--ink);
+  font: 17px/1.5 "Schibsted Grotesk", Arial, sans-serif;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 900; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(36px, 4.4vw, 56px); }
+p { margin: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Header and footer */
+.site-header, .site-footer {
+  display: flex; flex-wrap: wrap; gap: 6px 32px;
+  align-items: center; justify-content: space-between;
+  padding: 16px var(--gutter);
+}
+.brand { font-weight: 900; font-size: 21px; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-weight: 600; }
+nav a { padding: 10px 0; }
+.site-footer { background: var(--ink); color: #fff; padding-block: 28px; font-size: 15px; }
+
+/* Buttons */
+.button {
+  display: inline-block; border: 0; padding: 14px 26px;
+  background: var(--ink); color: #fff;
+  font: inherit; font-weight: 900; text-decoration: none; cursor: pointer;
+}
+.button:hover { background: #2f3b29; }
+
+/* Clue one */
+.split {
+  display: grid; gap: 32px 56px; align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+}
+.hero { padding: 12px var(--gutter) 0; }
+.door { width: 100%; max-width: 560px; justify-self: center; align-self: end; }
+@media (max-width: 600px) { .door { max-width: 260px; } }
+.hero-text { display: grid; gap: 20px; padding-bottom: 40px; }
+h1 { font-size: clamp(44px, 6.2vw, 80px); }
+.lede { font-size: 19px; max-width: 33em; }
+
+fieldset { border: 0; margin: 0; padding: 0; }
+legend { padding: 0 0 10px; font-weight: 600; }
+.choices { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+.choices button {
+  min-height: 52px; padding: 14px 16px; border: 0;
+  background: #fff; color: var(--ink);
+  font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+}
+.choices button:hover { background: var(--pale); }
+.choices button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.result { min-height: 112px; padding-top: 16px; }
+.result .button { margin-top: 12px; }
+
+/* Clue two */
+.dark { background: var(--ink); color: #fff; padding: 64px var(--gutter); }
+.points { display: grid; gap: 26px; }
+.points h3 { font-size: 22px; color: var(--absinthe); margin-bottom: 6px; }
+.phone { justify-self: center; width: min(330px, 100%); padding: 12px; border-radius: 44px; background: #2b3327; }
+.screen { display: grid; gap: 14px; padding: 26px 20px 20px; border-radius: 33px; background: #fff; color: var(--ink); }
+.screen h3 { font-size: 25px; }
+.screen img { width: 100%; height: 190px; object-fit: cover; object-position: 50% 30%; background: var(--absinthe); border-radius: 6px; }
+.screen .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.screen .choices button { background: var(--pale); text-align: center; font-weight: 900; }
+.screen .choices button:hover { background: var(--absinthe); }
+.screen .choices button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.screen legend { font-weight: 400; font-size: 16px; line-height: 1.4; }
+.screen .result { min-height: 118px; padding-top: 14px; font-size: 16px; }
+.stop { font-size: 14px; font-weight: 600; }
+
+/* Cases */
+.cases { background: #fff; padding: 64px var(--gutter); }
+.cases h2 { margin-bottom: 24px; }
+.case {
+  display: grid; gap: 8px 40px; padding: 24px 0; border-top: 3px solid var(--ink);
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+.case h3 { font-size: 28px; }
+.case .where { font-weight: 600; }
+
+/* Closing band */
+.start { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 64px var(--gutter); }
+.start h2 { font-size: clamp(40px, 5.6vw, 72px); }
+.start p { max-width: 24em; font-size: 19px; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

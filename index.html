@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murder Atlas: New Orleans</title>
+<meta name="description" content="A scavenger hunt through real New Orleans murders. Solve a clue, get an address, go and find the next one.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#clue-1">Murder Atlas: New Orleans</a>
+  <nav aria-label="Main">
+    <a href="#clue-2">How it works</a>
+    <a href="#cases">Cases</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero split" id="clue-1">
+    <img class="door" src="img/door.webp" width="900" height="1200" alt="Engraving of an arched stone entrance with an iron gate and a carved door">
+    <div class="hero-text">
+      <h1>Whose door is this?</h1>
+      <p class="lede">Murder Atlas is a scavenger hunt through real New Orleans murders. Here’s your first clue. In the 1870s this was a girls’ school. In 1889 a writer called it the haunted house. The reason goes back to a kitchen fire in 1834.</p>
+      <form class="clue" data-answer="lalaurie">
+        <fieldset>
+          <legend>Pick an answer</legend>
+          <div class="choices">
+            <button type="button" value="lafitte" aria-pressed="false">Jean Lafitte</button>
+            <button type="button" value="ursulines" aria-pressed="false">The Ursuline nuns</button>
+            <button type="button" value="lalaurie" aria-pressed="false">Delphine LaLaurie</button>
+            <button type="button" value="hennessy" aria-pressed="false">Chief Hennessy</button>
+          </div>
+        </fieldset>
+        <div class="result" aria-live="polite"><p>Solve it and you have your first address.</p></div>
+        <template data-for="wrong"><p><strong>Not this door.</strong> Look at the date of the fire again, then try another name.</p></template>
+        <template data-for="right"><p><strong>Right. 1140 Royal Street.</strong> The fire exposed how LaLaurie tortured the people she enslaved. She fled to France and was never tried.</p><a class="button" href="#clue-2">Go to the next clue</a></template>
+      </form>
+    </div>
+  </section>
+
+  <section class="dark split" id="clue-2">
+    <div class="points">
+      <h2>Now do it standing in front of the real thing</h2>
+      <div><h3>One address at a time</h3><p>Your phone shows where to go next, and nothing past that.</p></div>
+      <div><h3>Clues you solve on the spot</h3><p>Count it, read it or find it from the sidewalk.</p></div>
+      <div><h3>Stuck? Take a hint</h3><p>Each one adds minutes to your team’s time.</p></div>
+    </div>
+    <div class="phone">
+      <form class="clue screen" data-answer="3">
+        <span class="stop">Sample stop</span>
+        <h3>Jackson Square</h3>
+        <img src="img/square.webp" width="640" height="471" alt="Engraving of the cathedral on Jackson Square, seen from one side">
+        <fieldset>
+          <legend>Stand facing the cathedral. How many spires can you count?</legend>
+          <div class="choices">
+            <button type="button" value="2" aria-pressed="false">2</button>
+            <button type="button" value="3" aria-pressed="false">3</button>
+            <button type="button" value="4" aria-pressed="false">4</button>
+          </div>
+        </fieldset>
+        <div class="result" aria-live="polite"><p>The engraving won’t show you all of it.</p></div>
+        <template data-for="wrong"><p><strong>Count again.</strong> The old engraving hides part of the front.</p></template>
+        <template data-for="right"><p><strong>Three it is.</strong> One tall, two short.</p><a class="button" href="#cases">See the cases</a></template>
+      </form>
+    </div>
+  </section>
+
+  <section class="cases" id="cases">
+    <h2>The cases</h2>
+    <article class="case"><h3>The house on Royal Street</h3><p>A fire, an angry crowd and an owner who got away.</p><p class="where">French Quarter, 1834</p></article>
+    <article class="case"><h3>Who shot the chief?</h3><p>Police chief David Hennessy, gunned down near his own front door.</p><p class="where">Girod Street, 1890</p></article>
+    <article class="case"><h3>The Axeman’s letter</h3><p>A killer who said he would spare any house with a jazz band.</p><p class="where">Uptown, 1918 and 1919</p></article>
+  </section>
+
+  <section class="start">
+    <h2>Get a team together</h2>
+    <p>The first hunt is being plotted now. Come back for the opening date.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>Murder Atlas: New Orleans</span>
+  <span>Stay on the sidewalk. These are real homes and businesses.</span>
+</footer>
+<script src="clues.js"></script>
+</body>
+</html>
