@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murder Atlas: New Orleans | First clue</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#c9de4f}
+a{color:inherit}a:hover{color:inherit;text-decoration-thickness:3px}
+a:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid #10160e;outline-offset:3px}
+h1,h2,h3{font-weight:900;margin:0;line-height:1.05;letter-spacing:-.02em}
+p,fieldset{margin:0}
+.opt{cursor:pointer}.opt:hover{background:#eef5c8 !important}
+.opt:has(input:checked){background:#10160e !important;color:#fff}
+.say>*{display:none}
+.quiz:not(:has(input:checked)) .s0,.quiz:has(#a1:checked) .no,.quiz:has(#a2:checked) .no,.quiz:has(#a4:checked) .no,.quiz:has(#a3:checked) .yes{display:block}
+</style>
+</head>
+<body>
+<div style="background: #c9de4f; color: #10160e; font: 17px/1.5 'Schibsted Grotesk', Arial, sans-serif; overflow-x: clip">
+<header style="padding: 16px clamp(16px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: center; justify-content: space-between">
+<span style="font-weight: 900; font-size: 21px">Murder Atlas: New Orleans</span>
+<nav style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-weight: 600">
+<a href="#how" style="padding: 10px 0">How it works</a>
+<a href="#cases" style="padding: 10px 0">Cases</a>
+<a href="#start" style="padding: 10px 0">Get a team together</a>
+</nav>
+</header>
+<main>
+<section style="padding: 12px clamp(16px, 4vw, 56px) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px 56px; align-items: center">
+<img src="img/door.webp" alt="Engraving of an arched stone entrance with an iron gate and a carved door" style="display: block; width: 100%; max-width: 560px; justify-self: center; align-self: end; mix-blend-mode: multiply">
+<div style="display: flex; flex-direction: column; gap: 20px; padding-bottom: 40px">
+<h1 style="font-size: clamp(44px, 6.2vw, 80px)">Whose door is this?</h1>
+<p style="font-size: 19px; max-width: 33em">Your first clue. In the 1870s this was a girls’ school. In 1889 a writer called it the haunted house. The reason goes back to a kitchen fire in 1834.</p>
+<form class="quiz" style="display: flex; flex-direction: column; gap: 16px">
+<fieldset style="border: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px">
+<legend style="font-weight: 600; padding: 0 0 10px">Pick an answer</legend>
+<label class="opt" style="background: #fff; padding: 14px 16px; display: flex; gap: 12px; align-items: center; font-weight: 600"><input type="radio" name="door" id="a1" style="width: 20px; height: 20px; accent-color: #c9de4f; flex: none">Jean Lafitte</label>
+<label class="opt" style="background: #fff; padding: 14px 16px; display: flex; gap: 12px; align-items: center; font-weight: 600"><input type="radio" name="door" id="a2" style="width: 20px; height: 20px; accent-color: #c9de4f; flex: none">The Ursuline nuns</label>
+<label class="opt" style="background: #fff; padding: 14px 16px; display: flex; gap: 12px; align-items: center; font-weight: 600"><input type="radio" name="door" id="a3" style="width: 20px; height: 20px; accent-color: #c9de4f; flex: none">Delphine LaLaurie</label>
+<label class="opt" style="background: #fff; padding: 14px 16px; display: flex; gap: 12px; align-items: center; font-weight: 600"><input type="radio" name="door" id="a4" style="width: 20px; height: 20px; accent-color: #c9de4f; flex: none">Chief Hennessy</label>
+</fieldset>
+<div class="say" aria-live="polite" style="min-height: 104px">
+<p class="s0">Solve it and you have your first address.</p>
+<p class="no"><strong>Not this door.</strong> Look at the date of the fire again, then try another name.</p>
+<div class="yes"><p><strong>Right. 1140 Royal Street.</strong> The fire exposed how LaLaurie tortured the people she enslaved. She fled to France and was never tried.</p><a href="#start" style="display: inline-block; margin-top: 12px; background: #10160e; color: #fff; text-decoration: none; font-weight: 900; padding: 13px 24px">Go to the next clue</a></div>
+</div>
+</form>
+</div>
+</section>
+<section id="how" style="background: #10160e; color: #fff; padding: 64px clamp(16px, 4vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 48px 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 26px">
+<h2 style="font-size: clamp(36px, 4.4vw, 56px)">Now do it standing in front of the real thing</h2>
+<div><h3 style="font-size: 22px; color: #c9de4f">One address at a time</h3><p style="margin-top: 6px">Your phone shows where to go next, and nothing past that.</p></div>
+<div><h3 style="font-size: 22px; color: #c9de4f">Clues you solve on the spot</h3><p style="margin-top: 6px">Count it, read it or find it from the sidewalk. A search engine won’t help.</p></div>
+<div><h3 style="font-size: 22px; color: #c9de4f">Stuck? Take a hint</h3><p style="margin-top: 6px">Each one adds minutes to your team’s time.</p></div>
+</div>
+<div style="justify-self: center; width: min(320px, 100%); background: #2b3327; border-radius: 44px; padding: 12px">
+<div style="background: #fff; color: #10160e; border-radius: 33px; padding: 26px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>Stop 2 of 5</span><span>24 min</span></div>
+<strong style="font-size: 25px; line-height: 1.1; font-weight: 900">Jackson Square</strong>
+<div style="height: 190px; background: #c9de4f; overflow: hidden; border-radius: 6px"><img src="img/square.webp" alt="Engraving of the cathedral on Jackson Square" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%"></div>
+<p style="font-size: 16px; line-height: 1.4">Stand facing the cathedral. How many spires can you count?</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><span style="background: #eef5c8; padding: 12px 0; text-align: center; font-weight: 900">2</span><span style="background: #eef5c8; padding: 12px 0; text-align: center; font-weight: 900">3</span><span style="background: #eef5c8; padding: 12px 0; text-align: center; font-weight: 900">4</span></div>
+<span style="background: #10160e; color: #fff; text-align: center; font-weight: 900; padding: 13px">Lock in answer</span>
+<span style="text-align: center; font-size: 15px; font-weight: 600">Hint, adds 5 min</span>
+</div>
+</div>
+</section>
+<section id="cases" style="background: #fff; padding: 64px clamp(16px, 4vw, 56px)">
+<h2 style="font-size: clamp(36px, 4.4vw, 56px); margin-bottom: 20px">Pick a case</h2>
+<div style="display: flex; flex-direction: column">
+<article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 8px 40px; padding: 24px 0; border-top: 3px solid #10160e"><h3 style="font-size: 28px">The house on Royal Street</h3><p>A fire, an angry crowd and an owner who got away. French Quarter, 1834.</p><a href="#start" style="font-weight: 900; padding: 8px 0">Play this case</a></article>
+<article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 8px 40px; padding: 24px 0; border-top: 3px solid #10160e"><h3 style="font-size: 28px">Who shot the chief?</h3><p>David Hennessy, gunned down near his Girod Street home. October 15, 1890.</p><a href="#start" style="font-weight: 900; padding: 8px 0">Play this case</a></article>
+<article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 8px 40px; padding: 24px 0; border-top: 3px solid #10160e"><h3 style="font-size: 28px">The Axeman’s letter</h3><p>A killer who said he would spare any house with a jazz band. Uptown, 1918 and 1919.</p><a href="#start" style="font-weight: 900; padding: 8px 0">Play this case</a></article>
+</div>
+</section>
+<section id="start" style="padding: 64px clamp(16px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+<h2 style="font-size: clamp(40px, 5.6vw, 72px); max-width: 11em">Get a team together</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><a href="#start" style="background: #10160e; color: #fff; text-decoration: none; font-weight: 900; padding: 16px 30px">Start hunting</a><span style="font-weight: 600">[PRICE] per team, [PLAY TIME]</span></div>
+</section>
+</main>
+<footer style="background: #10160e; color: #fff; padding: 28px clamp(16px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; font-size: 15px"><span>Murder Atlas: New Orleans</span><span>Stay on the sidewalk. These are real homes and businesses.</span></footer>
+</div>
+</body>
+</html>
