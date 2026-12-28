@@ -5,7 +5,11 @@ A scavenger hunt through real New Orleans murders.
 
 ### Home page
 
-Open `index.html` in a browser. Styles are in `styles.css`, and `clues.js` checks the answers to the two clues.
+Open `index.html` in a browser. Styles are in `styles.css`, and `clues.js` checks answers.
+
+### Clues
+
+`clue.html` shows one clue at a time in the same design, picked by number: `clue.html#2`. To add a clue, add an entry to `clue-data.js` with a tall engraving, a question and its answers.
 
 ### Home page mockups
 

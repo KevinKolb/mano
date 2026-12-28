@@ -15,7 +15,7 @@
 <header class="site-header">
   <a class="brand" href="#clue-1">Murder Atlas: New Orleans</a>
   <nav aria-label="Main">
-    <a href="#clue-2">How it works</a>
+    <a href="#how">How it works</a>
     <a href="#cases">Cases</a>
   </nav>
 </header>
@@ -38,35 +38,17 @@
         </fieldset>
         <div class="result" aria-live="polite"><p>Solve it and you have your first address.</p></div>
         <template data-for="wrong"><p><strong>Not this door.</strong> Look at the date of the fire again, then try another name.</p></template>
-        <template data-for="right"><p><strong>Right. 1140 Royal Street.</strong> The fire exposed how LaLaurie tortured the people she enslaved. She fled to France and was never tried.</p><a class="button" href="#clue-2">Go to the next clue</a></template>
+        <template data-for="right"><p><strong>Right. 1140 Royal Street.</strong> The fire exposed how LaLaurie tortured the people she enslaved. She fled to France and was never tried.</p><a class="button" href="clue.html#2">Go to the next clue</a></template>
       </form>
     </div>
   </section>
 
-  <section class="dark split" id="clue-2">
+  <section class="dark" id="how">
+    <h2>Now do it standing in front of the real thing</h2>
     <div class="points">
-      <h2>Now do it standing in front of the real thing</h2>
       <div><h3>One address at a time</h3><p>Your phone shows where to go next, and nothing past that.</p></div>
       <div><h3>Clues you solve on the spot</h3><p>Count it, read it or find it from the sidewalk.</p></div>
       <div><h3>Stuck? Take a hint</h3><p>Each one adds minutes to your team’s time.</p></div>
-    </div>
-    <div class="phone">
-      <form class="clue screen" data-answer="3">
-        <span class="stop">Sample stop</span>
-        <h3>Jackson Square</h3>
-        <img src="img/square.webp" width="640" height="471" alt="Engraving of the cathedral on Jackson Square, seen from one side">
-        <fieldset>
-          <legend>Stand facing the cathedral. How many spires can you count?</legend>
-          <div class="choices">
-            <button type="button" value="2" aria-pressed="false">2</button>
-            <button type="button" value="3" aria-pressed="false">3</button>
-            <button type="button" value="4" aria-pressed="false">4</button>
-          </div>
-        </fieldset>
-        <div class="result" aria-live="polite"><p>The engraving won’t show you all of it.</p></div>
-        <template data-for="wrong"><p><strong>Count again.</strong> The old engraving hides part of the front.</p></template>
-        <template data-for="right"><p><strong>Three it is.</strong> One tall, two short.</p><a class="button" href="#cases">See the cases</a></template>
-      </form>
     </div>
   </section>
 
