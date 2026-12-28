@@ -26,7 +26,9 @@ p { margin: 0; }
   align-items: center; justify-content: space-between;
   padding: 16px var(--gutter);
 }
-.progress { font-weight: 600; }
+.progress { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.progress button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+[hidden] { display: none !important; }
 .brand { font-weight: 900; font-size: 21px; text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-weight: 600; }
 nav a { padding: 10px 0; }
@@ -39,8 +41,11 @@ nav a { padding: 10px 0; }
   font: inherit; font-weight: 900; text-decoration: none; cursor: pointer;
 }
 .button:hover { background: #2f3b29; }
+.button.quiet { padding: 11px 23px; border: 3px solid var(--ink); background: none; color: var(--ink); }
+.button.quiet:hover { background: var(--ink); color: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Clue screen: used by the home page and by clue.html */
+/* Cover and clue screens: used by the home page and by clue.html */
 .split {
   display: grid; gap: 32px 56px; align-items: center;
   grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
@@ -63,8 +68,45 @@ legend { padding: 0 0 10px; font-weight: 600; }
 }
 .choices button:hover { background: var(--pale); }
 .choices button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.result { min-height: 112px; padding-top: 16px; }
-.result .button { margin-top: 12px; }
+.choices button.out { background: none; box-shadow: inset 0 0 0 2px var(--ink); text-decoration: line-through; cursor: default; }
+.result { display: grid; gap: 8px; }
+.result:empty { display: none; }
+.result .button { margin-top: 8px; justify-self: start; }
+.hero-text h1:focus { outline: none; }
+
+/* Briefing, case file and score */
+.briefing { display: grid; gap: 10px; justify-items: start; }
+.briefing label, .briefing legend { font-weight: 600; }
+.briefing fieldset { width: 100%; margin: 8px 0 12px; }
+#team { width: 100%; max-width: 420px; min-height: 52px; padding: 12px 16px; border: 0; background: #fff; color: var(--ink); font: inherit; }
+#team::placeholder { color: #5d6657; }
+.pick { display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 12px 16px; background: #fff; cursor: pointer; }
+.pick input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.paper .points h3 { margin: 0 0 6px; color: inherit; }
+.paper .evidence { max-width: 40em; margin: 0; padding-left: 24px; display: grid; gap: 10px; font-size: 19px; }
+.paper .evidence li::marker { font-weight: 900; }
+.paper .actions { margin-top: 28px; }
+.top { align-items: start; }
+.score { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px 28px; margin: 0; }
+.score dt { font-weight: 600; }
+.score dd { margin: 0; font-size: 26px; font-weight: 900; }
+
+/* Map */
+.map { display: block; width: 100%; max-width: 620px; justify-self: center; font-family: inherit; }
+.map path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.street-edge { stroke: var(--ink); stroke-width: 40; }
+.street { stroke: var(--pale); stroke-width: 33; }
+.street-edge.wide { stroke-width: 72; }
+.street.wide { stroke-width: 65; }
+.map .square { fill: var(--ink); }
+.walk { stroke: var(--ink); stroke-width: 19; }
+.walk.next { stroke-dasharray: 2 32; stroke-width: 21; }
+.street-name { font-size: 44px; font-weight: 600; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--absinthe); stroke-width: 12px; stroke-linejoin: round; }
+.paper .street-name { stroke: #fff; }
+.pin circle { fill: var(--ink); stroke: var(--absinthe); stroke-width: 6; }
+.pin text { font-size: 48px; font-weight: 900; text-anchor: middle; fill: #fff; }
+.pin.here circle { fill: #fff; stroke: var(--ink); stroke-width: 14; }
+.pin.here text { fill: var(--ink); }
 
 /* How it works */
 .dark { background: var(--ink); color: #fff; padding: 64px var(--gutter); }
@@ -82,8 +124,12 @@ legend { padding: 0 0 10px; font-weight: 600; }
 .case h3 { font-size: 28px; }
 .case .where { font-weight: 600; }
 
+/* Map on the home page */
+.map-band { padding: 64px var(--gutter); }
+.map-band .hero-text { padding: 0; }
+
 /* Closing band */
-.start { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 64px var(--gutter); }
+.start { border-top: 3px solid var(--ink); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 64px var(--gutter); }
 .start h2 { font-size: clamp(40px, 5.6vw, 72px); }
 .start p { max-width: 24em; margin-bottom: 14px; font-size: 19px; }
 

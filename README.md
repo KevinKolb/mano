@@ -3,17 +3,24 @@
 
 A scavenger hunt through real New Orleans murders.
 
-### Home page
+### How to play it
 
-Open `index.html` in a browser. Styles are in `styles.css`, and `clues.js` checks answers.
+Open `index.html` in a browser and choose "Take the case". The rules, the flow of screens and the numbers you can change are in [GAMEPLAY.md](GAMEPLAY.md).
 
-### Clues
+### Files
 
-`clue.html` shows one clue at a time in the same design, picked by case and number: `clue.html#hennessy-2`. To add a clue, add an entry to `clue-data.js` with a tall engraving, a question and its answers.
+- `index.html`: the home page. The cover is the Hennessy case.
+- `clue.html`: where a case is played, such as `clue.html#hennessy`
+- `clue-data.js`: every stop, question, hint, direction and case file line
+- `game.js`: the screens, the clock and the score
+- `map.js`: the players' map, traced from an 1845 plan of the city
+- `styles.css`: the look of every page
+
+To add a stop, add an entry to `clue-data.js`. The notes at the top of that file say what goes in each line.
 
 ### Home page mockups
 
-The home page is built from the third one.
+The site's design comes from the third one.
 
 Open any of these in a browser. They are plain HTML with no build step.
 

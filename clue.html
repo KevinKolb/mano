@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clue | Murder Atlas: New Orleans</title>
+<title>Play a case | Murder Atlas: New Orleans</title>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,18 +13,19 @@
 <body>
 <header class="site-header">
   <a class="brand" href="index.html">Murder Atlas: New Orleans</a>
-  <span class="progress" id="progress"></span>
+  <div class="progress"><span id="progress"></span><span id="time"></span><button type="button" id="break" hidden>Take a break</button></div>
 </header>
 <main class="hero split" id="clue">
   <noscript><p>Clues need JavaScript to check your answers.</p></noscript>
 </main>
+<section class="paper" id="below" hidden></section>
 <footer class="site-footer">
   <span>Murder Atlas: New Orleans</span>
   <span>Stay on the sidewalk. These are real homes and businesses.</span>
   <a href="attributions.html">Attributions</a>
 </footer>
 <script src="clue-data.js"></script>
-<script src="clues.js"></script>
-<script src="clue.js"></script>
+<script src="map.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
