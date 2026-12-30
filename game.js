@@ -79,7 +79,7 @@ const message = ([bold, rest]) => element("p", {}, element("strong", {}, bold), 
 
 function caseFile() {
   const found = solved().sort((a, b) => CASES[a].year - CASES[b].year).map((name) => element("li", {}, element("strong", {}, `${CASES[name].year}. `), CASES[name].evidence));
-  return found.length ? element("ul", { className: "evidence" }, ...found) : element("p", {}, "Empty so far. Every case you solve adds a line.");
+  return found.length ? element("ul", { className: "evidence" }, ...found) : element("p", {}, "Nothing in it yet. Every case you solve adds a line.");
 }
 
 function go(screen, stop = game.stop) {
@@ -140,22 +140,22 @@ function showBriefing() {
 
   const rule = (title, text) => element("div", {}, element("h3", {}, title), element("p", {}, text));
   show(element("div", { className: "still" }, drawMap()), [
-    element("h1", {}, "Get your team ready"),
-    element("p", { className: "lede" }, `Six stops across New Orleans, each one a real killing. You’ll need something that’s really there to solve each one. The numbers follow the easiest walk, about ${ROUTE.miles} or ${ROUTE.time} on foot, but you can take them in any order.`),
+    element("h1", {}, "Here’s the job"),
+    element("p", { className: "lede" }, `Six stops across New Orleans, each one a real killing. I can give you the file, but you’ll need something that’s really there to solve it. The numbers follow the easiest walk, about ${ROUTE.miles} or ${ROUTE.time} on foot. Take them in any order you like.`),
     element("div", { className: "briefing" },
-      element("label", { htmlFor: "team" }, "Team name"), team,
-      element("fieldset", {}, element("legend", {}, "Where are you playing?"), where),
+      element("label", { htmlFor: "team" }, "What do I call your team?"), team,
+      element("fieldset", {}, element("legend", {}, "Where are you working from?"), where),
       button("Start the clock", start)),
   ], [
-    element("h2", {}, "The rules"),
+    element("h2", {}, "Before you go"),
     element("div", { className: "points" },
-      rule("Lowest time wins", "The clock runs until your last case. Play another team or your own best."),
-      rule(`Hint, ${PENALTY.hint} minutes`, "One nudge for each case, if you ask for it."),
-      rule(`Wrong answer, ${PENALTY.wrong} minutes`, "Talk it over before you check it."),
-      rule(`Give up, ${PENALTY.reveal} minutes`, "We’ll tell you the answer and you move on."),
-      rule("Gone or blocked? No minutes", "If the real thing is missing or blocked, we’ll tell you what it said. The case won’t count as clean."),
-      rule("Take a break", "Stop the clock for lunch, or until tomorrow. Never drive for time."),
-      rule("Fill the case file", "Each case you solve adds a line. Fill all six to finish.")),
+      rule("Lowest time wins", "The clock runs until you close your last case. Race another team or your own best."),
+      rule(`Hint, ${PENALTY.hint} minutes`, "I’ll point you the right way once on each case, if you ask."),
+      rule(`Wrong answer, ${PENALTY.wrong} minutes`, "Talk it over with your team before you bring it to me."),
+      rule(`Give up, ${PENALTY.reveal} minutes`, "I’ll tell you the answer and you move on."),
+      rule("Gone or blocked? No minutes", "If what you need is missing or blocked, I’ll tell you what it said. The case won’t count as clean."),
+      rule("Take a break", "Stop the clock for lunch, or until tomorrow. Never drive to save time."),
+      rule("Fill the case file", "Each case you solve adds a line. Get me all six and we’re done.")),
   ]);
 }
 
@@ -166,7 +166,7 @@ function showMap() {
     ` ${game.log[name].solved ? "Solved" : CASES[name].year}`)));
   const end = done.length ? [element("div", { className: "actions" }, button("End the hunt here", () => { stopClock(); go("verdict"); }, true))] : [];
   show(drawMap(done), [
-    element("h1", {}, done.length ? "Where next?" : "Pick a stop"),
+    element("h1", {}, done.length ? "Where to next?" : "Where do you want to start?"),
     element("p", { className: "lede" }, `Tap a number on the map, or choose from the list.${game.atHome ? "" : ` In order, it’s about ${ROUTE.miles}, or ${ROUTE.time} of walking.`}`),
     list, ...end,
   ], [element("h2", {}, "Case file"), caseFile(), startOver()]);
@@ -201,12 +201,12 @@ function showClue() {
     event.preventDefault();
     if (entry.solved) return;
     const attempt = lock.read();
-    if (attempt === null) return update(message(["Not finished.", "Fill in every part first. Nothing added."]));
+    if (attempt === null) return update(message(["You’re not finished.", "Fill in every part first. Nothing added."]));
     if (sameEntry(attempt, stop.puzzle.answer)) entry.solved = true;
     // The same wrong answer twice only costs once.
-    else if (entry.wrong.some((old) => sameEntry(old, attempt))) return update(message(["You tried that already.", "Nothing added."]));
+    else if (entry.wrong.some((old) => sameEntry(old, attempt))) return update(message(["You gave me that already.", "Nothing added."]));
     else entry.wrong.push(attempt);
-    update(!entry.solved && message(["Not that.", `${PENALTY.wrong} minutes added.`]));
+    update(!entry.solved && message(["That’s not it.", `${PENALTY.wrong} minutes added.`]));
   }
 
   const send = element("button", { type: "submit", className: "button" }, "Check it");
@@ -270,12 +270,13 @@ function showBreak() {
   if (solved().length === names.length) return showClue();
   show(element("div", { className: "still" }, drawMap(solved(), game.screen === "map" ? null : game.stop)), [
     element("h1", {}, "The clock is stopped"),
-    element("p", { className: "lede" }, "Your place is saved on this phone. Come back whenever you like."),
+    element("p", { className: "lede" }, "Your notes are saved on this phone. The files will wait."),
     element("div", { className: "actions" }, button("Start the clock again", () => { game.since = Date.now(); render(); })),
   ], []);
 }
 
 function showVerdict() {
+  const done = solved().length;
   const clean = cleanAnswers();
   const rank = RANKS.find(([needed]) => clean >= needed)[1];
   const result = `${game.team} solved ${solved().length} of ${names.length} New Orleans murders in ${clockText(totalTime())}, ${clean} of them clean. Rank: ${rank}.`;
@@ -285,7 +286,7 @@ function showVerdict() {
   });
   const figure = (label, value) => element("div", {}, element("dt", {}, label), element("dd", {}, value));
   show(element("div", { className: "still" }, drawMap(solved())), [
-    element("p", { className: "place" }, `${game.team}, your final time`),
+    element("p", { className: "place" }, done === names.length ? `Good work, ${game.team}. That’s all six` : `${game.team}, here’s where you got to`),
     element("h1", {}, clockText(totalTime())),
     element("dl", { className: "score" },
       figure("Cases solved", `${solved().length} of ${names.length}`),
@@ -293,7 +294,7 @@ function showVerdict() {
       figure("Minutes added", String(penalties())),
       figure("Rank", rank)),
     element("div", { className: "actions" }, copy, element("a", { className: "button quiet", href: "index.html" }, "Back to the cover")),
-  ], [element("h2", {}, "What you found"), caseFile(), startOver()]);
+  ], [element("h2", {}, "What goes in the file"), caseFile(), startOver()]);
 }
 
 function startOver() {
