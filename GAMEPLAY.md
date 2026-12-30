@@ -6,14 +6,14 @@ One phone is enough for a team. There are no accounts, no booking and no set sta
 
 ## The stops
 
-| | Case | Year | Where | Status |
-| --- | --- | --- | --- | --- |
-| 1 | The house on Royal Street (Delphine LaLaurie) | 1834 | 1140 Royal Street | Suggested |
-| 2 | The duel in the park (Thimécourt and Pulaga) | 1840 | Dueling Oaks, City Park | Suggested |
-| 3 | The will on Basin Street (Kate Townsend) | 1883 | Elk Place at Cleveland Avenue | Suggested |
-| 4 | The chief on Girod Street (David Hennessy) | 1890 | Girod and Loyola | Chosen |
-| 5 | The night on Rousseau Street (Hannah Mabry) | 1900 | Marker at Oretha Castle Haley and Martin Luther King Jr. | Suggested |
-| 6 | The Axeman's letter (Joseph and Catherine Maggio) | 1918 | Upperline and Magnolia | Suggested |
+| | Case | Year | Where |
+| --- | --- | --- | --- |
+| 1 | The house on Royal Street (Delphine LaLaurie) | 1834 | 1140 Royal Street |
+| 2 | The duel in the park (Thimécourt and Pulaga) | 1840 | Dueling Oaks, City Park |
+| 3 | The will on Basin Street (Kate Townsend) | 1883 | Elk Place at Cleveland Avenue |
+| 4 | The chief on Girod Street (David Hennessy) | 1890 | Girod and Loyola |
+| 5 | The night on Rousseau Street (Hannah Mabry) | 1900 | Marker at Oretha Castle Haley and Martin Luther King Jr. |
+| 6 | The Axeman's letter (Joseph and Catherine Maggio) | 1918 | Upperline and Magnolia |
 
 ## The flow
 
