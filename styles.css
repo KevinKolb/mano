@@ -2,6 +2,9 @@
   --absinthe: #c9de4f;
   --pale: #eef5c8;
   --ink: #10160e;
+  --newsprint: #f4eedf;
+  --print: url(img/newsprint-ink.webp) 50% -430px / 1100px auto;
+  --print-light: url(img/newsprint-white.webp) 50% -430px / 1100px auto;
   --gutter: clamp(16px, 4vw, 56px);
 }
 
@@ -9,7 +12,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--absinthe);
+  background: var(--print), var(--absinthe);
   color: var(--ink);
   font: 17px/1.5 "Schibsted Grotesk", Arial, sans-serif;
 }
@@ -19,6 +22,10 @@ h1, h2, h3 { margin: 0; font-weight: 900; line-height: 1.05; letter-spacing: -.0
 h2 { font-size: clamp(36px, 4.4vw, 56px); }
 p { margin: 0; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Printers' rules: a thick line with a thin one beside it */
+.site-header, .cases, .dark, .paper, .start, .site-footer { border-top: 7px double var(--ink); }
+.dark, .site-footer { border-color: #fff; }
 
 /* Header and footer */
 .site-header, .site-footer {
@@ -30,9 +37,10 @@ p { margin: 0; }
 .progress button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 [hidden] { display: none !important; }
 .brand { font-weight: 900; font-size: 21px; text-decoration: none; }
+.site-header { border-top: 0; border-bottom: 7px double var(--ink); margin: 0 var(--gutter) 12px; padding-inline: 0; }
 nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-weight: 600; }
 nav a { padding: 10px 0; }
-.site-footer { background: var(--ink); color: #fff; padding-block: 28px; font-size: 15px; }
+.site-footer { background: var(--print-light), var(--ink); color: #fff; padding-block: 28px; font-size: 15px; }
 
 /* Buttons */
 .button {
@@ -117,13 +125,13 @@ legend { padding: 0 0 10px; font-weight: 600; }
 .stops a { display: inline-block; padding: 8px 6px 8px 2px; font-weight: 600; }
 
 /* How it works */
-.dark { background: var(--ink); color: #fff; padding: 64px var(--gutter); }
+.dark { background: var(--print-light), var(--ink); color: #fff; padding: 64px var(--gutter); }
 .dark h2 { max-width: 15em; margin-bottom: 32px; }
 .points { display: grid; gap: 26px 40px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .points h3 { font-size: 22px; color: var(--absinthe); margin-bottom: 6px; }
 
 /* Cases */
-.cases { background: #fff; padding: 64px var(--gutter); }
+.cases { background: var(--print), var(--newsprint); padding: 64px var(--gutter); }
 .cases h2 { margin-bottom: 24px; }
 .case {
   display: grid; gap: 8px 40px; padding: 24px 0; border-top: 3px solid var(--ink);
@@ -133,20 +141,20 @@ legend { padding: 0 0 10px; font-weight: 600; }
 .case .where { font-weight: 600; }
 
 /* Closing band */
-.start { border-top: 3px solid var(--ink); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 64px var(--gutter); }
+.start { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 64px var(--gutter); }
 .start h2 { font-size: clamp(40px, 5.6vw, 72px); }
 .start p { max-width: 24em; margin-bottom: 14px; font-size: 19px; }
 
 /* Attributions */
 .credits-top { padding: 24px var(--gutter) 48px; display: grid; gap: 16px; }
-.paper { background: #fff; padding: 48px var(--gutter); }
-.paper + .paper { border-top: 3px solid var(--ink); }
+.paper { background: var(--print), var(--newsprint); padding: 48px var(--gutter); }
 .paper h2 { margin-bottom: 24px; }
 .paper h3 { font-size: 22px; margin: 28px 0 10px; }
 .paper ul { max-width: 46em; margin: 0; padding-left: 20px; display: grid; gap: 10px; }
 .paper .pictures { max-width: none; padding: 0; list-style: none; gap: 28px 40px; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); }
 .pictures li { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: start; }
 .pictures img { width: 110px; background: var(--absinthe); }
+.pictures .sheet { height: 150px; object-fit: cover; object-position: 0 57%; filter: contrast(3); }
 .pictures h3 { margin: 0 0 6px; }
 .used { font-weight: 600; margin-top: 6px; }
 
