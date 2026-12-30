@@ -198,6 +198,21 @@ function showClue() {
   const hint = button(`Hint, adds ${PENALTY.hint} min`, () => { entry.hint = true; update(); }, true);
   const giveUp = button(`Give up, adds ${PENALTY.reveal} min`, () => { entry.revealed = entry.solved = true; update(); }, true);
   const file = element("div");
+  const picture = element("figure", { className: "door" });
+
+  // A stop with a caption shows a document: it opens full size, and can change once the case is solved.
+  function drawPicture() {
+    const after = entry.solved && stop.solvedImage;
+    const src = after || stop.image;
+    if (picture.dataset.src === src) return;
+    picture.dataset.src = src;
+    const image = element("img", { src, alt: after ? stop.solvedAlt : stop.alt });
+    if (!stop.caption) return picture.replaceChildren(image);
+    picture.classList.add("document");
+    picture.replaceChildren(
+      element("a", { href: src, target: "_blank", rel: "noopener" }, image),
+      element("figcaption", {}, after ? stop.solvedCaption : stop.caption, " Tap it to read it full size."));
+  }
 
   function update(note) {
     const finished = solved().length === names.length;
@@ -217,10 +232,11 @@ function showClue() {
         finished ? button("See your time", () => go("verdict")) : button("Back to the map", () => go("map")));
     }
     file.replaceChildren(caseFile());
+    drawPicture();
     tick();
   }
 
-  show(element("img", { className: "door", src: stop.image, alt: stop.alt }), [
+  show(picture, [
     element("h1", {}, stop.question),
     element("p", { className: "place" }, stop.place),
     element("p", { className: "lede" }, stop.story),

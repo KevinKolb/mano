@@ -52,7 +52,11 @@ nav a { padding: 10px 0; }
 }
 .hero { padding: 12px var(--gutter) 0; }
 .door { width: 100%; max-width: 560px; justify-self: center; align-self: end; }
-@media (max-width: 600px) { .door { max-width: 260px; } }
+.door img { width: 100%; }
+figure.door { margin: 0; }
+.document { align-self: center; padding-bottom: 28px; }
+.document figcaption { margin-top: 10px; font-size: 15px; line-height: 1.4; }
+@media (max-width: 600px) { .door { max-width: 260px; } .door.document { max-width: none; } }
 .hero-text { display: grid; gap: 20px; padding-bottom: 40px; }
 h1 { font-size: clamp(44px, 6.2vw, 80px); }
 .place { font-weight: 600; font-size: 19px; margin-bottom: -12px; }
