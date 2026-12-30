@@ -9,12 +9,20 @@ const RANKS = [[6, "Chief"], [4, "Captain"], [2, "Detective"], [0, "Patrol offic
 
 const names = Object.keys(CASES);
 const saveKey = "murder-atlas-map-1";
+const freshEntry = () => ({ wrong: [], hint: false, revealed: false, solved: false });
 let game = load();
 
 /* ---------- Saving and the clock ---------- */
 
 function load() {
-  try { return JSON.parse(localStorage.getItem(saveKey)); } catch { return null; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(saveKey));
+    if (!saved) return null;
+    // Stops may have been added or archived since the game was saved.
+    saved.log = Object.fromEntries(names.map((name) => [name, saved.log[name] || freshEntry()]));
+    if (saved.stop && !CASES[saved.stop]) Object.assign(saved, { stop: null, screen: saved.screen === "verdict" ? "verdict" : "map" });
+    return saved;
+  } catch { return null; }
 }
 
 // Private browsing can refuse storage. The game still works until the page is closed.
@@ -30,7 +38,7 @@ function newGame(team, atHome) {
     team, atHome,
     screen: "map",       // map, walk, clue or verdict
     stop: null,          // the name of the case they are on
-    log: Object.fromEntries(names.map((name) => [name, { wrong: [], hint: false, revealed: false, solved: false }])),
+    log: Object.fromEntries(names.map((name) => [name, freshEntry()])),
     walked: 0,           // milliseconds on the clock before it was last started
     since: Date.now(),   // when the clock was last started, or null while it is stopped
   };
@@ -133,7 +141,7 @@ function showBriefing() {
   const rule = (title, text) => element("div", {}, element("h3", {}, title), element("p", {}, text));
   show(element("div", { className: "still" }, drawMap()), [
     element("h1", {}, "Get your team ready"),
-    element("p", { className: "lede" }, "Six stops across New Orleans, each one a real killing. Take them in any order. They’re miles apart, so plan on a car, a bike or the streetcar."),
+    element("p", { className: "lede" }, "Six stops across New Orleans, each one a real killing. Take them in any order. Walking to all six is about two and a half miles."),
     element("div", { className: "briefing" },
       element("label", { htmlFor: "team" }, "Team name"), team,
       element("fieldset", {}, element("legend", {}, "Where are you playing?"), where),

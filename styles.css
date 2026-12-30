@@ -65,6 +65,7 @@ figure.door { margin: 0; }
 .document { align-self: center; padding-bottom: 28px; }
 .document figcaption { margin-top: 10px; font-size: 15px; line-height: 1.4; }
 @media (max-width: 600px) { .door { max-width: 260px; } .door.document { max-width: none; } }
+.document img { width: auto; max-width: 100%; max-height: 860px; }
 .hero-text { display: grid; gap: 20px; padding-bottom: 40px; }
 h1 { font-size: clamp(44px, 6.2vw, 80px); }
 .place { font-weight: 600; font-size: 19px; margin-bottom: -12px; }
@@ -106,7 +107,6 @@ legend { padding: 0 0 10px; font-weight: 600; }
 .still { width: 100%; max-width: 620px; justify-self: center; pointer-events: none; }
 .map path { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; }
 .map .water { fill: var(--ink); stroke: none; }
-.map .park { fill: var(--pale); stroke: none; }
 .map .res { stroke-width: .7; opacity: .45; }
 .map .small { stroke-width: 1.2; opacity: .75; }
 .map .mid { stroke-width: 2.4; }

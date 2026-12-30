@@ -3,7 +3,7 @@
 
 A scavenger hunt through real New Orleans murders.
 
-One map of the city with six stops. Each stop is a different case with one clue.
+One map with six stops. Each stop is a different case with one clue.
 
 ### How to play it
 
@@ -17,6 +17,7 @@ Open `index.html` in a browser. The rules, the flow of screens and the numbers y
 - `game.js`: the screens, the clock and the score
 - `map.js`: the city map and its pins
 - `styles.css`: the look of every page
+- `archive/`: stops taken out of the hunt, and how to bring them back
 
 To add a stop, add an entry to `clue-data.js`. It gets a pin and a number by itself.
 
