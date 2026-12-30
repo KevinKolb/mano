@@ -13,7 +13,7 @@ One phone is enough for a team. There are no accounts, no booking and no set sta
 | 3 | The will on Basin Street (Kate Townsend) | 1883 | Elk Place at Cleveland Avenue |
 | 4 | The chief on Girod Street (David Hennessy) | 1890 | Girod and Loyola |
 | 5 | The night on Rousseau Street (Hannah Mabry) | 1900 | Marker at Oretha Castle Haley and Martin Luther King Jr. |
-| 6 | The Axeman's letter (Joseph and Catherine Maggio) | 1918 | Upperline and Magnolia |
+| 6 | The Axeman's letter (Joseph and Catherine Maggio) | 1918 | Preservation Hall, 726 St. Peter Street |
 
 ## The flow
 
@@ -50,6 +50,7 @@ To change the minutes or ranks, edit the first lines of `game.js`. Every screen 
 
 ## Check before anyone pays to play
 
+- Stop 6 is tied to the case by the Axeman's jazz letter. No killing happened at Preservation Hall, which opened in 1961. The Maggios were killed at Upperline and Magnolia.
 - Visit all six stops. Nobody has yet.
 - Read the marker at stop 5 and make sure the clue matches it.
 - Stop 3 is placed from an address that has been renumbered twice.

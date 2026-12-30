@@ -5,7 +5,7 @@
 // place       where players stand to solve it
 // directions  how to find it
 // destination what to look up in Google Maps
-// spot        where it is on the map in map.js, as x and y
+// spot        where its pin goes on the map in map.js, as x and y. Stops 1 and 6 are nudged apart so the pins don't touch
 // question    the big headline
 // story       the paragraph under it
 // image       a tall picture, and alt describes it
@@ -20,7 +20,7 @@ const CASES = {
     place: "1140 Royal Street, French Quarter",
     directions: "It’s the big three-story house at the corner of Royal and Governor Nicholls, in the French Quarter. It’s a private home, so stay on the sidewalk.",
     destination: "1140 Royal Street, New Orleans, LA",
-    spot: [642, 723],
+    spot: [650, 714],
     question: "Whose house was this?",
     story: "On April 10, 1834, a fire broke out in the kitchen here. The cook was chained to the stove. Neighbors broke down the doors and found more enslaved people upstairs, starved and tortured. A crowd wrecked the house while its owner escaped in a carriage.",
     image: "img/door.webp",
@@ -102,18 +102,18 @@ const CASES = {
   axeman: {
     title: "The Axeman’s letter",
     year: 1918,
-    place: "Upperline and Magnolia, Uptown",
-    directions: "Go to the corner of Upperline and Magnolia streets, Uptown. People live here, so keep it quiet and stay on the sidewalk.",
-    destination: "Upperline Street and Magnolia Street, New Orleans, LA",
-    spot: [242, 975],
+    place: "Preservation Hall, French Quarter",
+    directions: "Go to 726 St. Peter Street in the French Quarter, between Royal and Bourbon. You can solve this one from the sidewalk, so you don’t need a ticket.",
+    destination: "Preservation Hall, 726 St. Peter Street, New Orleans, LA",
+    spot: [602, 768],
     question: "What would save you?",
-    story: "On May 23, 1918, someone killed grocer Joseph Maggio and his wife, Catherine, in their bed at this corner. More attacks followed. In March 1919 a letter in the papers, claiming to be from the killer, promised to pass over the city the next Tuesday night. He’d spare every house that had one thing. What was it?",
+    story: "In 1918 and 1919 someone broke into homes around the city at night and attacked people with an axe. Grocer Joseph Maggio and his wife, Catherine, were killed in their bed Uptown. Then the Times-Picayune printed a letter claiming to be from the killer. He’d strike again on St. Joseph’s night, but spare any house that had one thing. What was it? The answer is in front of you.",
     image: "img/axeman.svg",
     alt: "Drawing of an axe in front of a door with one panel cut out",
     answers: ["A cross on the door", "A lamp in every window", "A jazz band playing", "A dog in the yard"],
     answer: "A jazz band playing",
-    solved: ["A jazz band, in full swing.", "Dance halls filled up, bands played in houses all over town, and nobody was killed that night. The Axeman was never identified."],
-    nudge: ["You could dance to it.", "This is New Orleans in 1919."],
+    solved: ["A jazz band, in full swing.", "Dance halls filled up, bands played in houses all over town, and nobody was killed that night. The Axeman was never identified. This hall didn’t open until 1961, but he’d have had to pass it by."],
+    nudge: ["Listen.", "What is this hall here to preserve?"],
     evidence: "The Axeman killed Joseph and Catherine Maggio. He was never identified.",
   },
 };
