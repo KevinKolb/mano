@@ -141,7 +141,7 @@ function showBriefing() {
   const rule = (title, text) => element("div", {}, element("h3", {}, title), element("p", {}, text));
   show(element("div", { className: "still" }, drawMap()), [
     element("h1", {}, "Get your team ready"),
-    element("p", { className: "lede" }, "Six stops across New Orleans, each one a real killing. The numbers follow the shortest walk, about two and a quarter miles, but you can take them in any order."),
+    element("p", { className: "lede" }, `Six stops across New Orleans, each one a real killing. The numbers follow the easiest walk, about ${ROUTE.miles} or ${ROUTE.time} on foot, but you can take them in any order.`),
     element("div", { className: "briefing" },
       element("label", { htmlFor: "team" }, "Team name"), team,
       element("fieldset", {}, element("legend", {}, "Where are you playing?"), where),
@@ -166,7 +166,7 @@ function showMap() {
   const end = done.length ? [element("div", { className: "actions" }, button("End the hunt here", () => { stopClock(); go("verdict"); }, true))] : [];
   show(drawMap(done), [
     element("h1", {}, done.length ? "Where next?" : "Pick a stop"),
-    element("p", { className: "lede" }, "Tap a number on the map, or choose from the list."),
+    element("p", { className: "lede" }, `Tap a number on the map, or choose from the list.${game.atHome ? "" : ` In order, it’s about ${ROUTE.miles}, or ${ROUTE.time} of walking.`}`),
     list, ...end,
   ], [element("h2", {}, "Case file"), caseFile(), startOver()]);
 }

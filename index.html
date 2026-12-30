@@ -10,14 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;900&display=swap">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <header class="site-header">
   <a class="brand" href="#cover">Murder Atlas: New Orleans</a>
   <nav aria-label="Main">
     <a href="#how">How it works</a>
-    <a href="#cases">Stops</a>
+    <a href="#cases">Route</a>
   </nav>
 </header>
 
@@ -26,7 +26,7 @@
     <div id="map"></div>
     <div class="hero-text">
       <h1>Six murders. One city.</h1>
-      <p class="lede">Murder Atlas is a scavenger hunt through real New Orleans killings, from 1834 to 1927. Every number is a stop with its own case. Go there, solve the clue and fill your case file.</p>
+      <p class="lede">Murder Atlas is a scavenger hunt through real New Orleans killings, from 1834 to 1927. Every number is a stop with its own case. Go there, solve the clue and fill your case file. The whole walk is about 2¼ miles.</p>
       <div class="actions"><a class="button" href="clue.html">Start the hunt</a><a class="button quiet" href="#how">How it works</a></div>
     </div>
   </section>
@@ -34,7 +34,7 @@
   <section class="dark" id="how">
     <h2>Walk it, bike it or play from home</h2>
     <div class="points">
-      <div><h3>Pick any stop</h3><p>Follow the numbers for the shortest walk, or start wherever you like.</p></div>
+      <div><h3>Pick any stop</h3><p>Follow the numbers for the easiest walk, or start wherever you like.</p></div>
       <div><h3>Solve it on the spot</h3><p>Each stop has one case and one question.</p></div>
       <div><h3>Watch the clock</h3><p>Hints and wrong answers add minutes. Take a break whenever you like.</p></div>
       <div><h3>Close all six</h3><p>Finish the case file and get your team’s time and rank.</p></div>
@@ -42,7 +42,8 @@
   </section>
 
   <section class="cases" id="cases">
-    <h2>The stops</h2>
+    <h2>The route</h2>
+    <dl class="route-facts" id="route"></dl>
     <div id="stops"></div>
   </section>
 
@@ -58,8 +59,8 @@
   <span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
   <a href="attributions.html">Attributions</a>
 </footer>
-<script src="clue-data.js?v=6"></script>
-<script src="map.js?v=6"></script>
-<script src="cover.js?v=6"></script>
+<script src="clue-data.js?v=7"></script>
+<script src="map.js?v=7"></script>
+<script src="cover.js?v=7"></script>
 </body>
 </html>

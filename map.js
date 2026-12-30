@@ -22,12 +22,13 @@ function svg(tag, attributes = {}, ...children) {
   return node;
 }
 
-// Draws the city with a numbered pin for every case. Each pin links to its stop.
+// Draws the city with the walking route and a numbered pin for every case. Each pin links to its stop.
 // `solved` lists the names of finished cases, and `here` is the one players are heading to.
 function drawMap(solved = [], here = null) {
   const page = document.getElementById("clue") ? "" : "clue.html";
   const map = svg("svg", { class: "map", viewBox: "0 0 1000 1030", role: "group", "aria-label": "Map of New Orleans" });
   for (const layer of ["res", "small", "mid", "big", "water"]) map.append(svg("path", { class: layer, d: CITY[layer] }));
+  for (const layer of ["route-edge", "route"]) map.append(svg("path", { class: layer, d: ROUTE.line }));
   for (const [text, x, y, kind = ""] of LABELS) map.append(svg("text", { class: `label ${kind}`, x, y }, text));
 
   Object.entries(CASES).forEach(([name, { title, year, spot: [x, y] }], i) => {

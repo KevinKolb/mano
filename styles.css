@@ -111,6 +111,8 @@ legend { padding: 0 0 10px; font-weight: 600; }
 .map .small { stroke-width: 1.2; opacity: .75; }
 .map .mid { stroke-width: 2.4; }
 .map .big { stroke-width: 4; }
+.map .route-edge { stroke-width: 19; }
+.map .route { stroke: #fff; stroke-width: 10; }
 .map .label { font-size: 32px; font-weight: 600; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--absinthe); stroke-width: 10px; stroke-linejoin: round; }
 .map .on-water { fill: var(--absinthe); stroke: var(--ink); }
 .pin circle { fill: #fff; stroke: var(--ink); stroke-width: 7; }
@@ -138,7 +140,11 @@ legend { padding: 0 0 10px; font-weight: 600; }
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
 }
 .case h3 { font-size: 28px; }
-.case .where { font-weight: 600; }
+.case .where, .case .leg { font-weight: 600; }
+.case .leg { margin-top: 6px; }
+.route-facts { margin: 0 0 40px; display: grid; gap: 20px 40px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.route-facts dt { font-weight: 600; }
+.route-facts dd { margin: 4px 0 0; font-size: 22px; font-weight: 900; line-height: 1.2; }
 
 /* Closing band */
 .start { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 64px var(--gutter); }

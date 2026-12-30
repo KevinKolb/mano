@@ -15,7 +15,7 @@ One phone is enough for a team. There are no accounts, no booking and no set sta
 | 5 | The chief on Girod Street (David Hennessy) | 1890 | Girod and Loyola |
 | 6 | The night on Rousseau Street (Hannah Mabry) | 1900 | Marker at Oretha Castle Haley and Martin Luther King Jr. |
 
-The numbers follow the shortest walk. Distances are measured along the streets on the map:
+The numbers follow the easiest walk: Royal, Canal, Elk Place, Loyola, Howard and Oretha Castle Haley. It takes about 45 minutes at a normal pace, without the time at the stops. Distances are measured along the streets on the map:
 
 | Walk | Miles |
 | --- | --- |

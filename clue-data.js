@@ -4,6 +4,7 @@
 // year        when it happened
 // place       where players stand to solve it
 // directions  how to find it
+// walk        how far it is from the stop before, and the streets to take
 // destination what to look up in Google Maps
 // spot        where its pin goes on the map in map.js, as x and y. Stops 1 and 2 are nudged apart so the pins don't touch
 // question    the big headline
@@ -13,6 +14,13 @@
 // solved      shown when they get it right: [bold part, the rest]
 // nudge       the hint, shown when they pay for one: [bold part, the rest]
 // evidence    the line it adds to the case file
+const ROUTE = {
+  miles: "2¼ miles",
+  time: "45 minutes",
+  // The walk from the first stop to the last, on the same drawing as the pins in map.js. Redraw it if a stop moves.
+  line: "M739 203L527 475L477 436L471 441L409 396L391 418L387 418L365 452L350 511L349 552L320 670L315 700L333 714L316 745L318 747L252 851L254 853",
+};
+
 const CASES = {
   lalaurie: {
     title: "The house on Royal Street",
@@ -36,6 +44,7 @@ const CASES = {
     year: 1927,
     place: "715 Ursulines, French Quarter",
     directions: "Go to 715 Ursulines Avenue, between Royal and Bourbon. People live here, so keep it quiet and stay on the sidewalk.",
+    walk: ["0.1 mile", "Down Royal, then right on Ursulines."],
     destination: "715 Ursulines Avenue, New Orleans, LA",
     spot: [702, 238],
     question: "What gave him away?",
@@ -57,6 +66,7 @@ const CASES = {
     year: 1918,
     place: "Preservation Hall, French Quarter",
     directions: "Go to 726 St. Peter Street in the French Quarter, between Royal and Bourbon. You can solve this one from the sidewalk, so you don’t need a ticket.",
+    walk: ["0.3 mile", "Down Royal, then right on St. Peter."],
     destination: "Preservation Hall, 726 St. Peter Street, New Orleans, LA",
     spot: [635, 323],
     question: "What would save you?",
@@ -78,6 +88,7 @@ const CASES = {
     year: 1883,
     place: "Elk Place at Cleveland Avenue",
     directions: "Go to Elk Place and Cleveland Avenue, just off Canal Street. This stretch was the start of Basin Street then, and the house stood on this block.",
+    walk: ["0.8 mile", "Down Royal, right on Canal, then left on Elk Place."],
     destination: "Elk Place and Cleveland Avenue, New Orleans, LA",
     spot: [388, 418],
     question: "How much did he get?",
@@ -95,6 +106,7 @@ const CASES = {
     year: 1890,
     place: "Girod and Loyola",
     directions: "Go to the corner of Girod Street and Loyola Avenue, downtown. Loyola was Basin Street then, and the chief lived on Girod.",
+    walk: ["0.5 mile", "Down Elk Place, which turns into Loyola Avenue."],
     destination: "Girod Street and Loyola Avenue, New Orleans, LA",
     spot: [331, 626],
     question: "Who shot the chief?",
@@ -112,6 +124,7 @@ const CASES = {
     year: 1900,
     place: "Oretha Castle Haley and Martin Luther King Jr. boulevards",
     directions: "Go to Oretha Castle Haley and Martin Luther King Jr. boulevards in Central City. The historical marker is in the median, so use the crosswalk.",
+    walk: ["0.6 mile", "Down Loyola, left on Howard, then right on Oretha Castle Haley."],
     destination: "1504 Oretha Castle Haley Blvd, New Orleans, LA",
     spot: [252, 855],
     question: "What did the mob burn?",
