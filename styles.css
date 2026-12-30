@@ -74,14 +74,45 @@ h1 { font-size: clamp(44px, 6.2vw, 80px); }
 fieldset { border: 0; margin: 0; padding: 0; }
 legend { padding: 0 0 10px; font-weight: 600; }
 .choices { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
-.choices button {
-  min-height: 52px; padding: 14px 16px; border: 0;
-  background: #fff; color: var(--ink);
-  font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+
+/* Puzzles: solved at the stop, on a phone, often in the sun */
+.ask { font-size: 19px; max-width: 33em; padding-left: 16px; border-left: 7px double var(--ink); }
+.onsite p { max-width: 36em; padding: 14px 16px; background: var(--pale); }
+.onsite:empty { display: none; }
+.puzzle { display: grid; gap: 18px; justify-items: start; }
+.puzzle > :first-child { width: 100%; max-width: 560px; }
+.stack { display: grid; gap: 10px; }
+.puzzle label { font-weight: 600; }
+.puzzle input, .puzzle select {
+  min-height: 52px; padding: 10px 14px; border: 0; border-radius: 0; width: 100%;
+  background: #fff; color: var(--ink); font: inherit; font-weight: 600; opacity: 1;
 }
-.choices button:hover { background: var(--pale); }
-.choices button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.choices button.out { background: none; box-shadow: inset 0 0 0 2px var(--ink); text-decoration: line-through; cursor: default; }
+.puzzle :disabled { color: var(--ink); cursor: default; }
+.cells { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 6px; }
+.word { display: flex; gap: 3px; }
+.cell { width: 34px; height: 46px; display: grid; justify-items: center; align-content: start; padding-top: 3px; box-shadow: inset 0 0 0 2px var(--ink); line-height: 1.2; }
+.cell b { min-height: 24px; font-size: 20px; font-weight: 900; }
+.cell small { font-size: 12px; font-weight: 600; line-height: 1; }
+.cell.picked { background: #fff; }
+.found .cell { background: var(--ink); color: #fff; }
+.dials { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; }
+.puzzle > .dials { max-width: 380px; }
+.dial { display: grid; text-align: center; background: #fff; }
+.dial b { padding: 6px 0; background: var(--ink); color: #fff; font-size: 24px; font-weight: 900; }
+.dial output { font-size: 28px; font-weight: 900; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.dial button { min-height: 46px; border: 0; background: var(--pale); color: var(--ink); font: inherit; font-size: 24px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+.letters { border-collapse: collapse; width: 100%; max-width: 420px; background: #fff; table-layout: fixed; }
+.letters td, .letters th { height: 36px; padding: 0; text-align: center; font-size: 18px; }
+.letters th { background: var(--ink); color: #fff; font-weight: 600; }
+.letters tr:first-child td { background: var(--ink); }
+.takes { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.takes li { display: grid; grid-template-columns: 1fr 64px; gap: 14px; align-items: center; padding-top: 10px; border-top: 2px solid var(--ink); }
+.takes strong { white-space: nowrap; }
+.takes input { text-align: center; text-transform: uppercase; font-size: 22px; }
+.takes.room li { grid-template-columns: 1fr 1.6fr; min-height: 62px; }
+.record { display: grid; gap: 14px; font-size: 19px; }
+.record input { width: 84px; min-height: 46px; text-align: center; }
+
 .result { display: grid; gap: 8px; }
 .result:empty { display: none; }
 .result .button { margin-top: 8px; justify-self: start; }

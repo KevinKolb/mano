@@ -3,7 +3,7 @@
 
 A scavenger hunt through real New Orleans murders.
 
-One map with six stops. Each stop is a different case with one clue.
+One map with six stops. Each stop is a different case with one puzzle that needs something at the stop.
 
 ### How to play it
 
@@ -13,7 +13,8 @@ Open `index.html` in a browser. The rules, the flow of screens and the numbers y
 
 - `index.html` and `cover.js`: the home page, with the map on the cover
 - `clue.html`: where the hunt is played. `clue.html#hennessy` leads to that stop
-- `clue-data.js`: every stop, question, hint and direction
+- `clue-data.js`: every stop, puzzle, hint and direction
+- `puzzles.js`: how each kind of puzzle works
 - `game.js`: the screens, the clock and the score
 - `map.js`: the city map and its pins
 - `styles.css`: the look of every page

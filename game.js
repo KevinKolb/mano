@@ -8,8 +8,8 @@ const PENALTY = { hint: 2, wrong: 5, reveal: 10 }; // minutes
 const RANKS = [[6, "Chief"], [4, "Captain"], [2, "Detective"], [0, "Patrol officer"]]; // clean answers needed
 
 const names = Object.keys(CASES);
-const saveKey = "murder-atlas-map-1";
-const freshEntry = () => ({ wrong: [], hint: false, revealed: false, solved: false });
+const saveKey = "murder-atlas-map-2";
+const freshEntry = () => ({ wrong: [], hint: false, revealed: false, missing: false, solved: false });
 let game = load();
 
 /* ---------- Saving and the clock ---------- */
@@ -50,7 +50,7 @@ const solved = () => names.filter((name) => game.log[name].solved);
 const penalties = () => entries().reduce((total, entry) => total + entry.wrong.length * PENALTY.wrong
   + (entry.hint ? PENALTY.hint : 0) + (entry.revealed ? PENALTY.reveal : 0), 0);
 const totalTime = () => played() + penalties() * 60000;
-const cleanAnswers = () => entries().filter((entry) => entry.solved && !entry.wrong.length && !entry.hint && !entry.revealed).length;
+const cleanAnswers = () => entries().filter((entry) => entry.solved && !entry.wrong.length && !entry.hint && !entry.revealed && !entry.missing).length;
 
 function stopClock() {
   game.walked = played();
@@ -141,7 +141,7 @@ function showBriefing() {
   const rule = (title, text) => element("div", {}, element("h3", {}, title), element("p", {}, text));
   show(element("div", { className: "still" }, drawMap()), [
     element("h1", {}, "Get your team ready"),
-    element("p", { className: "lede" }, `Six stops across New Orleans, each one a real killing. The numbers follow the easiest walk, about ${ROUTE.miles} or ${ROUTE.time} on foot, but you can take them in any order.`),
+    element("p", { className: "lede" }, `Six stops across New Orleans, each one a real killing. You’ll need something that’s really there to solve each one. The numbers follow the easiest walk, about ${ROUTE.miles} or ${ROUTE.time} on foot, but you can take them in any order.`),
     element("div", { className: "briefing" },
       element("label", { htmlFor: "team" }, "Team name"), team,
       element("fieldset", {}, element("legend", {}, "Where are you playing?"), where),
@@ -151,8 +151,9 @@ function showBriefing() {
     element("div", { className: "points" },
       rule("Lowest time wins", "The clock runs until your last case. Play another team or your own best."),
       rule(`Hint, ${PENALTY.hint} minutes`, "One nudge for each case, if you ask for it."),
-      rule(`Wrong answer, ${PENALTY.wrong} minutes`, "Talk it over before you tap."),
+      rule(`Wrong answer, ${PENALTY.wrong} minutes`, "Talk it over before you check it."),
       rule(`Give up, ${PENALTY.reveal} minutes`, "We’ll tell you the answer and you move on."),
+      rule("Gone or blocked? No minutes", "If the real thing is missing or blocked, we’ll tell you what it said. The case won’t count as clean."),
       rule("Take a break", "Stop the clock for lunch, or until tomorrow. Never drive for time."),
       rule("Fill the case file", "Each case you solve adds a line. Fill all six to finish.")),
   ]);
@@ -194,14 +195,24 @@ function showClue() {
   const entry = game.log[game.stop];
   const result = element("div", { className: "result", ariaLive: "polite" });
 
-  const choices = stop.answers.map((answer) => element("button", {
-    type: "button", onclick() {
-      if (entry.solved || entry.wrong.includes(answer)) return;
-      if (answer === stop.answer) entry.solved = true;
-      else entry.wrong.push(answer);
-      update(answer !== stop.answer && message(["Not that.", `${PENALTY.wrong} minutes added.`]));
-    },
-  }, answer));
+  const lock = PUZZLES[stop.puzzle.kind](stop.puzzle);
+
+  function check(event) {
+    event.preventDefault();
+    if (entry.solved) return;
+    const attempt = lock.read();
+    if (attempt === null) return update(message(["Not finished.", "Fill in every part first. Nothing added."]));
+    if (sameEntry(attempt, stop.puzzle.answer)) entry.solved = true;
+    // The same wrong answer twice only costs once.
+    else if (entry.wrong.some((old) => sameEntry(old, attempt))) return update(message(["You tried that already.", "Nothing added."]));
+    else entry.wrong.push(attempt);
+    update(!entry.solved && message(["Not that.", `${PENALTY.wrong} minutes added.`]));
+  }
+
+  const send = element("button", { type: "submit", className: "button" }, "Check it");
+  const form = element("form", { className: "puzzle", onsubmit: check, noValidate: true, autocomplete: "off" }, lock.node, send);
+  const missing = button("It’s gone or blocked", () => { entry.missing = true; update(); }, true);
+  const field = element("div", { className: "onsite" });
 
   const hint = button(`Hint, adds ${PENALTY.hint} min`, () => { entry.hint = true; update(); }, true);
   const giveUp = button(`Give up, adds ${PENALTY.reveal} min`, () => { entry.revealed = entry.solved = true; update(); }, true);
@@ -226,12 +237,12 @@ function showClue() {
     const finished = solved().length === names.length;
     if (finished && game.since) stopClock();
     save();
-    choices.forEach((choice, i) => {
-      const answer = stop.answers[i];
-      choice.setAttribute("aria-pressed", entry.solved && answer === stop.answer);
-      choice.classList.toggle("out", entry.wrong.includes(answer));
-      choice.setAttribute("aria-disabled", entry.solved || entry.wrong.includes(answer));
-    });
+    if (entry.solved) lock.finish(stop.puzzle.answer);
+    send.hidden = entry.solved;
+    missing.hidden = entry.solved || entry.missing || game.atHome;
+    // Players at home can't see the real thing, so they get it in words.
+    const told = !entry.solved && (game.atHome || entry.missing);
+    field.replaceChildren(...(told ? [message([game.atHome ? "What you’d see there." : "What it said.", stop.puzzle.onsite])] : []));
     hint.hidden = entry.hint || entry.solved;
     giveUp.hidden = entry.solved;
     result.replaceChildren(...[note, entry.hint && !entry.solved && message(stop.nudge)].filter(Boolean));
@@ -248,8 +259,8 @@ function showClue() {
     element("h1", {}, stop.question),
     element("p", { className: "place" }, stop.place),
     element("p", { className: "lede" }, stop.story),
-    element("fieldset", {}, element("legend", {}, "Pick an answer"), element("div", { className: "choices" }, ...choices)),
-    result, element("div", { className: "actions" }, hint, giveUp),
+    element("p", { className: "ask" }, stop.puzzle.ask),
+    field, form, result, element("div", { className: "actions" }, hint, giveUp, missing),
   ], [element("h2", {}, "Case file"), file]);
   update();
 }
