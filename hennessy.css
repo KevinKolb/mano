@@ -6,9 +6,9 @@
 @font-face { font-family: Bodoni; src: url(fonts/libre-bodoni.woff2); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: Bodoni; src: url(fonts/libre-bodoni-italic.woff2); font-weight: 400 700; font-style: italic; font-display: swap; }
 
-:root { --ink: #111; --red: #c4161c; --cream: #f4eedd; --hair: 1px solid var(--ink); }
+:root { --ink: #111; --red: #c4161c; --cream: #f4eedd; --sheet: #fbf7ec; --hair: 1px solid var(--ink); }
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.5 Bodoni, Georgia, serif; }
+body { margin: 0; background: #f4eedf url(img/newsprint-ink.webp) 50% -430px / 1100px auto; color: var(--ink); font: 400 17px/1.5 Bodoni, Georgia, serif; }
 img { display: block; width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, h3, p, figure, ol, ul, dl, dd { margin: 0; padding: 0; }
@@ -21,7 +21,7 @@ ol, ul { list-style: none; }
 .turn { border: 0; border-top: var(--hair); margin: 0; }
 
 /* The ruled case label */
-.label { grid-column: 1 / 6; border: 2px solid var(--ink); }
+.label { grid-column: 1 / 6; background: var(--sheet); border: 2px solid var(--ink); }
 .label > * { border-top: var(--hair); }
 .label > :first-child { border-top: 0; }
 .label .where { display: grid; grid-template-columns: 1fr auto; align-items: stretch; }
@@ -85,13 +85,13 @@ ol, ul { list-style: none; }
 .cover img { height: 100%; object-fit: cover; }
 
 /* The question */
-.ask { grid-column: 1 / -1; border: 2px solid var(--ink); display: grid; grid-template-columns: 5fr 7fr; }
+.ask { grid-column: 1 / -1; background: var(--sheet); border: 2px solid var(--ink); display: grid; grid-template-columns: 5fr 7fr; }
 .ask > div { padding: 20px 24px 22px; }
 .ask > div + div { border-left: var(--hair); }
 .ask h2 { font: 400 clamp(27px, 3.3vw, 50px)/1.06 Stint, serif; text-transform: uppercase; -webkit-text-stroke: 1px var(--ink); margin: 10px 0 14px; }
 .ask .choices { display: grid; grid-template-columns: 1fr 1fr; border: var(--hair); border-width: 1px 0 0 1px; }
-.ask button { appearance: none; background: #fff; color: var(--ink); border: var(--hair); border-width: 0 1px 1px 0; padding: 15px 14px 12px; min-height: 64px; text-align: left; font: 400 28px/1 Gothic, sans-serif; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; }
-.ask button:hover { background: #f1f1f1; }
+.ask button { appearance: none; background: var(--sheet); color: var(--ink); border: var(--hair); border-width: 0 1px 1px 0; padding: 15px 14px 12px; min-height: 64px; text-align: left; font: 400 28px/1 Gothic, sans-serif; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; }
+.ask button:hover { background: #eee6d2; }
 .ask button:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
 .ask button.no { color: #6b6b6b; text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 .ask button.yes { background: var(--red); color: #fff; }
