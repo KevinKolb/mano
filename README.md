@@ -20,6 +20,10 @@ Open `index.html` in a browser. The rules, the flow of screens and the numbers y
 
 To add a stop, add an entry to `clue-data.js`. It gets a pin and a number by itself.
 
+### When you change a script or the styles
+
+Raise the number after `?v=` in `index.html`, `clue.html` and `attributions.html`. Without that, phones can keep the old file for about ten minutes.
+
 ### The six-stop Hennessy walk
 
 An earlier version followed Hennessy's last walk through six stops downtown. It is kept whole on the [hennessy-walk branch](https://github.com/KevinKolb/mano/tree/hennessy-walk).
