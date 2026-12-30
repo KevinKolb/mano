@@ -19,7 +19,7 @@ Open `index.html` in a browser. The rules, the flow of screens and the numbers y
 - `styles.css`: the look of every page
 - `archive/`: stops taken out of the hunt, and how to bring them back
 
-To add a stop, add an entry to `clue-data.js`. It gets a pin and a number by itself.
+To add a stop, add an entry to `clue-data.js`. It gets a pin and a number by itself. Numbers follow the order in that file, which is the walking order.
 
 ### When you change a script or the styles
 

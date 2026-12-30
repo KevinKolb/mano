@@ -1,11 +1,11 @@
-// The stops on the atlas, oldest first. Each one is a different case, at clue.html#name, such as clue.html#hennessy.
+// The stops on the atlas, in walking order: their numbers come from the order here. Each one is a different case, at clue.html#name, such as clue.html#hennessy.
 //
 // title       its name on the map. It must not give the answer away
 // year        when it happened
 // place       where players stand to solve it
 // directions  how to find it
 // destination what to look up in Google Maps
-// spot        where its pin goes on the map in map.js, as x and y. Stops 1 and 6 are nudged apart so the pins don't touch
+// spot        where its pin goes on the map in map.js, as x and y. Stops 1 and 2 are nudged apart so the pins don't touch
 // question    the big headline
 // story       the paragraph under it
 // image       a tall picture, and alt describes it
@@ -30,6 +30,48 @@ const CASES = {
     solved: ["Delphine LaLaurie.", "She made it to Paris and never stood trial. The house was rebuilt after 1838."],
     nudge: ["Think society hostess.", "She was a wealthy Creole woman, married three times, and people still tell ghost stories about her."],
     evidence: "Delphine LaLaurie tortured the people she enslaved. She fled to Paris and was never tried.",
+  },
+  moity: {
+    title: "The trunks on Ursulines",
+    year: 1927,
+    place: "715 Ursulines, French Quarter",
+    directions: "Go to 715 Ursulines Avenue, between Royal and Bourbon. People live here, so keep it quiet and stay on the sidewalk.",
+    destination: "715 Ursulines Avenue, New Orleans, LA",
+    spot: [702, 238],
+    question: "What gave him away?",
+    story: "October 27, 1927. A housekeeper found blood in the second-floor apartment here, and two trunks. Inside were the bodies of Theresa Moity and her sister-in-law, Leonide. Theresa’s husband, Henry, had run. He got aboard a freighter under a false name, but the crew had read about him in the papers. They looked at his arm and turned him in.",
+    image: "img/moity-times-clue.webp",
+    alt: "Newspaper article headed “Sailor is named as killer.” It says Henry Moity was hunted for four days and denied the murders. The last line reads “Identified by,” then two words are blacked out.",
+    caption: "Washington Times, October 31, 1927. We blacked out the answer.",
+    solvedImage: "img/moity-times.webp",
+    solvedAlt: "The same article with nothing blacked out. The last line reads “Identified by tatoo marks upon.”",
+    solvedCaption: "Washington Times, October 31, 1927. The spelling is theirs.",
+    answers: ["A knife wound", "His tattoo", "A missing finger", "Her wedding ring"],
+    answer: "His tattoo",
+    solved: ["His tattoo.", "It was a flower with a lady’s face in it. Henry blamed a red-haired sailor, then confessed to both murders. He got life, escaped in 1944, was caught in 1946 and was pardoned in 1948."],
+    nudge: ["Plenty of sailors have one.", "It’s ink, and it doesn’t wash off."],
+    evidence: "Henry Moity killed Theresa and Leonide Moity. He was pardoned in 1948.",
+  },
+  axeman: {
+    title: "The Axeman’s letter",
+    year: 1918,
+    place: "Preservation Hall, French Quarter",
+    directions: "Go to 726 St. Peter Street in the French Quarter, between Royal and Bourbon. You can solve this one from the sidewalk, so you don’t need a ticket.",
+    destination: "Preservation Hall, 726 St. Peter Street, New Orleans, LA",
+    spot: [635, 323],
+    question: "What would save you?",
+    story: "In 1918 and 1919 someone broke into homes around the city at night and attacked people with an axe. Grocer Joseph Maggio and his wife, Catherine, were killed in their bed Uptown. Then the Times-Picayune printed a letter claiming to be from the killer. He’d strike again on St. Joseph’s night, but spare any house that had one thing. What was it? The answer is in front of you.",
+    image: "img/axeman-herald-clue.webp",
+    alt: "Newspaper article from March 20, 1919, headed “That Ax-Man’s Letter.” It says the letter promised all kinds of things on Tuesday night to those who would not comply with his requirements. What he required is blacked out.",
+    caption: "The Herald, New Orleans, March 20, 1919. We blacked out the answer.",
+    solvedImage: "img/axeman-herald.webp",
+    solvedAlt: "The same article with nothing blacked out. It says the letter required a jazz band to play in the front yard.",
+    solvedCaption: "The Herald, New Orleans, March 20, 1919. The whole article.",
+    answers: ["A cross on the door", "A lamp in every window", "A jazz band playing", "A dog in the yard"],
+    answer: "A jazz band playing",
+    solved: ["A jazz band, in full swing.", "Dance halls filled up, bands played in houses all over town, and nobody was killed that night. The Axeman was never identified. This hall didn’t open until 1961, but he’d have had to pass it by."],
+    nudge: ["Listen.", "What is this hall here to preserve?"],
+    evidence: "The Axeman killed Joseph and Catherine Maggio. He was never identified.",
   },
   townsend: {
     title: "The will on Basin Street",
@@ -81,47 +123,5 @@ const CASES = {
     solved: ["The Thomy Lafon School.", "For almost twenty years afterward, Black children in New Orleans had no public school past fifth grade. Nobody was convicted of killing Hannah Mabry."],
     nudge: ["It was named for Thomy Lafon.", "Think about who would miss it for the next twenty years."],
     evidence: "A white mob killed Hannah Mabry in her bed. Nobody was convicted.",
-  },
-  axeman: {
-    title: "The Axeman’s letter",
-    year: 1918,
-    place: "Preservation Hall, French Quarter",
-    directions: "Go to 726 St. Peter Street in the French Quarter, between Royal and Bourbon. You can solve this one from the sidewalk, so you don’t need a ticket.",
-    destination: "Preservation Hall, 726 St. Peter Street, New Orleans, LA",
-    spot: [635, 323],
-    question: "What would save you?",
-    story: "In 1918 and 1919 someone broke into homes around the city at night and attacked people with an axe. Grocer Joseph Maggio and his wife, Catherine, were killed in their bed Uptown. Then the Times-Picayune printed a letter claiming to be from the killer. He’d strike again on St. Joseph’s night, but spare any house that had one thing. What was it? The answer is in front of you.",
-    image: "img/axeman-herald-clue.webp",
-    alt: "Newspaper article from March 20, 1919, headed “That Ax-Man’s Letter.” It says the letter promised all kinds of things on Tuesday night to those who would not comply with his requirements. What he required is blacked out.",
-    caption: "The Herald, New Orleans, March 20, 1919. We blacked out the answer.",
-    solvedImage: "img/axeman-herald.webp",
-    solvedAlt: "The same article with nothing blacked out. It says the letter required a jazz band to play in the front yard.",
-    solvedCaption: "The Herald, New Orleans, March 20, 1919. The whole article.",
-    answers: ["A cross on the door", "A lamp in every window", "A jazz band playing", "A dog in the yard"],
-    answer: "A jazz band playing",
-    solved: ["A jazz band, in full swing.", "Dance halls filled up, bands played in houses all over town, and nobody was killed that night. The Axeman was never identified. This hall didn’t open until 1961, but he’d have had to pass it by."],
-    nudge: ["Listen.", "What is this hall here to preserve?"],
-    evidence: "The Axeman killed Joseph and Catherine Maggio. He was never identified.",
-  },
-  moity: {
-    title: "The trunks on Ursulines",
-    year: 1927,
-    place: "715 Ursulines, French Quarter",
-    directions: "Go to 715 Ursulines Avenue, between Royal and Bourbon. People live here, so keep it quiet and stay on the sidewalk.",
-    destination: "715 Ursulines Avenue, New Orleans, LA",
-    spot: [702, 238],
-    question: "What gave him away?",
-    story: "October 27, 1927. A housekeeper found blood in the second-floor apartment here, and two trunks. Inside were the bodies of Theresa Moity and her sister-in-law, Leonide. Theresa’s husband, Henry, had run. He got aboard a freighter under a false name, but the crew had read about him in the papers. They looked at his arm and turned him in.",
-    image: "img/moity-times-clue.webp",
-    alt: "Newspaper article headed “Sailor is named as killer.” It says Henry Moity was hunted for four days and denied the murders. The last line reads “Identified by,” then two words are blacked out.",
-    caption: "Washington Times, October 31, 1927. We blacked out the answer.",
-    solvedImage: "img/moity-times.webp",
-    solvedAlt: "The same article with nothing blacked out. The last line reads “Identified by tatoo marks upon.”",
-    solvedCaption: "Washington Times, October 31, 1927. The spelling is theirs.",
-    answers: ["A knife wound", "His tattoo", "A missing finger", "Her wedding ring"],
-    answer: "His tattoo",
-    solved: ["His tattoo.", "It was a flower with a lady’s face in it. Henry blamed a red-haired sailor, then confessed to both murders. He got life, escaped in 1944, was caught in 1946 and was pardoned in 1948."],
-    nudge: ["Plenty of sailors have one.", "It’s ink, and it doesn’t wash off."],
-    evidence: "Henry Moity killed Theresa and Leonide Moity. He was pardoned in 1948.",
   },
 };

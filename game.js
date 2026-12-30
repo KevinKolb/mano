@@ -78,7 +78,7 @@ function button(text, onclick, quiet) {
 const message = ([bold, rest]) => element("p", {}, element("strong", {}, bold), " " + rest);
 
 function caseFile() {
-  const found = solved().map((name) => element("li", {}, element("strong", {}, `${CASES[name].year}. `), CASES[name].evidence));
+  const found = solved().sort((a, b) => CASES[a].year - CASES[b].year).map((name) => element("li", {}, element("strong", {}, `${CASES[name].year}. `), CASES[name].evidence));
   return found.length ? element("ul", { className: "evidence" }, ...found) : element("p", {}, "Empty so far. Every case you solve adds a line.");
 }
 
@@ -141,7 +141,7 @@ function showBriefing() {
   const rule = (title, text) => element("div", {}, element("h3", {}, title), element("p", {}, text));
   show(element("div", { className: "still" }, drawMap()), [
     element("h1", {}, "Get your team ready"),
-    element("p", { className: "lede" }, "Six stops across New Orleans, each one a real killing. Take them in any order. Walking to all six is about two and a half miles."),
+    element("p", { className: "lede" }, "Six stops across New Orleans, each one a real killing. The numbers follow the shortest walk, about two and a quarter miles, but you can take them in any order."),
     element("div", { className: "briefing" },
       element("label", { htmlFor: "team" }, "Team name"), team,
       element("fieldset", {}, element("legend", {}, "Where are you playing?"), where),

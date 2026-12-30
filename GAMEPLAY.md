@@ -1,6 +1,6 @@
 # How Murder Atlas is played
 
-One map covers the French Quarter, downtown and Central City. Walking to all six stops is about two and a half miles. Every numbered stop is a different real case. A team goes to a stop, solves its one clue and adds a line to the case file. Stops can be done in any order. The lowest time wins.
+One map covers the French Quarter, downtown and Central City. Walking to all six stops is about two and a quarter miles. Every numbered stop is a different real case. A team goes to a stop, solves its one clue and adds a line to the case file. Stops can be done in any order. The lowest time wins.
 
 One phone is enough for a team. There are no accounts, no booking and no set start time.
 
@@ -9,11 +9,21 @@ One phone is enough for a team. There are no accounts, no booking and no set sta
 | | Case | Year | Where |
 | --- | --- | --- | --- |
 | 1 | The house on Royal Street (Delphine LaLaurie) | 1834 | 1140 Royal Street |
-| 2 | The will on Basin Street (Kate Townsend) | 1883 | Elk Place at Cleveland Avenue |
-| 3 | The chief on Girod Street (David Hennessy) | 1890 | Girod and Loyola |
-| 4 | The night on Rousseau Street (Hannah Mabry) | 1900 | Marker at Oretha Castle Haley and Martin Luther King Jr. |
-| 5 | The Axeman's letter (Joseph and Catherine Maggio) | 1918 | Preservation Hall, 726 St. Peter Street |
-| 6 | The trunks on Ursulines (Theresa and Leonide Moity) | 1927 | 715 Ursulines Avenue |
+| 2 | The trunks on Ursulines (Theresa and Leonide Moity) | 1927 | 715 Ursulines Avenue |
+| 3 | The Axeman's letter (Joseph and Catherine Maggio) | 1918 | Preservation Hall, 726 St. Peter Street |
+| 4 | The will on Basin Street (Kate Townsend) | 1883 | Elk Place at Cleveland Avenue |
+| 5 | The chief on Girod Street (David Hennessy) | 1890 | Girod and Loyola |
+| 6 | The night on Rousseau Street (Hannah Mabry) | 1900 | Marker at Oretha Castle Haley and Martin Luther King Jr. |
+
+The numbers follow the shortest walk. Distances are measured along the streets on the map:
+
+| Walk | Miles |
+| --- | --- |
+| 1 to 2 | 0.1 |
+| 2 to 3 | 0.3 |
+| 3 to 4 | 0.8 |
+| 4 to 5 | 0.5 |
+| 5 to 6 | 0.6 |
 
 A **stop** is the place on the map. A **case** is the murder story told there.
 
@@ -54,8 +64,8 @@ To change the minutes or ranks, edit the first lines of `game.js`. Every screen 
 
 ## Check before anyone pays to play
 
-- Stop 5 is tied to the case by the Axeman's jazz letter. No killing happened at Preservation Hall, which opened in 1961. The Maggios were killed at Upperline and Magnolia.
+- Stop 3 is tied to the case by the Axeman's jazz letter. No killing happened at Preservation Hall, which opened in 1961. The Maggios were killed at Upperline and Magnolia.
 - Visit all six stops. Nobody has yet.
-- Read the marker at stop 4 and make sure the clue matches it.
-- Stop 2 is placed from an address that has been renumbered twice.
-- Stop 6 is a private home. Check that a group on the sidewalk is no trouble.
+- Read the marker at stop 6 and make sure the clue matches it.
+- Stop 4 is placed from an address that has been renumbered twice.
+- Stop 2 is a private home. Check that a group on the sidewalk is no trouble.
