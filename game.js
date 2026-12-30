@@ -1,16 +1,14 @@
-// Runs a case from briefing to verdict: clue.html#hennessy
+// Runs the hunt: clue.html
 //
-// briefing -> (walk -> clue) for every stop -> verdict
+// briefing -> map -> (find a stop -> clue) for every stop, in any order -> verdict
 //
 // The game is saved on the player's own phone, so a team can close the page and come back.
+// clue.html#hennessy opens the way to that stop, once the clock is running.
 const PENALTY = { hint: 2, wrong: 5, reveal: 10 }; // minutes
 const RANKS = [[6, "Chief"], [4, "Captain"], [2, "Detective"], [0, "Patrol officer"]]; // clean answers needed
 
-const caseName = location.hash.match(/^#([a-z]+)/)?.[1];
-const name = Object.hasOwn(CASES, caseName ?? "") ? caseName : Object.keys(CASES)[0];
-const mystery = CASES[name];
-const stops = mystery.clues;
-const saveKey = `murder-atlas-${name}-1`;
+const names = Object.keys(CASES);
+const saveKey = "murder-atlas-map-1";
 let game = load();
 
 /* ---------- Saving and the clock ---------- */
@@ -30,19 +28,21 @@ function save() {
 function newGame(team, atHome) {
   return {
     team, atHome,
-    screen: "walk",      // walk, clue or verdict
-    stop: 1,
-    log: stops.map(() => ({ wrong: [], hint: false, revealed: false, solved: false })),
+    screen: "map",       // map, walk, clue or verdict
+    stop: null,          // the name of the case they are on
+    log: Object.fromEntries(names.map((name) => [name, { wrong: [], hint: false, revealed: false, solved: false }])),
     walked: 0,           // milliseconds on the clock before it was last started
     since: Date.now(),   // when the clock was last started, or null while it is stopped
   };
 }
 
 const played = () => game.walked + (game.since ? Date.now() - game.since : 0);
-const penalties = () => game.log.reduce((total, entry) => total + entry.wrong.length * PENALTY.wrong
+const entries = () => Object.values(game.log);
+const solved = () => names.filter((name) => game.log[name].solved);
+const penalties = () => entries().reduce((total, entry) => total + entry.wrong.length * PENALTY.wrong
   + (entry.hint ? PENALTY.hint : 0) + (entry.revealed ? PENALTY.reveal : 0), 0);
 const totalTime = () => played() + penalties() * 60000;
-const cleanAnswers = () => game.log.filter((entry) => entry.solved && !entry.wrong.length && !entry.hint && !entry.revealed).length;
+const cleanAnswers = () => entries().filter((entry) => entry.solved && !entry.wrong.length && !entry.hint && !entry.revealed).length;
 
 function stopClock() {
   game.walked = played();
@@ -70,8 +70,13 @@ function button(text, onclick, quiet) {
 const message = ([bold, rest]) => element("p", {}, element("strong", {}, bold), " " + rest);
 
 function caseFile() {
-  const found = stops.filter((stop, i) => game.log[i].solved).map((stop) => element("li", {}, stop.evidence));
-  return found.length ? element("ol", { className: "evidence" }, ...found) : element("p", {}, "Empty so far. Every clue you solve adds a line.");
+  const found = solved().map((name) => element("li", {}, element("strong", {}, `${CASES[name].year}. `), CASES[name].evidence));
+  return found.length ? element("ul", { className: "evidence" }, ...found) : element("p", {}, "Empty so far. Every case you solve adds a line.");
+}
+
+function go(screen, stop = game.stop) {
+  Object.assign(game, { screen, stop });
+  render();
 }
 
 // Puts a screen on the page. `picture` goes on the left, `text` on the right, `below` in the white band.
@@ -88,8 +93,7 @@ function show(picture, text, below) {
 }
 
 function tick() {
-  const label = !game ? "" : game.screen === "verdict" ? "Case closed" : `Stop ${game.stop} of ${stops.length}`;
-  document.getElementById("progress").textContent = label;
+  document.getElementById("progress").textContent = game ? `${solved().length} of ${names.length} solved` : "";
   document.getElementById("time").textContent = game ? clockText(totalTime()) : "";
   document.getElementById("break").hidden = !game?.since;
 }
@@ -100,7 +104,17 @@ function render() {
   else if (game.screen === "verdict") showVerdict();
   else if (!game.since) showBreak();
   else if (game.screen === "walk") showWalk();
-  else showClue();
+  else if (game.screen === "clue") showClue();
+  else showMap();
+}
+
+// Pins and list links lead to #name. The address is cleared afterward so the same pin works twice.
+function followAddress() {
+  const name = location.hash.slice(1);
+  if (!game || !Object.hasOwn(CASES, name)) return false;
+  history.replaceState(null, "", "#");
+  if (game.since && game.screen !== "verdict") go(game.log[name].solved ? "clue" : "walk", name);
+  return true;
 }
 
 /* ---------- Screens ---------- */
@@ -109,56 +123,67 @@ function showBriefing() {
   const team = element("input", { id: "team", maxLength: 40, autocomplete: "off", placeholder: "The Night Watch" });
   const place = (value, text, checked) => element("label", { className: "pick" },
     element("input", { type: "radio", name: "where", value, checked }), text);
-  const where = element("div", { className: "choices" }, place("street", "Downtown, on foot", true), place("home", "At home", false));
+  const where = element("div", { className: "choices" }, place("street", "Around the city", true), place("home", "At home", false));
   const start = () => {
     game = newGame(team.value.trim() || team.placeholder, where.querySelector("input:checked").value === "home");
-    render();
+    if (!followAddress()) render();
   };
   team.addEventListener("keydown", (event) => { if (event.key === "Enter") start(); });
-  const form = element("div", { className: "briefing" },
-    element("label", { htmlFor: "team" }, "Team name"), team,
-    element("fieldset", {}, element("legend", {}, "Where are you playing?"), where),
-    button("Start the clock", start));
 
   const rule = (title, text) => element("div", {}, element("h3", {}, title), element("p", {}, text));
-  show(drawMap(stops, 1, true), [
-    element("h1", {}, mystery.title),
-    element("p", { className: "lede" }, mystery.briefing),
-    form,
+  show(element("div", { className: "still" }, drawMap()), [
+    element("h1", {}, "Get your team ready"),
+    element("p", { className: "lede" }, "Six stops across New Orleans, each one a real killing. Take them in any order. They’re miles apart, so plan on a car, a bike or the streetcar."),
+    element("div", { className: "briefing" },
+      element("label", { htmlFor: "team" }, "Team name"), team,
+      element("fieldset", {}, element("legend", {}, "Where are you playing?"), where),
+      button("Start the clock", start)),
   ], [
     element("h2", {}, "The rules"),
     element("div", { className: "points" },
-      rule("Lowest time wins", "The clock runs from the first stop to your verdict. Play against another team or your own best."),
-      rule(`Hint, ${PENALTY.hint} minutes`, "One nudge for each clue, if you ask for it."),
+      rule("Lowest time wins", "The clock runs until your last case. Play another team or your own best."),
+      rule(`Hint, ${PENALTY.hint} minutes`, "One nudge for each case, if you ask for it."),
       rule(`Wrong answer, ${PENALTY.wrong} minutes`, "Talk it over before you tap."),
-      rule(`Give up, ${PENALTY.reveal} minutes`, "We’ll tell you the answer and you keep walking."),
-      rule("Take a break", "Stop the clock for a drink or a red light. Never run for time."),
-      rule("Name the killer", "Your case file grows as you go. You’ll need it at the last stop.")),
+      rule(`Give up, ${PENALTY.reveal} minutes`, "We’ll tell you the answer and you move on."),
+      rule("Take a break", "Stop the clock for lunch, or until tomorrow. Never drive for time."),
+      rule("Fill the case file", "Each case you solve adds a line. Fill all six to finish.")),
   ]);
 }
 
-function showWalk() {
-  const stop = stops[game.stop - 1];
-  const arrive = button(game.atHome ? "Go there" : "We’re here", () => { game.screen = "clue"; render(); });
-  const actions = element("div", { className: "actions" }, arrive);
-  if (!game.atHome) {
-    actions.append(element("a", {
-      className: "button quiet", target: "_blank", rel: "noopener",
-      href: "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=" + encodeURIComponent(stop.destination),
-    }, "Open in Google Maps"));
-  }
-  show(drawMap(stops, game.stop, false), [
-    element("p", { className: "place" }, game.stop === 1 ? "Your first stop" : "Your next stop"),
-    element("h1", {}, stop.place),
-    element("p", { className: "lede" }, stop.directions),
-    actions,
+function showMap() {
+  const done = solved();
+  const list = element("ol", { className: "stops" }, ...names.map((name) => element("li", {},
+    element("a", { href: `#${name}` }, CASES[name].title),
+    ` ${game.log[name].solved ? "Solved" : CASES[name].year}`)));
+  const end = done.length ? [element("div", { className: "actions" }, button("End the hunt here", () => { stopClock(); go("verdict"); }, true))] : [];
+  show(drawMap(done), [
+    element("h1", {}, done.length ? "Where next?" : "Pick a stop"),
+    element("p", { className: "lede" }, "Tap a number on the map, or choose from the list."),
+    list, ...end,
   ], [element("h2", {}, "Case file"), caseFile(), startOver()]);
 }
 
+function showWalk() {
+  const stop = CASES[game.stop];
+  const actions = element("div", { className: "actions" }, button(game.atHome ? "Go there" : "We’re here", () => go("clue")));
+  if (!game.atHome) {
+    actions.append(element("a", {
+      className: "button quiet", target: "_blank", rel: "noopener",
+      href: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(stop.destination),
+    }, "Open in Google Maps"));
+  }
+  actions.append(button("Pick another stop", () => go("map"), true));
+  show(drawMap(solved(), game.stop), [
+    element("p", { className: "place" }, `Stop ${names.indexOf(game.stop) + 1}, ${stop.year}`),
+    element("h1", {}, stop.title),
+    element("p", { className: "lede" }, stop.directions),
+    actions,
+  ], []);
+}
+
 function showClue() {
-  const stop = stops[game.stop - 1];
-  const entry = game.log[game.stop - 1];
-  const last = game.stop === stops.length;
+  const stop = CASES[game.stop];
+  const entry = game.log[game.stop];
   const result = element("div", { className: "result", ariaLive: "polite" });
 
   const choices = stop.answers.map((answer) => element("button", {
@@ -172,15 +197,15 @@ function showClue() {
 
   const hint = button(`Hint, adds ${PENALTY.hint} min`, () => { entry.hint = true; update(); }, true);
   const giveUp = button(`Give up, adds ${PENALTY.reveal} min`, () => { entry.revealed = entry.solved = true; update(); }, true);
-  const help = element("div", { className: "actions" }, hint, giveUp);
   const file = element("div");
 
   function update(note) {
+    const finished = solved().length === names.length;
+    if (finished && game.since) stopClock();
     save();
     choices.forEach((choice, i) => {
       const answer = stop.answers[i];
-      const right = entry.solved && answer === stop.answer;
-      choice.setAttribute("aria-pressed", right);
+      choice.setAttribute("aria-pressed", entry.solved && answer === stop.answer);
       choice.classList.toggle("out", entry.wrong.includes(answer));
       choice.setAttribute("aria-disabled", entry.solved || entry.wrong.includes(answer));
     });
@@ -188,39 +213,27 @@ function showClue() {
     giveUp.hidden = entry.solved;
     result.replaceChildren(...[note, entry.hint && !entry.solved && message(stop.nudge)].filter(Boolean));
     if (entry.solved) {
-      if (last && game.since) { stopClock(); save(); }
-      result.append(message(stop.solved), button(last ? "See your verdict" : "Where next?", next));
+      result.append(message(stop.solved),
+        finished ? button("See your time", () => go("verdict")) : button("Back to the map", () => go("map")));
     }
     file.replaceChildren(caseFile());
     tick();
-  }
-
-  function next() {
-    if (last) game.screen = "verdict";
-    else { game.stop += 1; game.screen = "walk"; }
-    render();
   }
 
   show(element("img", { className: "door", src: stop.image, alt: stop.alt }), [
     element("h1", {}, stop.question),
     element("p", { className: "place" }, stop.place),
     element("p", { className: "lede" }, stop.story),
-    ...(game.atHome && stop.atHome ? [element("p", { className: "lede" }, stop.atHome)] : []),
-    element("fieldset", {}, element("legend", {}, last ? "Make your accusation" : "Pick an answer"),
-      element("div", { className: "choices" }, ...choices)),
-    result, help,
-  ], [
-    element("div", { className: "split top" },
-      element("div", {}, element("h2", {}, "Case file"), file, startOver()),
-      drawMap(stops, game.stop, true)),
-  ]);
+    element("fieldset", {}, element("legend", {}, "Pick an answer"), element("div", { className: "choices" }, ...choices)),
+    result, element("div", { className: "actions" }, hint, giveUp),
+  ], [element("h2", {}, "Case file"), file]);
   update();
 }
 
 function showBreak() {
   // The clock also stops on the last answer, before the verdict is opened.
-  if (game.log.at(-1).solved) return showClue();
-  show(drawMap(stops, game.stop, game.screen === "clue"), [
+  if (solved().length === names.length) return showClue();
+  show(element("div", { className: "still" }, drawMap(solved(), game.screen === "map" ? null : game.stop)), [
     element("h1", {}, "The clock is stopped"),
     element("p", { className: "lede" }, "Your place is saved on this phone. Come back whenever you like."),
     element("div", { className: "actions" }, button("Start the clock again", () => { game.since = Date.now(); render(); })),
@@ -230,21 +243,21 @@ function showBreak() {
 function showVerdict() {
   const clean = cleanAnswers();
   const rank = RANKS.find(([needed]) => clean >= needed)[1];
-  const result = `${game.team} closed “${mystery.title}” in ${clockText(totalTime())}, with ${clean} of ${stops.length} clues solved clean. Rank: ${rank}.`;
+  const result = `${game.team} solved ${solved().length} of ${names.length} New Orleans murders in ${clockText(totalTime())}, ${clean} of them clean. Rank: ${rank}.`;
   const copy = button("Copy our result", async () => {
     try { await navigator.clipboard.writeText(`${result} Murder Atlas: New Orleans`); copy.textContent = "Copied"; }
     catch { copy.textContent = "Couldn’t copy. Take a screenshot"; }
   });
   const figure = (label, value) => element("div", {}, element("dt", {}, label), element("dd", {}, value));
-  show(drawMap(stops, stops.length, true), [
+  show(element("div", { className: "still" }, drawMap(solved())), [
     element("p", { className: "place" }, `${game.team}, your final time`),
     element("h1", {}, clockText(totalTime())),
     element("dl", { className: "score" },
-      figure("On the clock", clockText(played())),
-      figure("Added", `${penalties()} min`),
-      figure("Solved clean", `${clean} of ${stops.length}`),
+      figure("Cases solved", `${solved().length} of ${names.length}`),
+      figure("Solved clean", `${clean} of ${names.length}`),
+      figure("Minutes added", String(penalties())),
       figure("Rank", rank)),
-    element("div", { className: "actions" }, copy, element("a", { className: "button quiet", href: "index.html#cases" }, "Back to the cases")),
+    element("div", { className: "actions" }, copy, element("a", { className: "button quiet", href: "index.html" }, "Back to the cover")),
   ], [element("h2", {}, "What you found"), caseFile(), startOver()]);
 }
 
@@ -260,5 +273,6 @@ function startOver() {
 
 document.getElementById("break").addEventListener("click", () => { stopClock(); render(); });
 setInterval(tick, 1000);
-document.title = `${mystery.title} | Murder Atlas: New Orleans`;
-render();
+addEventListener("hashchange", followAddress);
+if (!followAddress()) render();
+else if (!game.since || game.screen === "verdict") render();

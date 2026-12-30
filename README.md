@@ -3,20 +3,26 @@
 
 A scavenger hunt through real New Orleans murders.
 
+One map of the city with six stops. Each stop is a different case with one clue.
+
 ### How to play it
 
-Open `index.html` in a browser and choose "Take the case". The rules, the flow of screens and the numbers you can change are in [GAMEPLAY.md](GAMEPLAY.md).
+Open `index.html` in a browser. The rules, the flow of screens and the numbers you can change are in [GAMEPLAY.md](GAMEPLAY.md).
 
 ### Files
 
-- `index.html`: the home page. The cover is the Hennessy case.
-- `clue.html`: where a case is played, such as `clue.html#hennessy`
-- `clue-data.js`: every stop, question, hint, direction and case file line
+- `index.html` and `cover.js`: the home page, with the map on the cover
+- `clue.html`: where the hunt is played. `clue.html#hennessy` leads to that stop
+- `clue-data.js`: every stop, question, hint and direction
 - `game.js`: the screens, the clock and the score
-- `map.js`: the players' map, traced from an 1845 plan of the city
+- `map.js`: the city map and its pins
 - `styles.css`: the look of every page
 
-To add a stop, add an entry to `clue-data.js`. The notes at the top of that file say what goes in each line.
+To add a stop, add an entry to `clue-data.js`. It gets a pin and a number by itself.
+
+### The six-stop Hennessy walk
+
+An earlier version followed Hennessy's last walk through six stops downtown. It is kept whole on the [hennessy-walk branch](https://github.com/KevinKolb/mano/tree/hennessy-walk).
 
 ### Home page mockups
 

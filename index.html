@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murder Atlas: New Orleans</title>
-<meta name="description" content="A scavenger hunt through real New Orleans murders. Solve a clue, get an address, go and find the next one.">
+<meta name="description" content="A scavenger hunt through real New Orleans murders. One map, six stops, and a clue to solve at each.">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,59 +16,49 @@
   <a class="brand" href="#cover">Murder Atlas: New Orleans</a>
   <nav aria-label="Main">
     <a href="#how">How it works</a>
-    <a href="#cases">Cases</a>
+    <a href="#cases">Stops</a>
   </nav>
 </header>
 
 <main>
   <section class="hero split" id="cover">
-    <img class="door" src="img/hennessy-4.webp" alt="Newspaper drawing of police chief David Hennessy firing his revolver into a dark street">
+    <div id="map"></div>
     <div class="hero-text">
-      <h1>Who shot the chief?</h1>
-      <p class="lede">New Orleans, October 15, 1890. Police chief David Hennessy is walking home late when shotguns open fire. Murder Atlas is a scavenger hunt through real murders, and this is your first case. Walk his last route, solve a clue at every stop and name the killer.</p>
-      <p class="place">Six stops, about a mile on foot</p>
-      <div class="actions"><a class="button" href="clue.html#hennessy">Take the case</a><a class="button quiet" href="#how">How it works</a></div>
+      <h1>Six murders. One city.</h1>
+      <p class="lede">Murder Atlas is a scavenger hunt through real New Orleans killings, from 1834 to 1918. Every number is a place where it happened or is remembered. Go there, solve the clue and fill your case file.</p>
+      <div class="actions"><a class="button" href="clue.html">Start the hunt</a><a class="button quiet" href="#how">How it works</a></div>
     </div>
   </section>
 
   <section class="dark" id="how">
-    <h2>Walk it, solve it, name who did it</h2>
+    <h2>Drive it, bike it or play from home</h2>
     <div class="points">
-      <div><h3>Follow the map</h3><p>It shows your next stop, and nothing past that.</p></div>
-      <div><h3>Solve it on the spot</h3><p>Each stop has one question. Get it right and it goes in your case file.</p></div>
+      <div><h3>Pick any stop</h3><p>The whole map is open. Start with the closest one or the oldest one.</p></div>
+      <div><h3>Solve it on the spot</h3><p>Each stop has one case and one question.</p></div>
       <div><h3>Watch the clock</h3><p>Hints and wrong answers add minutes. Take a break whenever you like.</p></div>
-      <div><h3>Name the killer</h3><p>At the last stop you make your accusation and get your team’s time.</p></div>
+      <div><h3>Close all six</h3><p>Finish the case file and get your team’s time and rank.</p></div>
     </div>
   </section>
 
   <section class="cases" id="cases">
-    <h2>The cases</h2>
-    <article class="case"><h3>Who shot the chief?</h3><p>Follow police chief David Hennessy on his last walk home. Six clues through downtown, October 1890.</p><p class="where"><a href="clue.html#hennessy">Play this case</a></p></article>
-    <article class="case"><h3>The house on Royal Street</h3><p>A fire, an angry crowd and an owner who got away. French Quarter, 1834.</p><p class="where">Coming later</p></article>
-    <article class="case"><h3>The Axeman’s letter</h3><p>A killer who said he would spare any house with a jazz band. Uptown, 1918 and 1919.</p><p class="where">Coming later</p></article>
-  </section>
-
-  <section class="split map-band" id="map">
-    <div class="hero-text">
-      <h2>Your map starts here</h2>
-      <p class="lede">The case opens at Tulane and Loyola avenues, downtown. The rest of the route fills in as you solve it.</p>
-    </div>
-    <div id="start-map"></div>
+    <h2>The stops</h2>
+    <div id="stops"></div>
   </section>
 
   <section class="start">
     <h2>Get a team together</h2>
-    <div><p>One phone is enough for everybody. You can also play from home.</p><a class="button" href="clue.html#hennessy">Start the first case</a></div>
+    <div><p>One phone is enough for everybody.</p><a class="button" href="clue.html">Start the hunt</a></div>
   </section>
 </main>
 
 <footer class="site-footer">
   <span>Murder Atlas: New Orleans</span>
   <span>Stay on the sidewalk. These are real homes and businesses.</span>
+  <span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
   <a href="attributions.html">Attributions</a>
 </footer>
 <script src="clue-data.js"></script>
 <script src="map.js"></script>
-<script>document.getElementById("start-map").append(drawMap(CASES.hennessy.clues, 1, true));</script>
+<script src="cover.js"></script>
 </body>
 </html>

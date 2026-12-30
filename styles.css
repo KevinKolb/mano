@@ -83,30 +83,34 @@ legend { padding: 0 0 10px; font-weight: 600; }
 .pick { display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 12px 16px; background: #fff; cursor: pointer; }
 .pick input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
 .paper .points h3 { margin: 0 0 6px; color: inherit; }
-.paper .evidence { max-width: 40em; margin: 0; padding-left: 24px; display: grid; gap: 10px; font-size: 19px; }
-.paper .evidence li::marker { font-weight: 900; }
+.paper .evidence { max-width: 40em; margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 19px; }
 .paper .actions { margin-top: 28px; }
-.top { align-items: start; }
 .score { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px 28px; margin: 0; }
 .score dt { font-weight: 600; }
 .score dd { margin: 0; font-size: 26px; font-weight: 900; }
 
-/* Map */
+/* Map: thin ink streets, black water, numbered pins */
 .map { display: block; width: 100%; max-width: 620px; justify-self: center; font-family: inherit; }
-.map path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.street-edge { stroke: var(--ink); stroke-width: 40; }
-.street { stroke: var(--pale); stroke-width: 33; }
-.street-edge.wide { stroke-width: 72; }
-.street.wide { stroke-width: 65; }
-.map .square { fill: var(--ink); }
-.walk { stroke: var(--ink); stroke-width: 19; }
-.walk.next { stroke-dasharray: 2 32; stroke-width: 21; }
-.street-name { font-size: 44px; font-weight: 600; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--absinthe); stroke-width: 12px; stroke-linejoin: round; }
-.paper .street-name { stroke: #fff; }
-.pin circle { fill: var(--ink); stroke: var(--absinthe); stroke-width: 6; }
-.pin text { font-size: 48px; font-weight: 900; text-anchor: middle; fill: #fff; }
-.pin.here circle { fill: #fff; stroke: var(--ink); stroke-width: 14; }
-.pin.here text { fill: var(--ink); }
+.still { width: 100%; max-width: 620px; justify-self: center; pointer-events: none; }
+.map path { fill: none; stroke: var(--ink); stroke-linejoin: round; stroke-linecap: round; }
+.map .water { fill: var(--ink); stroke: none; }
+.map .park { fill: var(--pale); stroke: none; }
+.map .res { stroke-width: .7; opacity: .45; }
+.map .small { stroke-width: 1.2; opacity: .75; }
+.map .mid { stroke-width: 2.4; }
+.map .big { stroke-width: 4; }
+.map .label { font-size: 32px; font-weight: 600; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--absinthe); stroke-width: 10px; stroke-linejoin: round; }
+.map .on-water { fill: var(--absinthe); stroke: var(--ink); }
+.pin circle { fill: #fff; stroke: var(--ink); stroke-width: 7; }
+.pin text { font-size: 36px; font-weight: 900; text-anchor: middle; fill: var(--ink); }
+.pin:hover circle, .pin:focus-visible circle { fill: var(--absinthe); }
+.pin:focus-visible { outline: none; }
+.pin.done circle { fill: var(--ink); stroke: var(--absinthe); }
+.pin.done text { fill: #fff; }
+.pin.here circle { stroke-width: 13; }
+.stops { margin: 0; padding-left: 26px; display: grid; gap: 4px; font-size: 19px; }
+.stops li::marker { font-weight: 900; }
+.stops a { display: inline-block; padding: 8px 6px 8px 2px; font-weight: 600; }
 
 /* How it works */
 .dark { background: var(--ink); color: #fff; padding: 64px var(--gutter); }
@@ -123,10 +127,6 @@ legend { padding: 0 0 10px; font-weight: 600; }
 }
 .case h3 { font-size: 28px; }
 .case .where { font-weight: 600; }
-
-/* Map on the home page */
-.map-band { padding: 64px var(--gutter); }
-.map-band .hero-text { padding: 0; }
 
 /* Closing band */
 .start { border-top: 3px solid var(--ink); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; padding: 64px var(--gutter); }

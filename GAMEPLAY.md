@@ -1,59 +1,46 @@
 # How Murder Atlas is played
 
-A team follows one real case on foot. They walk to a stop, solve one question there, add what they learned to a case file and get the next stop. At the last stop they name the killer. The lowest time wins.
+One map covers all of New Orleans. Every numbered stop is a different real case. A team goes to a stop, solves its one clue and adds a line to the case file. Stops can be done in any order. The lowest time wins.
 
 One phone is enough for a team. There are no accounts, no booking and no set start time.
+
+## The stops
+
+| | Case | Year | Where | Status |
+| --- | --- | --- | --- | --- |
+| 1 | The house on Royal Street (Delphine LaLaurie) | 1834 | 1140 Royal Street | Suggested |
+| 2 | The duel in the park (Thimécourt and Pulaga) | 1840 | Dueling Oaks, City Park | Suggested |
+| 3 | The will on Basin Street (Kate Townsend) | 1883 | Elk Place at Cleveland Avenue | Suggested |
+| 4 | The chief on Girod Street (David Hennessy) | 1890 | Girod and Loyola | Chosen |
+| 5 | The night on Rousseau Street (Hannah Mabry) | 1900 | Marker at Oretha Castle Haley and Martin Luther King Jr. | Suggested |
+| 6 | The Axeman's letter (Joseph and Catherine Maggio) | 1918 | Upperline and Magnolia | Suggested |
 
 ## The flow
 
 | Screen | What players see | What moves them on |
 | --- | --- | --- |
-| Cover | The Hennessy case | Take the case |
-| Briefing | The starting point on the map, the rules, team name, on foot or at home | Start the clock |
-| Walk | The map with a dotted line to the next stop, directions, a Google Maps link, the case file | We're here |
+| Cover | The city map with its pins | Start the hunt, or any pin |
+| Briefing | The rules, team name, around the city or at home | Start the clock |
+| Map | Every stop, with solved ones filled in black, and the case file | Any pin |
+| Getting there | The stop on the map, how to find it, a Google Maps link | We're here |
 | Clue | An engraving, one question and four answers | The right answer, or giving up |
-| Solved | What really happened, and a new line in the case file | Where next? |
-| Accusation | The last question, with the full case file under it | Naming the answer, which stops the clock |
-| Verdict | Final time, added minutes, clues solved clean, rank and the whole route | Copy our result |
+| Solved | What really happened, and a new line in the case file | Back to the map |
+| Finish | Final time, cases solved, clues solved clean and rank | Copy our result |
 
-Walk, Clue and Solved repeat at every stop.
+A team can also end the hunt early from the map, and gets a time for the stops it solved.
 
 ## The rules
 
 | Move | Cost |
 | --- | --- |
-| Hint, one for each clue | 2 minutes |
+| Hint, one for each case | 2 minutes |
 | Wrong answer, which is then crossed out | 5 minutes |
 | Give up and see the answer | 10 minutes |
 | Take a break, which stops the clock | Free |
 
-A clue is "solved clean" with no hint, no wrong answer and no giving up. Clean clues set the rank:
-
-| Clean clues | Rank |
-| --- | --- |
-| 6 | Chief |
-| 4 or 5 | Captain |
-| 2 or 3 | Detective |
-| 0 or 1 | Patrol officer |
+A case is "solved clean" with no hint, no wrong answer and no giving up. Clean cases set the rank: 6 is Chief, 4 or 5 is Captain, 2 or 3 is Detective, and fewer is Patrol officer.
 
 To change the minutes or ranks, edit the first lines of `game.js`. Every screen updates from there.
-
-## The map
-
-- It shows the stops reached so far and the next one. Later stops stay hidden.
-- The walk to the next stop is dotted, and turns solid on arrival.
-- The street angles and spacing are traced from Norman's Plan of New Orleans, 1845. Street names are today's. Some blocks have been cleared or merged since, so players use the Google Maps link for exact directions.
-
-## The Hennessy route
-
-1. Tulane and Loyola avenues
-2. South Rampart and Poydras
-3. South Rampart and Girod
-4. Girod and Loyola
-5. Lafayette Square, at the Henry Clay statue
-6. Lafayette Square, facing Gallier Hall
-
-It is about a mile, estimated from the map.
 
 ## Worth knowing
 
@@ -63,6 +50,6 @@ It is about a mile, estimated from the map.
 
 ## Check before anyone pays to play
 
-- Walk the route. Nobody has yet.
-- Read the base of the Clay statue and make sure clue 5 matches it.
-- Time the walk with a real team, then settle the minutes above.
+- Visit all six stops. Nobody has yet.
+- Read the marker at stop 5 and make sure the clue matches it.
+- Stop 3 is placed from an address that has been renumbered twice.
