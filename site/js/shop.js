@@ -69,7 +69,7 @@ function previewCheckout(atlas) {
 export function buyBox(atlas) {
   const { name, price, stops } = ATLASES[atlas];
   const note = el("p", { className: "problem", role: "alert" });
-  const buy = button(`Buy the ${name} atlas`, async () => {
+  const buy = button(`Buy the ${name} edition`, async () => {
     if (PREVIEW) return previewCheckout(atlas);
     buy.disabled = true; note.textContent = "";
     try { location.href = (await post("/api/checkout", { atlas })).url; }

@@ -104,6 +104,9 @@ a.pin:hover, .pin.here { color: #fff; background: #c4161c; transform: translate(
 .figures dt { font: 600 14px/1.3 var(--font-label); }
 .figures dd { font: 400 30px/1.1 Fat, serif; }
 
+.cartouche .tagline { font: 400 27px/1.2 Script, cursive; color: #c4161c; }
+h1 small, .volume small { display: block; font-size: .46em; line-height: 1.3; }
+
 /* The country, and the three city volumes */
 .country .cartouche { left: calc(var(--gutter) + 36px); top: 56px; width: min(470px, 35%); }
 .country .plane { grid-column: auto; border: 0; }

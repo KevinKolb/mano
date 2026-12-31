@@ -32,7 +32,7 @@ put("index", ...atlas.stops.map((stop, i) => {
     el("span", { className: "facts" }, `Stop ${i + 1}, ${stop.area}, square ${gridOf(atlas, stop.spot)}`), el("em", { className: "state" }, state)));
 }));
 
-if (owned) put("buy", el("div", { className: "buy" }, el("h2", {}, "You own this atlas"), el("p", {}, "To open it on another phone, use this code there."), el("p", { className: "access" }, savedCode(ID))));
+if (owned) put("buy", el("div", { className: "buy" }, el("h2", {}, "You own this edition"), el("p", {}, "To open it on another phone, use this code there."), el("p", { className: "access" }, savedCode(ID))));
 else put("buy", buyBox(ID));
 
 const closed = atlas.stops.filter((stop) => isClosed(game, stop.key) && stops[stop.key]);
