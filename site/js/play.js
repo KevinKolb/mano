@@ -19,6 +19,9 @@ let ticking = null; // the case whose clock is running
 
 const walk = makeWalk({ stops, covers: atlas.stops, city: atlas.name, solved: (key) => Boolean(game.log[key]?.parts[0]?.solved), onscreen: () => document.documentElement.dataset.stop });
 
+// Players have to be there. "At home" is only for trying the free case before a trip, and for testing in the preview.
+const homeAllowed = (key) => key === atlas.free || Boolean(document.querySelector('meta[name="preview"]'));
+
 const save = () => saveGame(ID, game);
 const paragraphs = (texts) => texts.map((text) => el("p", {}, text));
 
@@ -65,6 +68,7 @@ function showSealed(cover, number) {
 function showCase(stop, key, number) {
   const cover = atlas.stops[number - 1];
   const entry = entryFor(game, key, stop.parts.length);
+  const atHome = () => game.home && homeAllowed(key);
   if (!entry.closed) ticking = entry;
 
   // What the investigator says about an answer, in the words of the stop's own year.
@@ -122,13 +126,13 @@ function showCase(stop, key, number) {
     function draw(note) {
       save();
       if (log.solved) lock.finish(part.answer);
-      const away = game.home || log.missing;
+      const away = atHome() || log.missing;
       send.hidden = hint.hidden = giveUp.hidden = log.solved;
       hint.hidden ||= log.hint;
       missing.hidden = !part.onsite || log.solved || away;
       onward.hidden = !log.solved || entry.closed;
       // Players at home can't see the real thing, so they get it in words.
-      field.replaceChildren(...(part.onsite && !log.solved && away ? [say([game.home ? "What you’d see there." : "What it said.", part.onsite])] : []));
+      field.replaceChildren(...(part.onsite && !log.solved && away ? [say([atHome() ? "What you’d see there." : "What it said.", part.onsite])] : []));
       result.replaceChildren(...[note, log.hint && !log.solved && say(part.nudge), log.solved && say(part.after)].filter(Boolean));
       tick();
     }
@@ -149,8 +153,8 @@ function showCase(stop, key, number) {
         el("a", { className: "button quiet", target: "_blank", rel: "noopener", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(stop.destination)}` }, "Open in Google Maps"),
         el("a", { className: "button quiet", href: atlas.page }, "See the whole sheet"))),
     walk.box(),
-    el("fieldset", { className: "piles" }, el("legend", {}, "Where are you working from?"), place(false, "I’m standing there"), place(true, "At home"),
-      el("p", {}, "At home, I’ll tell you what the signs say.")));
+    homeAllowed(key) && el("fieldset", { className: "piles" }, el("legend", {}, "Where are you working from?"), place(false, "I’m standing there"), place(true, "At home"),
+      el("p", {}, key === atlas.free ? "Trying it before your trip? I’ll tell you what the signs say. The other six cases need you there." : "Only in this preview, for testing. On the real site, this case needs you there.")));
 
   main.replaceChildren(
     el("section", { className: "opening" },
