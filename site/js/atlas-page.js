@@ -3,7 +3,7 @@ import { ATLASES, PHONES, gridOf } from "./catalog.js";
 import { eraFor, loadFonts } from "./eras.js";
 import { el, button } from "./dom.js";
 import { loadGame, clearGame, isClosed, isClean, caseTime, penalties, clockText } from "./game.js";
-import { loadStops, buyBox, finishPurchase, savedCode, groupOf, shareButton, joinGroup } from "./shop.js";
+import { loadStops, buyBox, finishPurchase, savedCode, groupOf, shareButton, isBought, joinGroup } from "./shop.js";
 import { drawSheet } from "./sheet.js";
 import { makeWalk } from "./walk.js";
 
@@ -41,8 +41,9 @@ put("index", ...atlas.stops.map((stop, i) => {
 }));
 
 const count = el("p", { className: "count" });
-if (owned) groupOf(ID).then((group) => { if (group) count.textContent = `${group.used} of ${PHONES} phones opened`; });
-if (owned) put("buy", el("div", { className: "buy" }, el("h2", {}, "You own this edition"), el("p", { className: "access" }, savedCode(ID)),
+if (owned && isBought(savedCode(ID))) groupOf(ID).then((group) => { if (group) count.textContent = `${group.used} of ${PHONES} phones opened`; });
+if (owned && !isBought(savedCode(ID))) put("buy", el("div", { className: "buy" }, el("h2", {}, "Open for testing"), el("p", {}, "You used a test code, so all seven cases are open on this phone. It stops working when sales start.")));
+else if (owned) put("buy", el("div", { className: "buy" }, el("h2", {}, "You own this edition"), el("p", { className: "access" }, savedCode(ID)),
   el("p", {}, `This code opens it on up to ${PHONES} phones, yours included. Everyone plays their own game.`), count, shareButton(ID, savedCode(ID))));
 else put("buy", buyBox(ID));
 

@@ -140,3 +140,24 @@ test("the How It Works page gives the same number of phones", async () => {
   const word = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight"][PHONES];
   assert.match(page, new RegExp(`up to ${word} phones`));
 });
+
+test("the test code opens everything until there's a live Stripe key", async () => {
+  const at = (extra) => ({ ...env, TRY_CODE: "KK", ...extra });
+  const use = (setup, path, init) => worker.fetch(new Request(SITE + path, init), setup);
+  const type = (setup, code) => use(setup, "/api/unlock", { method: "POST", body: JSON.stringify({ atlas, code }) });
+  for (const setup of [at({ STRIPE_SECRET_KEY: undefined }), at()]) {
+    const answer = await type(setup, " kk ");
+    assert.equal(answer.status, 200);
+    const Cookie = cookies(answer);
+    assert.equal((await use(setup, PAID, { headers: { Cookie } })).status, 200);
+    // It isn't held to five phones.
+    for (let phone = 0; phone < PHONES + 1; phone += 1) assert.equal((await type(setup, "KK")).status, 200);
+    // Going live shuts both the code and the passes it gave out.
+    for (const live of ["sk_live_x", "rk_live_x"]) {
+      assert.equal((await type(at({ STRIPE_SECRET_KEY: live }), "KK")).status, 400);
+      assert.equal((await use(at({ STRIPE_SECRET_KEY: live }), PAID, { headers: { Cookie } })).status, 403);
+    }
+  }
+  assert.equal((await type(env, "KK")).status, 400);
+  assert.notEqual((await type(at({ STRIPE_SECRET_KEY: undefined }), "")).status, 200);
+});

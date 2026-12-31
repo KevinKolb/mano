@@ -28,6 +28,7 @@ It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never
 
 1. In Cloudflare, make a Worker from this repository. Call it `murder-atlas`, to match `wrangler.jsonc`, and set the Git branch to `atlas-store`.
 2. Add the secret `STRIPE_SECRET_KEY` to the Worker. Start with a test key.
+   Before Stripe is set up, the code `KK` opens everything. It comes from `TRY_CODE` in `wrangler.jsonc`, and the server ignores it once the key is a live one. Delete that line when you go live.
 3. Make this repository private before selling. The sealed stops and their answers are in it.
 4. In Stripe, turn on emailed receipts for successful payments. The buyer's access code is on the receipt. Fill in a support email under your business details too, because a player whose code has run out of swaps is told to write to the address on the receipt.
 5. In Stripe, fill in the head office under Tax settings, and add a registration for each state where you collect. Stripe adds no tax anywhere else. Do this in the sandbox and again in live mode, because neither copies the other.

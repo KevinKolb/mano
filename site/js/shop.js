@@ -42,7 +42,12 @@ async function loadPaid(atlas) {
 }
 
 export async function unlock(atlas, proof) {
-  if (PREVIEW) { remember(atlas, "MA-PREV-IEW0-00"); return "MA-PREV-IEW0-00"; }
+  if (PREVIEW) {
+    const typed = proof?.code?.trim().toUpperCase();
+    if (typed && typed !== "KK" && typed !== "MA-PREV-IEW0-00") throw new Error("That code doesn’t open this edition. Check each letter.");
+    remember(atlas, typed || "MA-PREV-IEW0-00");
+    return savedCode(atlas);
+  }
   const { code } = await post("/api/unlock", { atlas, ...proof });
   remember(atlas, code);
   return code;
@@ -55,6 +60,9 @@ export async function finishPurchase(atlas) {
   try { return { session, code: (await post("/api/unlock", { atlas, session })).code }; }
   catch (error) { return { error: error.message }; }
 }
+
+// A code that came with a purchase. The other kind is only for trying the site before sales start.
+export const isBought = (code) => /^MA-/.test(code || "");
 
 // How many phones the code is on, for a phone that's in the group. Null if the server doesn't say.
 export async function groupOf(atlas) {

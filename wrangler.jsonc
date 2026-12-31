@@ -5,6 +5,9 @@
   "main": "server/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": true },
+  // Opens everything without paying, for trying the site before sales start. It never works with a live Stripe key.
+  // Delete this line when you go live.
+  "vars": { "TRY_CODE": "KK" },
   // Counts the phones on each access code. See server/group.js.
   "durable_objects": { "bindings": [{ "name": "GROUPS", "class_name": "Group" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Group"] }]

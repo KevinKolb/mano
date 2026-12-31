@@ -100,9 +100,16 @@ async function checkout({ atlas }, url, env) {
 
 /* ---------- Unlocking ---------- */
 
+// TRY_CODE in wrangler.jsonc opens the atlas without a payment until there's a live Stripe key. Anyone can read it in the
+// repository, so its passes are for trying the site only. They're signed with the key, so changing the key ends them too.
+const trying = (env) => Boolean(env.TRY_CODE) && (!env.STRIPE_SECRET_KEY || /^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY));
+const TRIAL = "TRY";
+
 // A payment (session) by itself only gives back the code, so buying on a laptop doesn't use up a phone.
 // With open: true, or with a code, this phone joins the group. drop is the number of a phone to swap out when it's full.
 async function unlock({ atlas, session, code, open, drop }, url, request, env) {
+  if (!session && trying(env) && String(code || "").trim().toUpperCase() === env.TRY_CODE) return handPass(atlas, TRIAL, phoneOf(request) || newPhone(), { code: env.TRY_CODE }, url, env);
+
   const payment = session ? await paymentOfSession(String(session), env) : await paymentOfCode(String(code || ""), env);
   const { product, atlas: bought, access_code: owned } = payment?.metadata || {};
   if (product !== "murder-atlas" || bought !== atlas || !owned) throw new Refusal(404, session ? "I can’t find that payment." : "That code doesn’t open this edition. Check each letter. If you bought it just now, give it a minute.");
@@ -112,21 +119,25 @@ async function unlock({ atlas, session, code, open, drop }, url, request, env) {
 
   if (session && !open) return json({ code: owned });
 
-  const phone = phoneOf(request) || hex(crypto.getRandomValues(new Uint8Array(16)));
+  const phone = phoneOf(request) || newPhone();
   const group = await ask(env, owned, { action: "join", phone, kind: kindOf(request), drop });
   if (!group.open) throw new Refusal(409, `This code is already on ${PHONES} phones.`, { phones: group.phones, moves: group.moves });
+  return handPass(atlas, owned, phone, { code: owned, used: group.used }, url, env);
+}
 
+async function handPass(atlas, owned, phone, data, url, env) {
   const until = Date.now() + PASS_DAYS * 86400000;
   const mark = await sign(`${atlas}.${until}.${owned}.${phone}`, env);
   const rest = `SameSite=Lax${url.protocol === "https:" ? "; Secure" : ""}`;
-  const answer = json({ code: owned, used: group.used });
+  const answer = json(data);
   answer.headers.append("Set-Cookie", `phone=${phone}; Path=/; Max-Age=${PHONE_DAYS * 86400}; HttpOnly; ${rest}`);
   answer.headers.append("Set-Cookie", `pass_${atlas}=${until}.${owned}.${mark}; Path=/paid/${atlas}; Max-Age=${PASS_DAYS * 86400}; HttpOnly; ${rest}`);
   // The page reads this one. Safari clears what a page saves by itself after a week away, but not a cookie from the server.
-  answer.headers.append("Set-Cookie", `code_${atlas}=${owned}; Path=/; Max-Age=${PHONE_DAYS * 86400}; ${rest}`);
+  answer.headers.append("Set-Cookie", `code_${atlas}=${data.code}; Path=/; Max-Age=${PHONE_DAYS * 86400}; ${rest}`);
   return answer;
 }
 
+const newPhone = () => hex(crypto.getRandomValues(new Uint8Array(16)));
 const phoneOf = (request) => request.headers.get("Cookie")?.match(/(?:^|;\s*)phone=([0-9a-f]{32})(?:;|$)/)?.[1];
 
 function kindOf(request) {
@@ -160,8 +171,8 @@ async function paymentOfCode(typed, env) {
 /* ---------- The lock ---------- */
 
 async function key(env) {
-  if (!env.STRIPE_SECRET_KEY) throw new Refusal(503, "The shop isn’t open yet.");
-  return crypto.subtle.importKey("raw", encoder.encode(`murder-atlas pass ${env.STRIPE_SECRET_KEY}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+  if (!env.STRIPE_SECRET_KEY && !trying(env)) throw new Refusal(503, "The shop isn’t open yet.");
+  return crypto.subtle.importKey("raw", encoder.encode(`murder-atlas pass ${env.STRIPE_SECRET_KEY || "before the shop opens"}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 
 async function sign(text, env) {
@@ -174,11 +185,11 @@ const hex = (bytes) => [...bytes].map((byte) => byte.toString(16).padStart(2, "0
 async function sealed(request, atlas, rest, env) {
   if (!Object.hasOwn(ATLASES, atlas || "")) throw new Refusal(404, "There’s nothing here.");
   const phone = phoneOf(request);
-  const pass = request.headers.get("Cookie")?.match(new RegExp(`(?:^|;\\s*)pass_${atlas}=(\\d+)\\.(MA-[A-Z0-9-]{12})\\.([0-9a-f]{64})(?:;|$)`));
+  const pass = request.headers.get("Cookie")?.match(new RegExp(`(?:^|;\\s*)pass_${atlas}=(\\d+)\\.(MA-[A-Z0-9-]{12}|${TRIAL})\\.([0-9a-f]{64})(?:;|$)`));
   const mark = pass && Uint8Array.from(pass[3].match(/../g), (pair) => parseInt(pair, 16));
   const good = phone && pass && Number(pass[1]) > Date.now() && await crypto.subtle.verify("HMAC", await key(env), mark, encoder.encode(`${atlas}.${pass[1]}.${pass[2]}.${phone}`));
   // A phone that was swapped out still holds its pass, so check that it's still in the group.
-  const group = good && await ask(env, pass[2], { action: "look", phone });
+  const group = good && (pass[2] === TRIAL ? { open: trying(env) } : await ask(env, pass[2], { action: "look", phone }));
   if (!group?.open) throw new Refusal(403, "This stop is sealed.");
   if (rest.join("/") === "phones") return json({ used: group.used, moves: group.moves, phones: group.phones });
   const answer = await env.ASSETS.fetch(request);
