@@ -93,6 +93,7 @@ function show(picture, text, below) {
   document.getElementById("clue").replaceChildren(picture, words);
   document.getElementById("below").replaceChildren(...below);
   document.getElementById("below").hidden = !below.length;
+  showBooks(game?.screen === "clue" ? game.stop : null); // books.js
   tick();
   scrollTo(0, 0);
   const heading = words.querySelector("h1");

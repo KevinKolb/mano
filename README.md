@@ -18,6 +18,7 @@ Open `index.html` in a browser. The rules, the flow of screens and the numbers y
 - `game.js`: the screens, the clock and the score
 - `map.js`: the city map and its pins
 - `styles.css`: the look of every page
+- `store.html`, `books-data.js`, `books.js` and `books.css`: the Amazon bookstore, and the books on each stop page. Add a book, or change the Amazon Associates code, in `books-data.js`
 - `archive/`: stops taken out of the hunt, and how to bring them back
 
 To add a stop, add an entry to `clue-data.js`. It gets a pin and a number by itself. Numbers follow the order in that file, which is the walking order.
