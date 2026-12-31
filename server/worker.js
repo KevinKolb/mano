@@ -82,7 +82,7 @@ async function checkout({ atlas }, url, env) {
     "automatic_tax[enabled]": true,
     "line_items[0][price_data][tax_behavior]": "exclusive",
     "line_items[0][price_data][product_data][tax_code]": taxCode,
-    "line_items[0][price_data][product_data][name]": `Murder Atlas: ${name}`,
+    "line_items[0][price_data][product_data][name]": `The Murder Atlas: ${name}`,
     "line_items[0][price_data][product_data][description]": `All ${stops.length} cases, for your whole group`,
     "metadata[product]": "murder-atlas",
     "metadata[atlas]": atlas,
@@ -90,7 +90,7 @@ async function checkout({ atlas }, url, env) {
     "payment_intent_data[metadata][atlas]": atlas,
     "payment_intent_data[metadata][access_code]": code,
     // Stripe prints this on the receipt, so buyers keep their code.
-    "payment_intent_data[description]": `Murder Atlas: ${name}. Your access code: ${code}`,
+    "payment_intent_data[description]": `The Murder Atlas: ${name}. Your access code: ${code}`,
   });
   return json({ url: session.url });
 }

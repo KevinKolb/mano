@@ -42,7 +42,7 @@ if (closed.length) {
   const time = clockText(entries.reduce((total, entry) => total + caseTime(entry), 0));
   const rank = atlas.ranks.find(([needed]) => clean >= needed)[1];
   const all = closed.length === atlas.stops.length;
-  const result = `We closed ${closed.length} of ${atlas.stops.length} New Orleans murders in ${time}, ${clean} of them clean. Rank: ${rank}. Murder Atlas: New Orleans`;
+  const result = `We closed ${closed.length} of ${atlas.stops.length} New Orleans murders in ${time}, ${clean} of them clean. Rank: ${rank}. The Murder Atlas: New Orleans`;
   const copy = button("Copy our result", async () => {
     try { await navigator.clipboard.writeText(result); copy.textContent = "Copied"; } catch { copy.textContent = "Couldn’t copy. Take a screenshot"; }
   });

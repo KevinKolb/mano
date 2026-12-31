@@ -1,4 +1,4 @@
-# Murder Atlas
+# The Murder Atlas
 
 City atlases of real murders, solved on foot. New Orleans is the first. Each atlas has one free case, and a payment opens the rest.
 

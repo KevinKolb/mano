@@ -56,7 +56,7 @@
 
   window.showStore = () => {
     document.getElementById("store").replaceChildren(...SHELVES.map((shelf) => {
-      const name = `Murder Atlas: ${shelf.atlas}`;
+      const name = `The Murder Atlas: ${shelf.atlas}`;
       const connected = (text, href) => () => make("p", "bk-from", link(href, "", name), `, ${text.replace(" ", "\u00a0")}`);
       const rows = shelf.stops.map((stop, index) => make("section", "bk-row",
         make("header", "bk-label",

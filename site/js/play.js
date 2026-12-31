@@ -25,7 +25,7 @@ function open() {
   const era = eraFor(cover.year);
   loadFonts(era);
   document.documentElement.className = era.name;
-  document.title = `${cover.title} | Murder Atlas`;
+  document.title = `${cover.title} | The Murder Atlas`;
   ticking = null;
   clock.textContent = "";
   travel(cover.year);

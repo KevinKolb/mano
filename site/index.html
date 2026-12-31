@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murder Atlas</title>
-<meta name="description" content="City atlases of real murders, solved on foot. Walk to the address, read what’s still there and close the case. The first case in every atlas is free.">
+<title>The Murder Atlas</title>
+<meta name="description" content="Real murders, mapped city by city and solved on foot. New Orleans is open, with its first case free. Chicago and New York are on the way.">
 <link rel="icon" href="img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="css/atlas.css">
@@ -12,31 +12,43 @@
 </head>
 <body>
 <header class="masthead">
-  <a class="brand" href="index.html">Murder Atlas</a>
-  <nav aria-label="Main"><a href="index.html#atlases">Atlases</a><a href="new-orleans.html">New Orleans</a><a href="store.html">Books</a></nav>
+  <a class="brand" href="index.html">The Murder Atlas</a>
+  <nav aria-label="Main"><a href="new-orleans.html">New Orleans</a><a href="chicago.html">Chicago</a><a href="new-york.html">New York</a><a href="store.html">Books</a></nav>
 </header>
 <main class="home">
-  <section class="hero">
-    <div id="sheet"></div>
+  <section class="hero country">
+    <figure class="sheet">
+      <div class="scroller"><div class="plane" id="country"><img src="img/atlas/america.webp" alt="Engraved 1849 map of the United States with a border of vines" width="2000" height="974">
+        <a class="city open" href="new-orleans.html" style="left:55.6%;top:79.6%"><b>New Orleans</b> Open now</a>
+        <a class="city left" href="chicago.html" style="left:57.4%;top:49%"><b>Chicago</b> On the way</a>
+        <a class="city" href="new-york.html" style="left:70.9%;top:45%"><b>New York</b> On the way</a>
+      </div></div>
+      <figcaption>Colton’s Map of the United States, 1849. Library of Congress</figcaption>
+    </figure>
     <div class="cartouche">
-      <h1>An atlas of real murders you solve on foot</h1>
-      <p>Walk to the address. Read what’s still on the wall. Work out what happened there.</p>
-      <div class="actions"><a class="button" href="clue.html#lalaurie">Play the first case free</a><a class="button quiet" href="new-orleans.html#buy"><span>Buy New Orleans, <span data-price></span></span></a></div>
+      <h1>The Murder Atlas</h1>
+      <p>Real murders, mapped city by city and solved on foot. Pick a city, walk to the address, and work out what happened there.</p>
+      <div class="actions"><a class="button" href="clue.html#lalaurie">Play the first case free</a><a class="button quiet" href="#atlases">Pick a city</a></div>
     </div>
   </section>
 
   <section class="band" id="atlases">
-    <h2>The atlases</h2>
-    <div class="shelf">
-      <a class="volume" href="new-orleans.html"><img src="img/atlas/title.webp" alt="Engraved title from an 1845 map: Norman’s Plan of New Orleans and Environs" width="1250" height="720"><span class="spine">Murder Atlas</span><strong>New Orleans</strong><span>Seven cases, 1834 to 2006</span></a>
-      <div class="about">
-        <h3>New Orleans</h3>
-        <p>Seven killings between the French Quarter and Central City. Some are cold cases. Each one has a place to stand, a file to read, and puzzles you can only finish with something that’s really there: a street tile, a plaque, a monument, a mural.</p>
-        <dl class="figures"><div><dt>Cases</dt><dd>7</dd></div><div><dt>Walk</dt><dd>3 miles</dd></div><div><dt>On foot</dt><dd>65 min</dd></div><div><dt>For your group</dt><dd data-price></dd></div></dl>
-        <div class="actions"><a class="button" href="new-orleans.html">Open the atlas</a><a class="button quiet" href="clue.html#lalaurie">First case free</a></div>
-        <p class="fine">More cities are on the way. Every atlas will have a free first case.</p>
-      </div>
+    <h2>The cities</h2>
+    <div class="library">
+      <a class="volume" href="new-orleans.html"><img src="img/atlas/title.webp" alt="Engraved title from an 1845 map: Norman’s Plan of New Orleans and Environs" width="1250" height="720"><i class="spine">The Murder Atlas</i><strong>New Orleans</strong><span>Seven cases, 1834 to 2006</span><em>Open now</em></a>
+      <a class="volume green" href="chicago.html"><img src="img/atlas/chicago-small.webp" alt="Chicago’s harbor and river in an 1874 print" width="900" height="520"><i class="spine">The Murder Atlas</i><strong>Chicago</strong><span>The files are still coming in</span><em>On the way</em></a>
+      <a class="volume blue" href="new-york.html"><img src="img/atlas/new-york-small.webp" alt="The tip of Manhattan in an 1884 print" width="900" height="520"><i class="spine">The Murder Atlas</i><strong>New York</strong><span>The files are still coming in</span><em>On the way</em></a>
     </div>
+  </section>
+
+  <section class="band">
+    <h2>Start in New Orleans</h2>
+    <div class="about">
+      <p class="lede">Seven killings between the French Quarter and Central City. Some are cold cases. Each one has a place to stand, a file to read, and puzzles you can only finish with something that’s really there: a street tile, a plaque, a monument, a mural.</p>
+      <dl class="figures"><div><dt>Cases</dt><dd>7</dd></div><div><dt>Walk</dt><dd>3 miles</dd></div><div><dt>On foot</dt><dd>65 min</dd></div><div><dt>For your group</dt><dd data-price></dd></div></dl>
+    </div>
+    <div id="sheet"></div>
+    <div class="actions"><a class="button" href="new-orleans.html">Open the New Orleans atlas</a><a class="button quiet" href="clue.html#lalaurie">Play its first case free</a></div>
   </section>
 
   <section class="band">
@@ -68,7 +80,7 @@
   </section>
 </main>
 <footer class="foot">
-  <p><strong>Murder Atlas</strong> Real cases, worked on foot.</p>
+  <p><strong>The Murder Atlas</strong> Real cases, worked on foot.</p>
   <p>Stay on the sidewalk. These are real homes and businesses, and some of these people are still missed.</p>
   <p><a href="attributions.html">Attributions</a></p>
 </footer>
