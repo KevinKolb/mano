@@ -13,17 +13,17 @@
 .era-1830s h2::before, .era-1830s h2::after { content: "☞" / ""; font: 400 .9em/1 "Old Standard TT", serif; margin: 0 .45em; } .era-1830s h2::after { content: "☜" / ""; }
 .era-1830s .lead img { mix-blend-mode: multiply; }
 .era-1830s .getting-there, .era-1830s .part { border: 6px double; }
-.era-1830s.plate a { text-align: center; align-items: center; border: 7px double; } .era-1830s.plate .state { align-self: center; }
+.era-1830s.plate > * { text-align: center; align-items: center; border: 7px double; } .era-1830s.plate .state { align-self: center; }
 
 /* 1850s: a daguerreotype case. Plum velvet, brass mat, a picture behind an arch. */
 .era-1850s { --paper: #f3e9dc; --panel: #fffaf1; --ink: #33121f; --accent: #8a5a12; --rule: #a77a2c; --ground: #471a2c; --font-display: "Playfair Display SC", serif; --font-body: "Playfair Display", serif; --font-label: "Playfair Display", serif; --font-date: Script; --display-size: 1.02; }
-.era-1850s.plate a, .era-1850s.specimen, .era-1850s .sealed-text { color: #f6e3b8; border: 9px ridge #b98d3d; --accent: #e2b75f; --on-accent: #33121f; }
+.era-1850s.plate > *, .era-1850s.specimen, .era-1850s .sealed-text { color: #f6e3b8; border: 9px ridge #b98d3d; --accent: #e2b75f; --on-accent: #33121f; }
 .era-1850s.specimen .label { color: #33121f; border-radius: 170px 170px 0 0; overflow: hidden; border-color: #b98d3d; text-align: center; padding-top: 34px; } .era-1850s.specimen .where { grid-template-columns: 1fr; } .era-1850s.specimen .label .when { border: 0; }
 .era-1850s .lead img { border-radius: 50% / 40%; border: 10px ridge #b98d3d; }
 
 /* 1883: a banknote. Engraved capitals, green ink, fine lines like a security border. */
 .era-1880s { --paper: #e6eddc; --panel: #f7f9ee; --ink: #12291f; --accent: #0f5b41; --rule: #1d5a43; --ground: repeating-radial-gradient(circle at 50% 120%, #dbe7cf 0 5px, #cfdfc3 5px 6px); --font-display: "Diplomata SC", Fat, serif; --font-body: "Old Standard TT", Bodoni, serif; --font-label: "Old Standard TT", Bodoni, serif; --font-date: Script; --display-size: .66; }
-.era-1880s .label, .era-1880s .part, .era-1880s .buy, .era-1880s.plate a, .era-1880s .sealed-text { border: 9px double var(--rule); outline: 1px solid var(--rule); outline-offset: -14px; }
+.era-1880s .label, .era-1880s .part, .era-1880s .buy, .era-1880s.plate > *, .era-1880s .sealed-text { border: 9px double var(--rule); outline: 1px solid var(--rule); outline-offset: -14px; }
 .era-1880s .label { padding: 9px; background: repeating-radial-gradient(circle at 50% 160%, #f7f9ee 0 6px, #dfe9d3 6px 7px); }
 .era-1880s h1 { line-height: 1.25; } .era-1880s.plate strong { line-height: 1.3; }
 .era-1880s .label dd { font-size: 15px; font-family: "Old Standard TT", serif; font-weight: 700; font-size: 20px; }
@@ -46,7 +46,7 @@
 .era-1900s .label .where .when { font-size: 16px; }
 .era-1900s .exhibits .wall { columns: 1; }
 .era-1900s .exhibit.paper { background: none; border: 0; border-left: 3px solid; font-family: inherit; font-size: 19px; }
-.era-1900s.plate a { border: 0; border-block: 10px solid; }
+.era-1900s.plate > * { border: 0; border-block: 10px solid; }
 .era-1900s .verdict .stamp { transform: none; color: inherit; border-width: 1px; }
 
 /* 1918: a sheet music cover. Flat night blue, an orange moon, rounded lettering. */
@@ -56,7 +56,7 @@
 .era-1910s .label h1 { font-size: clamp(46px, 7vw, 104px); padding-block: 44px 30px; }
 .era-1910s .label .victim b { color: #ef9a35; }
 .era-1910s h2 { color: var(--accent); } .era-1910s .verdict h2 { color: #ef9a35; }
-.era-1910s.plate a, .era-1910s .sealed-text { color: #fbeccb; --accent: #f7b45c; } .era-1910s.specimen { color: #fbeccb; } .era-1910s .label h2 { color: #fbeccb; }
+.era-1910s.plate > *, .era-1910s .sealed-text { color: #fbeccb; --accent: #f7b45c; } .era-1910s.specimen { color: #fbeccb; } .era-1910s .label h2 { color: #fbeccb; }
 .era-1910s .sealed-text .folio { --rule: #fbeccb; } .era-1910s .sealed-text .button { --rule: #fbeccb; }
 .era-1910s.plate .state { background: #fbeccb; color: #14233f; }
 
@@ -86,7 +86,7 @@
 .era-2000s .label .where { background: linear-gradient(#fff, #dce6f1); } .era-2000s .label .where .when { font-size: 17px; }
 .era-2000s .button { background: linear-gradient(#7fb0e2, #1f5f9e 52%, #1a5089 53%); border: 1px solid #173f69; } .era-2000s .button.quiet { background: linear-gradient(#fff, #dce6f1); border-color: var(--rule); } .era-2000s .button:hover { color: #fff; background: #173f69; }
 .era-2000s .part, .era-2000s .getting-there, .era-2000s .buy, .era-2000s .lead img { border-width: 1px; border-radius: 9px; box-shadow: 0 3px 9px rgb(36 49 63 / .18); outline: 0; }
-.era-2000s.plate a { padding-top: 46px; border-width: 1px; box-shadow: 0 3px 9px rgb(36 49 63 / .22); font-size: 15px; } .era-2000s.plate strong { font-weight: 700; font-size: 23px; } .era-2000s.plate .when { font-weight: 700; font-size: 36px; }
+.era-2000s.plate > * { padding-top: 46px; border-width: 1px; box-shadow: 0 3px 9px rgb(36 49 63 / .22); font-size: 15px; } .era-2000s.plate strong { font-weight: 700; font-size: 23px; } .era-2000s.plate .when { font-weight: 700; font-size: 36px; }
 
 /* The label names the place and date in the page's own small type, whatever the era. */
 .label .where p:first-child { font-family: var(--font-label); }

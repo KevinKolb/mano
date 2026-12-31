@@ -35,7 +35,8 @@ const BOOKS = {
 const SHELVES = [
   {
     atlas: "New Orleans",
-    home: "index.html",
+    key: "new-orleans",
+    home: "new-orleans.html",
     stops: [
       { key: "lalaurie", title: "The house on Royal Street", year: 1834, books: [
         ["long", "A historian goes back to the records and sorts what happened in that house from what got added later. Read this one first."],

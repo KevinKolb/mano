@@ -1,7 +1,7 @@
 // Draws the books. The list is in books-data.js, the look in books.css.
 //
 // showBooks("axeman")  fills <section id="books"> on a stop page. showBooks() empties and hides it.
-// showStore()          fills <div id="store"> on store.html with every atlas and stop.
+// showStore()          fills <div id="store"> on store.html with every atlas and stop. showStore("new-orleans") shows that city only.
 {
   const make = (tag, className, ...children) => {
     const node = document.createElement(tag);
@@ -50,12 +50,12 @@
     section.replaceChildren(
       make("h2", "", "Read up on this case"),
       list(shelf.stops.find((stop) => stop.key === key).books, "h3"),
-      make("p", "bk-more", link("store.html", "", "See every book in the store")),
+      make("p", "bk-more", link(`store.html#${shelf.key}`, "", `See every ${shelf.atlas} book`)),
       disclosure());
   };
 
-  window.showStore = () => {
-    document.getElementById("store").replaceChildren(...SHELVES.map((shelf) => {
+  window.showStore = (city) => {
+    document.getElementById("store").replaceChildren(...SHELVES.filter((shelf) => !city || shelf.key === city).map((shelf) => {
       const name = `The Murder Atlas: ${shelf.atlas}`;
       const connected = (text, href) => () => make("p", "bk-from", link(href, "", name), `, ${text.replace(" ", "\u00a0")}`);
       const rows = shelf.stops.map((stop, index) => make("section", "bk-row",
