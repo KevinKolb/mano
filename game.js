@@ -141,7 +141,7 @@ function showBriefing() {
   const rule = (title, text) => element("div", {}, element("h3", {}, title), element("p", {}, text));
   show(element("div", { className: "still" }, drawMap()), [
     element("h1", {}, "Here’s the job"),
-    element("p", { className: "lede" }, `Six stops across New Orleans, each one a real killing. I can give you the file, but you’ll need something that’s really there to solve it. The numbers follow the easiest walk, about ${ROUTE.miles} or ${ROUTE.time} on foot. Take them in any order you like.`),
+    element("p", { className: "lede" }, `Six stops across New Orleans, each one a real killing, and some of them cold cases. I can give you the file, but you’ll need something that’s really there to solve it. The numbers follow the easiest walk, about ${ROUTE.miles} or ${ROUTE.time} on foot. Take them in any order you like.`),
     element("div", { className: "briefing" },
       element("label", { htmlFor: "team" }, "What do I call your team?"), team,
       element("fieldset", {}, element("legend", {}, "Where are you working from?"), where),
@@ -270,7 +270,7 @@ function showBreak() {
   if (solved().length === names.length) return showClue();
   show(element("div", { className: "still" }, drawMap(solved(), game.screen === "map" ? null : game.stop)), [
     element("h1", {}, "The clock is stopped"),
-    element("p", { className: "lede" }, "Your notes are saved on this phone. The files will wait."),
+    element("p", { className: "lede" }, "Your notes are saved on this phone. Cold cases can wait."),
     element("div", { className: "actions" }, button("Start the clock again", () => { game.since = Date.now(); render(); })),
   ], []);
 }

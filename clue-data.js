@@ -92,7 +92,7 @@ const CASES = {
     destination: "Preservation Hall, 726 St. Peter Street, New Orleans, LA",
     spot: [635, 323],
     question: "What would save you?",
-    story: "Nobody ever closed this one. In 1918 and 1919 someone broke into homes around the city at night and attacked people with an axe. Grocer Joseph Maggio and his wife, Catherine, were killed in their bed. That was Uptown. We’re here about the letter. The Times-Picayune printed it, and whoever wrote it claimed to be the killer. He’d strike again on St. Joseph’s night, but spare any house that had one thing. Find out what.",
+    story: "This one’s a cold case. Nobody ever closed it. In 1918 and 1919 someone broke into homes around the city at night and attacked people with an axe. Grocer Joseph Maggio and his wife, Catherine, were killed in their bed. That was Uptown. We’re here about the letter. The Times-Picayune printed it, and whoever wrote it claimed to be the killer. He’d strike again on St. Joseph’s night, but spare any house that had one thing. Find out what.",
     image: "img/axeman-herald-clue.webp",
     alt: "Newspaper article from March 20, 1919, headed “That Ax-Man’s Letter.” It says the letter promised all kinds of things on Tuesday night to those who would not comply with his requirements. What he required is blacked out.",
     caption: "The Herald, New Orleans, March 20, 1919. We blacked out the answer.",
@@ -166,7 +166,7 @@ const CASES = {
       // michaelminn.net/railroads/stations/new_orleans_union_passenger_terminal, photographed April 2013. Only one source gives the corners.
       source: "Michael Minn, April 2013",
     },
-    solved: ["It was never proved.", "A jury cleared six men and couldn’t agree on three. The next morning a mob killed eleven of the prisoners. Nobody was convicted of either crime, and in 2019 the mayor apologized for the lynchings."],
+    solved: ["It was never proved.", "A jury cleared six men and couldn’t agree on three. The next morning a mob killed eleven of the prisoners. Nobody was convicted of either crime, so the chief’s murder is still a cold case. In 2019 the mayor apologized for the lynchings."],
     nudge: ["Look at the subjects.", "The Modern Age has scientists. The Age of Exploration has explorers chasing visions of wealth. The one left over is The Age of Colonization."],
     evidence: "Nobody was ever convicted of killing David Hennessy, or the eleven men lynched for it.",
   },
