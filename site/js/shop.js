@@ -86,6 +86,7 @@ export function buyBox(atlas) {
   } }, el("label", { htmlFor: "access-code" }, "Your access code"), code, el("button", { type: "submit", className: "button quiet" }, "Open it"), wrong);
   return el("div", { className: "buy" },
     el("p", { className: "price" }, dollars(price)),
+    el("p", { className: "tax" }, "Plus sales tax where it applies"),
     el("p", {}, `One payment opens the other ${stops.length - 1} cases for your whole group. No account, no app, no set day.`),
     buy, note,
     el("details", {}, el("summary", {}, "I already have a code"), form));

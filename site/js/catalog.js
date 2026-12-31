@@ -1,6 +1,8 @@
 // Every atlas for sale. The site and the server both read this file, so the price is set in one place.
 //
-// price     in US cents, for one group
+// price     in US cents, for one group, before sales tax
+// taxCode   what Stripe Tax treats it as: hosted software for personal use. Confirm it with an accountant.
+//           The full list is at https://docs.stripe.com/tax/tax-codes
 // spot      where a stop's pin goes on the sheet, in the sheet's own pixels
 // area      all a sealed stop shows. Never put an answer or the exact place here: anyone can read this file
 // free      the stop anyone can play
@@ -8,6 +10,7 @@ export const ATLASES = {
   "new-orleans": {
     name: "New Orleans",
     price: 1900,
+    taxCode: "txcd_10103000",
     free: "lalaurie",
     page: "new-orleans.html",
     miles: "3 miles",

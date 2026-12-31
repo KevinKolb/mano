@@ -24,11 +24,12 @@ City atlases of real murders, solved on foot. New Orleans is the first. Each atl
 
 It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never publish `site/` with GitHub Pages or any plain file host: that would give the sealed stops away.**
 
-1. In Cloudflare, make a Worker from this repository. `wrangler.jsonc` has the settings.
+1. In Cloudflare, make a Worker from this repository. Call it `murder-atlas`, to match `wrangler.jsonc`, and set the Git branch to `atlas-store`.
 2. Add the secret `STRIPE_SECRET_KEY` to the Worker. Start with a test key.
 3. Make this repository private before selling. The sealed stops and their answers are in it.
 4. In Stripe, turn on emailed receipts for successful payments. The buyer's access code is on the receipt.
-5. Buy a copy with Stripe's test card, then swap in the live key.
+5. In Stripe, fill in the head office under Tax settings, and add a registration for each state where you collect. Stripe adds no tax anywhere else. Do this in the sandbox and again in live mode, because neither copies the other.
+6. Buy a copy with Stripe's test card, then swap in the live key. While a test key is in place, anyone who has the address can open the atlas with a test card, so don't share it yet.
 
 ## Change things
 

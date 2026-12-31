@@ -37,6 +37,9 @@ test("checkout charges the catalog price and ignores one sent by the page", asyn
   const answer = await post("/api/checkout", { atlas, price: 1 });
   assert.equal((await answer.json()).url, "https://checkout.stripe.com/pay");
   assert.equal(last["line_items[0][price_data][unit_amount]"], "1900");
+  assert.equal(last["automatic_tax[enabled]"], "true");
+  assert.equal(last["line_items[0][price_data][tax_behavior]"], "exclusive");
+  assert.match(last["line_items[0][price_data][product_data][tax_code]"], /^txcd_\d{8}$/);
   assert.match(last["payment_intent_data[description]"], /MA-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{2}$/);
   assert.equal((await post("/api/checkout", { atlas: "constructor" })).status, 400);
   assert.equal((await post("/api/checkout", { atlas }, { Origin: "https://elsewhere.test" })).status, 403);

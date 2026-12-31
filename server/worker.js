@@ -68,7 +68,7 @@ function newCode() {
 }
 
 async function checkout({ atlas }, url, env) {
-  const { name, price, stops, page } = ATLASES[atlas];
+  const { name, price, taxCode, stops, page } = ATLASES[atlas];
   const code = newCode();
   const session = await stripe(env, "checkout/sessions", {
     mode: "payment",
@@ -77,6 +77,11 @@ async function checkout({ atlas }, url, env) {
     "line_items[0][quantity]": 1,
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": price,
+    // Stripe works out sales tax from the buyer's address and adds it to the price. It only does so
+    // in states you've added under Tax > Registrations in Stripe.
+    "automatic_tax[enabled]": true,
+    "line_items[0][price_data][tax_behavior]": "exclusive",
+    "line_items[0][price_data][product_data][tax_code]": taxCode,
     "line_items[0][price_data][product_data][name]": `Murder Atlas: ${name}`,
     "line_items[0][price_data][product_data][description]": `All ${stops.length} cases, for your whole group`,
     "metadata[product]": "murder-atlas",
