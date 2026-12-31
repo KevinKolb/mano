@@ -3,7 +3,7 @@
   "title": "The trunks on Ursulines",
   "year": 1927,
   "place": "Ursulines and Bourbon, French Quarter",
-  "directions": "Walk past 715 Ursulines Avenue. That’s the scene. Then plant yourself at the corner of Bourbon and work from there. Folks live at 715, so keep it down.",
+  "directions": "Walk past 715 Ursulines Avenue, where it happened. Then go to the corner of Bourbon Street and work from there. People live at 715, so keep your voice down.",
   "destination": "Ursulines Avenue and Bourbon Street, New Orleans, LA",
   "walk": [
    "0.1 mile",
@@ -57,14 +57,15 @@
    {
     "title": "Open the trunk",
     "kind": "dials",
-    "ask": "Let’s crack the trunk. Henry used a phony name, and this street has gone by another name too. A tile sign at the corner of Bourbon and Ursulines gives the old one, and the years it was used. Put the first year on the top row and the last year on the bottom. Each number moves its letter that many places back in the alphabet.",
+    "ask": "Let’s crack the trunk. Henry used a phony name, and this street has gone by another name too. Get me the first year and the last year it used the old one. Put the first year on the top row and the last year on the bottom. Each number moves its letter that many places back in the alphabet.",
+    "machine": "A tile sign at the corner of Bourbon and Ursulines gives the old name and the years it was used.",
     "cipher": "UHZVPWEG",
     "answer": "17621803",
     "onsite": "A tile sign: When New Orleans was the capital of the Spanish province of Luisiana, 1762–1803, this street bore the name Calle del Arsenal y de las Ursulinas.",
     "source": "HMDB 249709, June 2024",
     "nudge": [
-     "Get wise to the Spanish years.",
-     "They’re on the tile, up over the old street name. The first starts with 17 and the second with 18."
+     "Look for the Spanish years.",
+     "They’re on the tile, above the old street name. The first starts with 17 and the second with 18."
     ],
     "after": [
      "He was tattooed.",
@@ -93,7 +94,8 @@
   ],
   "closing": {
    "head": "Life, for a while",
-   "text": "Henry got life, and that’s as far as my file goes. Yours says he broke out in 1944, got pinched in 1946 and walked with a pardon in 1948. Can you beat that?"
+   "text": "Henry got life. That’s the end of my file, pal, and good riddance to him.",
+   "machine": "He broke out in 1944, was caught in 1946 and was pardoned in 1948."
   },
   "talk": {
    "unfinished": "Hold your horses.",
@@ -117,7 +119,7 @@
   "title": "The apartment on Rampart",
   "year": 2006,
   "place": "North Rampart and Dumaine, French Quarter",
-  "directions": "Go to North Rampart and Dumaine. The scene is 826 North Rampart, a few doors toward St. Ann. The apartment’s upstairs, over the Voodoo Spiritual Temple. You won’t see the temple there now, because it moved after a fire in 2016. Work from the corner building at 840. People who loved her are still around, so keep it respectful.",
+  "directions": "Go to North Rampart and Dumaine. The apartment was at 826 North Rampart, a few doors toward St. Ann, upstairs from the Voodoo Spiritual Temple. The temple moved after a fire in 2016. Work from the corner building at 840. People who loved her are still around, so be respectful.",
   "destination": "840 North Rampart Street, New Orleans, LA",
   "walk": [
    "0.4 mile",
@@ -155,7 +157,8 @@
    {
     "title": "Something of hers",
     "kind": "letters",
-    "ask": "You could Google this one, but walk over and look. The building at 840 was J&M, where Cosimo Matassa recorded some of the first rock and roll. Find the plaques that list who played here. Each clue is part of a name. Finish it, and the number says which letter to take.",
+    "ask": "You could Google this one, but walk over and look. The building at 840 was J&M, where Cosimo Matassa recorded some of the first rock and roll. Each clue is part of the name of somebody who played there. Finish it, and the number says which letter to take.",
+    "machine": "Find the plaques on the building at 840. They list who recorded there.",
     "clues": [
      [
       "Smiley",
@@ -182,7 +185,7 @@
     "onsite": "Two plaques. Both name Dave Bartholomew, Professor Longhair, Smiley Lewis, Little Richard, and Shirley and Lee, along with Fats Domino, Lloyd Price and Roy Brown.",
     "source": "HMDB 148817 and 149066, April 2020",
     "nudge": [
-     "You’re looking for last names.",
+     "You need last names.",
      "Smiley Lewis, Dave Bartholomew, Professor Longhair, Little Richard. The last one is a first name: Shirley."
     ],
     "after": [
@@ -217,14 +220,14 @@
   "title": "The Axeman’s letter",
   "year": 1918,
   "place": "Preservation Hall, French Quarter",
-  "directions": "Go to 726 St. Peter Street in the French Quarter, between Royal and Bourbon. In your day it’s Preservation Hall, and Pat O’Brien’s is a few steps toward Royal. You can do the whole job from the sidewalk, so you don’t need a ticket.",
+  "directions": "Go to 726 St. Peter Street, between Royal and Bourbon. It’s Preservation Hall now, and Pat O’Brien’s is a few steps toward Royal. You can do all of this from the sidewalk, so you don’t need a ticket.",
   "destination": "Preservation Hall, 726 St. Peter Street, New Orleans, LA",
   "walk": [
    "0.4 mile",
    "Down North Rampart, then left on St. Peter, across Bourbon."
   ],
   "story": [
-   "This one has us stumped. All through 1918 and into 1919, some fiend has been breaking into homes around the city by night and going at people with an axe. Joseph Maggio, a grocer, and his wife, Catherine, were killed in their bed. That was uptown. What brings us here is the letter. The Times-Picayune printed it, and whoever wrote it claims to be the killer. He says he’ll strike again on St. Joseph’s night, but he’ll pass over any house that has one thing. Find out what. They tell me it’s still a cold case in your day."
+   "This one has us stumped. All through 1918 and into 1919, some fiend has been breaking into homes around the city by night and going at people with an axe. Joseph Maggio, a grocer, and his wife, Catherine, were killed in their bed. That was uptown. What brings us here is the letter. The Times-Picayune printed it, and whoever wrote it claims to be the killer. He says he’ll strike again on St. Joseph’s night, but he’ll pass over any house that has one thing. Find out what. The trail’s gone cold, so I’m glad you’re here."
   ],
   "question": "What would save you?",
   "evidence": "The Axeman killed Joseph and Catherine Maggio. He was never identified.",
@@ -261,7 +264,8 @@
    {
     "title": "What the letter wanted",
     "kind": "grid",
-    "ask": "The letter says he’ll spare any house with this inside. Near the hall, at Pat O’Brien’s, there’s a plaque that tells the story of the building. Bring me the year it was built as a home, then the year the bar first opened. Set the two years side by side and split them into pairs. In each pair, the first number is the row and the second is the column.",
+    "ask": "The letter says he’ll spare any house with this inside. It’s four letters, and it takes two years to find them. Set the two years side by side and split them into pairs. In each pair, the first number is the row and the second is the column.",
+    "machine": "Both years are on a plaque at Pat O’Brien’s. First take the year the building went up as a home. Then take the year Pat O’Brien opened his bar in it.",
     "label": "The four letters",
     "grid": [
      "KTMRODJES",
@@ -278,8 +282,8 @@
     "onsite": "The plaque says the building went up in 1791 as a private home and later held a Spanish theater. Pat O’Brien opened his bar on December 3, 1933.",
     "source": "HMDB 51376, December 2011",
     "nudge": [
-     "You want eight figures.",
-     "The first year is in the 1790s. The second is the year Prohibition ended, which is news to me. The first pair is row 1, column 7."
+     "You need eight digits.",
+     "The first year is in the 1790s. The second is the year Prohibition ended. The first pair is row 1, column 7."
     ],
     "after": [
      "Jass. That’s how plenty of us spell it.",
@@ -298,8 +302,8 @@
     ],
     "answer": "PCPL",
     "nudge": [
-     "Printing a letter doesn’t tell you who wrote it.",
-     "And a quiet night doesn’t tell you why it was quiet."
+     "Printing a letter doesn’t show who wrote it.",
+     "And a quiet night doesn’t show why it was quiet."
     ],
     "after": [
      "That holds up.",
@@ -309,7 +313,8 @@
   ],
   "closing": {
    "head": "Still a cold case",
-   "text": "We never got his name, and nobody has since. Preservation Hall won’t open until 1961, but if you believe the letter, he’d have had to pass it by."
+   "text": "We never got his name. I’d give a month’s pay for it.",
+   "machine": "Nobody has found his name since, so it’s still a cold case. Preservation Hall opened here in 1961. If you believe the letter, he’d have had to pass it by."
   },
   "talk": {
    "unfinished": "Not so fast.",
@@ -338,14 +343,14 @@
   "title": "The will on Basin Street",
   "year": 1883,
   "place": "Elk Place at Cleveland Avenue",
-  "directions": "Go to Elk Place and Cleveland Avenue, just off Canal Street. I know this stretch as the start of Basin Street, and the house stood upon this block. What you want is the monument in the median, which was put up long after my time. Use the crosswalk, and mind the streetcars.",
+  "directions": "Go to Elk Place and Cleveland Avenue, just off Canal Street. In 1883 this was the start of Basin Street, and her house stood on this block. You need the monument in the median. Use the crosswalk, and watch for streetcars.",
   "destination": "Elk Place and Cleveland Avenue, New Orleans, LA",
   "walk": [
    "0.8 mile",
    "Down Royal, right on Canal, then left on Elk Place."
   ],
   "story": [
-   "There is no mystery as to who killed her. Miss Kate Townsend kept a house of ill fame here, a brothel of brownstone and marble. In November of 1883 her old lover, Mr. Troisville Sykes, stabbed her to death. He said it was self-defense, and a jury agreed with him. I then had occasion to read the will. She had left him everything, an estate of about $82,000. I am told the court fight will last until 1888, and that Mr. Sykes will come away with $34. Find out where the money went."
+   "There is no mystery as to who killed her. Miss Kate Townsend kept a house of ill fame here, a brothel of brownstone and marble. In November of 1883 her old lover, Mr. Troisville Sykes, stabbed her to death. He said it was self-defense, and a jury agreed with him. I then had occasion to read the will. She had left him everything, an estate of about $82,000. How much of it he will ever see, and what will become of the rest, I cannot say. Pray find out."
   ],
   "question": "What ate the fortune?",
   "evidence": "Troisville Sykes killed Kate Townsend, walked free and inherited $34.",
@@ -397,7 +402,8 @@
    {
     "title": "Where the money went",
     "kind": "letters",
-    "ask": "The house is gone in your day, so we must make do with what is here. In the median stands a monument to military women, with a dove on top. Walk around all four sides. Each clue is a nickname carved upon one of them, and the number says which letter to take.",
+    "ask": "Something will devour a great part of that estate, and I should like to know what. Each clue is a nickname, and the number says which letter of it to take.",
+    "machine": "Her house is gone. In the median is a monument to military women, with a dove on top. Walk around all four sides. Each nickname is carved on one of them.",
     "clues": [
      [
       "Air Force side: the Women’s Air Force, for short",
@@ -420,12 +426,12 @@
     "onsite": "Air Force side: Women’s Air Force (WAF). Navy side: Yeomanettes in World War I, then WAVES. Marines and Coast Guard side: SPARS.",
     "source": "HMDB 239616, January 2024",
     "nudge": [
-     "Look within the brackets.",
+     "Look inside the brackets.",
      "The nicknames are WAF, WAVES, Yeomanettes and SPARS. Now count the letters."
     ],
     "after": [
      "Fees.",
-     "They ate up about $30,000."
+     "I ought to have guessed it."
     ]
    },
    {
@@ -440,7 +446,7 @@
     "answer": "PCP",
     "nudge": [
      "A jury believed one of these.",
-     "Only Mr. Sykes was in the room to say so."
+     "Only Sykes was in the room to say so."
     ],
     "after": [
      "That will hold.",
@@ -450,7 +456,8 @@
   ],
   "closing": {
    "head": "Thirty-four dollars",
-   "text": "The man who killed her inherited thirty-four dollars. Be good enough to put that in the file."
+   "text": "He killed her, and she had left him all she possessed. Be good enough to put both in the file.",
+   "machine": "The court fight ran until 1888. Fees took about $30,000, and the State of Louisiana took most of the rest. Sykes came away with $34."
   },
   "talk": {
    "unfinished": "You have not finished.",
@@ -474,7 +481,7 @@
   "title": "The chief on Girod Street",
   "year": 1890,
   "place": "Union Passenger Terminal, downtown",
-  "directions": "Walk down Loyola Avenue and stop a minute at Girod Street. That is where the chief was shot. Loyola was Basin Street in my day, and he lived on Girod. Then keep on to the train station at 1001 Loyola. The waiting room is listed as open 5 a.m. to 10 p.m. People have trains to catch, so keep out of their way.",
+  "directions": "Walk down Loyola Avenue and stop at Girod Street, where the chief was shot. Loyola was Basin Street in 1890. Then keep on to the train station at 1001 Loyola. The waiting room is listed as open 5 a.m. to 10 p.m. People have trains to catch, so keep out of their way.",
   "destination": "Union Passenger Terminal, 1001 Loyola Avenue, New Orleans, LA",
   "walk": [
    "0.8 mile",
@@ -601,7 +608,8 @@
    {
     "title": "Who stood where?",
     "kind": "room",
-    "ask": "Witnesses have sworn to who stood where in the dark. Let us see how you do by daylight. Four great murals run along the walls above the waiting room. Stand in the middle and face the one with the Four Horsemen riding over a battlefield, The Age of Struggle. Keep turning to your right and give me the next three in order.",
+    "ask": "Witnesses have sworn to who stood where in the dark. Let us see how you do by daylight. Stand in the middle of a great room, turn slowly to your right, and tell me what you saw and in what order.",
+    "machine": "The room is the station’s waiting room, where four murals run along the walls. Face the one with the Four Horsemen riding over a battlefield, The Age of Struggle. Keep turning right and name the next three in order.",
     "start": "The Age of Struggle",
     "slots": [
      "Turn right",
@@ -617,7 +625,7 @@
     "onsite": "The Age of Struggle is in the northeast corner. The Modern Age is southeast, The Age of Exploration southwest and The Age of Colonization northwest.",
     "source": "Michael Minn, April 2013",
     "nudge": [
-     "Look to the subjects.",
+     "Look at what each mural shows.",
      "The Modern Age has scientists. The Age of Exploration has explorers chasing visions of wealth. The one left over is The Age of Colonization."
     ],
     "after": [
@@ -647,7 +655,8 @@
   ],
   "closing": {
    "head": "It was never proved",
-   "text": "A jury cleared six men and could not agree on three. The next morning a mob killed eleven of the prisoners. Nobody was convicted of either crime, so the chief’s murder is a cold case to this day. Your records show that in 2019 the mayor apologized for the lynchings.",
+   "text": "A jury cleared six men and could not agree on three. The next morning a mob killed eleven of the prisoners. No one has answered for either crime, and I do not believe anyone will.",
+   "machine": "Nobody was ever convicted of either crime, so the chief’s murder is still a cold case. In 2019 the mayor of New Orleans apologized for the lynchings.",
    "img": "paid/new-orleans/img/mob.webp",
    "alt": "Illustration of a crowd with guns outside a brick prison"
   },
@@ -719,7 +728,8 @@
    {
     "title": "The record",
     "kind": "record",
-    "ask": "Nobody has answered for these deaths, so the marker is the record. Read both sides and write down what it says.",
+    "ask": "No one has answered for these deaths. I want the count written down, and I want it right.",
+    "machine": "The record is on a historical marker here now. Read both sides and fill in the four numbers.",
     "lines": [
      [
       "At least",
@@ -743,17 +753,18 @@
     "source": "HMDB 163962, December 2020",
     "nudge": [
      "You need both sides.",
-     "One side tells of 1900. The other tells of the whole country, and has the last two numbers. Write words as numbers."
+     "One side tells of 1900. The other covers the whole country and has the last two numbers. Write words as numbers."
     ],
     "after": [
      "It was the Thomy Lafon School.",
-     "The marker went up in 2020, a hundred and twenty years later."
+     "The mob destroyed it. That belongs in the file too."
     ]
    }
   ],
   "closing": {
    "head": "Hannah Mabry",
-   "text": "Nobody was convicted of killing her. That is the record, and you have now read it where it stands."
+   "text": "No one has been convicted of killing her. I have set that down.",
+   "machine": "No one ever was. The marker went up in 2020, a hundred and twenty years later."
   },
   "talk": {
    "unfinished": "It is not complete.",

@@ -1,7 +1,7 @@
 // One case, on clue.html#key. A sealed case shows its cover and how to buy the atlas.
 import { ATLASES, gridOf } from "./catalog.js";
 import { eraFor, loadFonts, travel } from "./eras.js";
-import { el, say, button } from "./dom.js";
+import { el, say, button, machine } from "./dom.js";
 import { PUZZLES, sameEntry } from "./puzzles.js";
 import { PENALTY, loadGame, saveGame, entryFor, penalties, caseTime, clockText, isClosed } from "./game.js";
 import { loadStops, buyBox } from "./shop.js";
@@ -137,7 +137,7 @@ function showCase(stop, key, number) {
       tick();
     }
 
-    const body = el("div", { className: "part-body" }, el("p", { className: "ask" }, part.ask), field, form, result, el("div", { className: "actions" }, onward, hint, giveUp, missing));
+    const body = el("div", { className: "part-body" }, el("p", { className: "ask" }, part.ask), machine(part.machine), field, form, result, el("div", { className: "actions" }, onward, hint, giveUp, missing));
     const shut = el("p", { className: "shut" }, "Opens when you’ve solved the part before it.");
     const node = el("section", { className: "part" }, el("h3", {}, el("span", { className: "number" }, String(i + 1)), part.title), body, shut);
     draw();
@@ -183,7 +183,7 @@ function exhibit({ name, kind, head, text = [], rows, img, alt, caption, pins, k
 }
 
 function drawClosing(node, stop, key, entry) {
-  const { head, text, img, alt } = stop.closing;
+  const { head, text, machine: later, img, alt } = stop.closing;
   const added = penalties(entry);
   const index = atlas.stops.findIndex((other) => other.key === key);
   const after = [...atlas.stops.slice(index + 1), ...atlas.stops.slice(0, index)].find((other) => !isClosed(game, other.key));
@@ -197,7 +197,7 @@ function drawClosing(node, stop, key, entry) {
     onward.push(el("div", { className: "actions" }, el("a", { className: "button", href: `#${after.key}` }, `Next: ${after.title}, ${after.year}`), el("a", { className: "button quiet", href: atlas.page }, "Back to the map")));
   } else onward.push(el("div", { className: "actions" }, el("a", { className: "button", href: `${atlas.page}#result` }, "See your time and rank")));
   node.replaceChildren(el("div", { className: "verdict" }, img && el("img", { src: img, alt, loading: "lazy" }),
-    el("div", {}, el("p", { className: "stamp" }, "Case closed"), el("h2", {}, head), el("p", {}, text),
+    el("div", {}, el("p", { className: "stamp" }, "Case closed"), el("h2", {}, head), el("p", {}, text), machine(later),
       el("p", { className: "time" }, `Your time: ${clockText(caseTime(entry))}`, added ? `, with ${added} minutes added` : ""))), ...onward);
 }
 
