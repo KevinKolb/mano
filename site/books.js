@@ -26,7 +26,7 @@
     const words = make("div", "bk-words");
     if (book.cover) {
       plate.classList.add("bk-cover");
-      plate.append(Object.assign(make("img"), { src: book.cover, alt: "", loading: "lazy" }));
+      plate.append(Object.assign(make("img"), { src: book.cover, alt: `Cover of ${book.title}`, loading: "lazy" }));
       words.append(title, author);
     } else plate.append(title, author);
 
@@ -64,10 +64,7 @@
           make("h3", "", stop.title),
           make("p", "bk-go", link(`clue.html#${stop.key}`, "", "Go to this stop"))),
         list(stop.books, "h4", connected(`stop ${index + 1}`, shelf.home))));
-      const general = make("section", "bk-row",
-        make("header", "bk-label", make("p", "bk-stop", make("b", "", "Every stop")), make("h3", "", "For the whole atlas")),
-        list(shelf.general, "h4", connected("the whole atlas", shelf.home)));
-      return make("section", "bk-atlas", make("h2", "", name), ...rows, general);
+      return make("section", "bk-atlas", make("h2", "", name), ...rows);
     }), disclosure());
   };
 }

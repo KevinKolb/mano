@@ -37,8 +37,8 @@
 .bk-accent { background: var(--bk-accent); color: #fff; }
 .bk-plate .bk-title { font-size: 16px; line-height: 1.14; overflow-wrap: break-word; }
 .bk-plate .bk-author { font-size: 13px; line-height: 1.2; }
-.bk-cover { padding: 0; outline: 0; border: 0; }
-.bk-cover img { width: 100%; height: 100%; object-fit: contain; object-position: top; }
+.bk-cover { display: block; aspect-ratio: auto; padding: 0; outline: 0; background: none; }
+.bk-cover img { display: block; width: 100%; height: auto; }
 .bk-words { display: grid; gap: 6px; justify-items: start; }
 .bk-words .bk-title { font-size: 20px; }
 .bk-year, .bk-from { font-size: 15px; line-height: 1.35; }
