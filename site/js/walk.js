@@ -49,8 +49,8 @@ export function makeWalk({ stops, covers, solved, onscreen = () => null, city })
       const good = pretend || fence?.move(last, coords.accuracy);
       trouble = good ? "" : coords.accuracy > 1000 ? "Your location is only rough. Turn on Precise Location for this browser." : "Your location is vague here. Try the middle of the block.";
     }, (error) => {
-      if (error.code === error.PERMISSION_DENIED) { end(); note.forEach((p) => { p.textContent = "Location is off for this site, so I can’t tell when you arrive. You can allow it in your phone’s settings. The play button still works."; }); }
-      else trouble = "I’ve lost your location. I’ll keep looking.";
+      if (error.code === error.PERMISSION_DENIED) { end(); note.forEach((p) => { p.textContent = "Location is off for this site, so the time machine can’t tell when you arrive. You can allow it in your phone’s settings. The play button still works."; }); }
+      else trouble = "The time machine lost your location. It’s still looking.";
     }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 30000 });
   }
   async function stayAwake() { try { lock = await navigator.wakeLock?.request("screen"); } catch { lock = null; } }
@@ -105,7 +105,7 @@ export function makeWalk({ stops, covers, solved, onscreen = () => null, city })
         button("Walk away", () => go("Walking away. The sound plays to its end and stops.", [places[0].at[0] + 0.01, places[0].at[1]]), true),
         !PREVIEW && button("Put the first stop where I’m standing", () => {
           begin();
-          if (!last) { said.textContent = "I don’t have your location yet. Try again in a few seconds."; return; }
+          if (!last) { said.textContent = "There’s no location yet. Try again in a few seconds."; return; }
           pretend = null; places[0].at = [...last]; fence = makeFence(places);
           said.textContent = `${places[0].title} is here now. Walk about 300 feet away, wait, and come back.`;
         }, true)), said);
@@ -120,8 +120,8 @@ export function makeWalk({ stops, covers, solved, onscreen = () => null, city })
     const draw = () => { toggle.textContent = on() ? "Turn off arrival sound" : "Play the sound when I arrive"; toggle.classList.toggle("quiet", on()); };
     nodes.add(draw);
     draw();
-    return el("div", { className: "walk" }, el("h3", {}, "Let the sound find you"),
-      el("p", {}, "I’ll start the sound when you reach a stop. Your phone will ask for your location, and it stays on your phone. Keep this page open and the screen on, because a locked phone can’t tell me where you are."),
+    return el("div", { className: "walk" }, el("h3", {}, "Listen as you arrive"),
+      el("p", {}, "The time machine can pick up the sound of a stop when you reach it. Your phone will ask for your location, which never leaves it. Keep this page open and the screen on, because a locked phone can’t tell where you are."),
       toggle, problem, TESTING && tester());
   }
   return { box, on };

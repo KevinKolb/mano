@@ -26,9 +26,10 @@ const { node, locate } = drawSheet(atlas, { game, owned, label: "Map of all seve
 const said = el("p", { role: "status" });
 put("sheet", node, el("div", { className: "under" },
   el("p", { className: "legend" }, el("span", { className: "pin open" }, "1"), " Open ", el("span", { className: "pin sealed" }, "2"), " Sealed ", el("span", { className: "pin closed" }, "3"), " Case closed"),
-  button("Where am I?", async () => { said.textContent = "Looking…"; said.textContent = await locate(); }, true), said));
+  button("Find me on the map", async () => { said.textContent = "Finding you…"; said.textContent = await locate(); }, true), said));
 
-put("walk", makeWalk({ stops, covers: atlas.stops, city: atlas.name, solved: (key) => Boolean(game.log[key]?.parts[0]?.solved) }).box());
+const walkBox = makeWalk({ stops, covers: atlas.stops, city: atlas.name, solved: (key) => Boolean(game.log[key]?.parts[0]?.solved) }).box();
+put("walk", el("h2", {}, "Your time machine"), el("p", {}, "It’s your phone, in disguise like you are. Pick a stop and it takes you to that year."), walkBox);
 if (location.hash === "#walk") requestAnimationFrame(() => document.getElementById("walk").scrollIntoView());
 
 loadFonts(...new Set(atlas.stops.map((stop) => eraFor(stop.year))));

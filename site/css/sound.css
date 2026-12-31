@@ -11,7 +11,6 @@ body:has(> .sound) .foot { padding-bottom: 92px; }
 .walk { display: grid; gap: 12px; justify-items: start; align-content: start; }
 .walk h3, .walk p { margin: 0; } .walk p { max-width: 62ch; } .walk .problem:empty, .pretend p:empty { display: none; }
 .getting-there > .walk { grid-column: 1 / -1; border-top: var(--line); padding-top: 18px; }
-#walk { margin-top: 26px; }
 .pretend { width: 100%; border-top: var(--line); padding-top: 12px; }
 .pretend summary { font: 700 17px/1.4 var(--font-label); cursor: pointer; min-height: 32px; }
 .pretend[open] { display: grid; gap: 12px; }

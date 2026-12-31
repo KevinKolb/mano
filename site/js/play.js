@@ -12,7 +12,7 @@ import { makeWalk } from "./walk.js";
 const ID = "new-orleans";
 const atlas = ATLASES[ID];
 const main = document.getElementById("case");
-const clock = document.getElementById("clock");
+const clock = el("p", { role: "timer" });
 const game = loadGame(ID);
 const { stops, owned } = await loadStops(ID);
 let ticking = null; // the case whose clock is running
@@ -35,7 +35,10 @@ function open() {
   document.documentElement.dataset.stop = key;
   document.title = `${cover.title} | The Murder Atlas: New Orleans`;
   ticking = null;
-  clock.textContent = "";
+  document.getElementById("machine").replaceChildren(
+    el("p", { className: "set" }, "Time machine set to ", el("b", {}, String(cover.year))), clock,
+    el("a", { href: atlas.page }, `Return to ${new Date().getFullYear()}`));
+  clock.replaceChildren();
   travel(cover.year);
   if (stops[key]) showCase(stops[key], key, number);
   else { showSealed(cover, number); soundFor(null, false, walk.on()); }
@@ -105,9 +108,9 @@ function showCase(stop, key, number) {
     const result = el("div", { className: "result", ariaLive: "polite" });
     const field = el("div", { className: "onsite" });
     const send = el("button", { type: "submit", className: "button" }, "Check it");
-    const hint = button(`Hint, adds ${PENALTY.hint} min`, () => { log.hint = true; draw(); }, true);
-    const giveUp = button(`Give up, adds ${PENALTY.reveal} min`, () => { log.revealed = log.solved = true; draw(); refresh(); }, true);
-    const missing = button("It’s gone or blocked", () => { log.missing = true; draw(); }, true);
+    const hint = button(`Ask the time machine for a hint, adds ${PENALTY.hint} min`, () => { log.hint = true; draw(); }, true);
+    const giveUp = button(`Give up and see the answer, adds ${PENALTY.reveal} min`, () => { log.revealed = log.solved = true; draw(); refresh(); }, true);
+    const missing = button("The sign is gone or blocked", () => { log.missing = true; draw(); }, true);
     const onward = button(i + 1 < stop.parts.length ? `Go to part ${i + 2}` : "Close the case", () => refresh(true));
     const form = el("form", { className: "puzzle", noValidate: true, autocomplete: "off", onsubmit: check }, lock.node, send);
 
@@ -147,14 +150,14 @@ function showCase(stop, key, number) {
   parts.append(...sections.map((section) => section.node));
 
   const place = (home, text) => el("label", {}, el("input", { type: "radio", name: "where", checked: Boolean(game.home) === home, onchange: () => { game.home = home; sections.forEach((section) => section.draw()); } }), el("span", {}, text));
-  const where = el("section", { className: "getting-there" },
+  const where = el("section", { className: "getting-there console" },
     el("div", {}, el("h2", {}, "Getting there"), el("p", {}, stop.directions),
       el("div", { className: "actions" },
         el("a", { className: "button quiet", target: "_blank", rel: "noopener", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(stop.destination)}` }, "Open in Google Maps"),
         el("a", { className: "button quiet", href: atlas.page }, "See the whole sheet"))),
     walk.box(),
     homeAllowed(key) && el("fieldset", { className: "piles" }, el("legend", {}, "Where are you working from?"), place(false, "I’m standing there"), place(true, "At home"),
-      el("p", {}, key === atlas.free ? "Trying it before your trip? I’ll tell you what the signs say. The other six cases need you there." : "Only in this preview, for testing. On the real site, this case needs you there.")));
+      el("p", {}, key === atlas.free ? "Trying it before your trip? The time machine will tell you what the signs say. The other six cases need you there." : "Only in this preview, for testing. On the real site, this case needs you there.")));
 
   main.replaceChildren(
     el("section", { className: "opening" },
@@ -203,7 +206,7 @@ function drawClosing(node, stop, key, entry) {
 
 /* ---------- The clock: runs only while an unsolved case is open on screen ---------- */
 
-function tick() { if (ticking) clock.textContent = clockText(caseTime(ticking)); else clock.textContent = ""; }
+function tick() { clock.replaceChildren(...(ticking ? ["Time on this case ", el("b", {}, clockText(caseTime(ticking)))] : [])); }
 setInterval(() => {
   if (!ticking || document.hidden) return;
   ticking.ms += 1000;

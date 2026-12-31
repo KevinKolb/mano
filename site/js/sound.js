@@ -1,4 +1,5 @@
-// The sound of a stop, and the bar that controls it. The bar stays on screen, so players can stop the sound from anywhere.
+// The sound of a stop, and the bar that controls it. In the story, the time machine is listening to another year.
+// The bar stays on screen, so players can stop the sound from anywhere.
 // A stop's own text file says what to play: sound { src, label, title }, and sound.solved for after part 1.
 // There's one player for one ambient track. A spoken track, if we add one, should get a second player of its own.
 import { el } from "./dom.js";
@@ -20,8 +21,8 @@ function draw(state = bar.dataset.state || "off") {
   bar.dataset.state = state;
   const track = page || now;
   control.hidden = !track && !wanted;
-  text.textContent = state === "on" ? "Stop the sound" : state === "loading" ? "Loading. Tap to stop" : state === "blocked" ? "Tap to hear it" : track?.label ?? "";
-  const words = state === "failed" ? ["The sound didn’t load. Try again."] : message || (state === "on" ? ["Keep it low enough to hear traffic."] : []);
+  text.textContent = state === "on" ? "Stop the sound" : state === "loading" ? "Tuning in. Tap to stop" : state === "blocked" ? "Tap to listen" : track?.label ?? "";
+  const words = state === "failed" ? ["The time machine couldn’t pick up the sound. Try again."] : message || (state === "on" ? ["Keep it low enough to hear traffic."] : []);
   // Only change it when the words change, or screen readers would repeat it.
   if (note.textContent !== words.map((word) => word.textContent ?? word).join("")) note.replaceChildren(...words);
   if (!control.hidden || words.length) { if (!bar.isConnected) document.body.append(bar); } else bar.remove();

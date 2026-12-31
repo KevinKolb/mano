@@ -123,12 +123,12 @@ export function buyBox(atlas) {
   });
   const code = el("input", { id: "access-code", type: "text", autocomplete: "off", spellcheck: false, maxLength: 20, placeholder: "MA-XXXX-XXXX-XX" });
   const wrong = el("div", { className: "joining" }, lapsed && el("p", { className: "problem" }, lapsed));
-  const form = el("form", { className: "code", noValidate: true, onsubmit: async (event) => {
+  const form = el("form", { className: "code console", noValidate: true, onsubmit: async (event) => {
     event.preventDefault();
     if (!code.value.trim()) return;
     wrong.replaceChildren();
     await joinGroup(atlas, { code: code.value.trim() }, wrong);
-  } }, el("label", { htmlFor: "access-code" }, "Your access code"), code, el("button", { type: "submit", className: "button quiet" }, "Open it"), wrong);
+  } }, el("label", { htmlFor: "access-code" }, "Type your code and the time machine opens every case"), code, el("button", { type: "submit", className: "button quiet" }, "Open it"), wrong);
   return el("div", { className: "buy" },
     el("p", { className: "price" }, dollars(price)),
     el("p", { className: "tax" }, "Plus sales tax where it applies"),

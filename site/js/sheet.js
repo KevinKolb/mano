@@ -40,7 +40,7 @@ export function drawSheet(atlas, { game, owned, here = null, label = "The atlas 
       me.style = at(x, y);
       center(x);
       done(`You’re in square ${gridOf(atlas, [x, y])}, give or take a block. It’s an 1845 map.`);
-    }, () => done("I couldn’t get your location. Check that this site is allowed to use it."), { timeout: 15000 });
+    }, () => done("The time machine couldn’t get your location. Check that this site is allowed to use it."), { timeout: 15000 });
   });
   return { node, locate };
 }
