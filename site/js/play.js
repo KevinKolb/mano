@@ -6,6 +6,7 @@ import { PUZZLES, sameEntry } from "./puzzles.js";
 import { PENALTY, loadGame, saveGame, entryFor, penalties, caseTime, clockText, isClosed } from "./game.js";
 import { loadStops, buyBox } from "./shop.js";
 import { drawSheet } from "./sheet.js";
+import { soundFor } from "./sound.js";
 
 const ID = "new-orleans";
 const atlas = ATLASES[ID];
@@ -30,7 +31,7 @@ function open() {
   clock.textContent = "";
   travel(cover.year);
   if (stops[key]) showCase(stops[key], key, number);
-  else showSealed(cover, number);
+  else { showSealed(cover, number); soundFor(null); }
   // The bookstore's list for this stop, when its script is on the page.
   const books = document.getElementById("books");
   books.replaceChildren();
@@ -79,6 +80,7 @@ function showCase(stop, key, number) {
   function refresh(moved) {
     save();
     drawLead();
+    soundFor(stop.sound, entry.parts[0].solved);
     const next = entry.parts.findIndex((part) => !part.solved);
     sections.forEach((section, i) => section.show(next < 0 || i <= next));
     if (next < 0 && !entry.closed) { entry.closed = true; ticking = null; save(); }

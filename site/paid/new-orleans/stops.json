@@ -276,6 +276,16 @@
   "closing": {
    "head": "Still a cold case",
    "text": "We don’t have a name for him. Preservation Hall didn’t open until 1961, but if you believe the letter, he’d have had to pass it by."
+  },
+  "sound": {
+   "src": "paid/new-orleans/sound/night.mp3",
+   "label": "Hear St. Peter Street, 1919",
+   "title": "St. Peter Street, 1919",
+   "solved": {
+    "src": "paid/new-orleans/sound/band.mp3",
+    "label": "Hear what he asked for",
+    "title": "What the letter asked for"
+   }
   }
  },
  "townsend": {

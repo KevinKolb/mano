@@ -189,6 +189,11 @@
   "closing": {
    "head": "She was never tried",
    "text": "She made it to Paris and never stood trial. The house was rebuilt after 1838, and it’s been a school, a music conservatory and a private home. Most people on this sidewalk come for the ghosts. You know what the record says."
+  },
+  "sound": {
+   "src": "free/sound/lalaurie.mp3",
+   "label": "Hear Royal Street, 1834",
+   "title": "Royal Street, 1834"
   }
  }
 }
