@@ -12,7 +12,7 @@ const CITY = {
 
 // Text, x, y, and the class that colors it.
 const LABELS = [
-  ["French Quarter", 455, 275], ["Mississippi River", 800, 860, "on-water"], ["Downtown", 530, 560], ["Central City", 130, 800], ["Tremé", 430, 130],
+  ["French Quarter", 425, 290], ["Mississippi River", 800, 860, "on-water"], ["Downtown", 530, 560], ["Central City", 130, 800], ["Tremé", 430, 130],
 ];
 
 function svg(tag, attributes = {}, ...children) {

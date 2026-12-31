@@ -21,10 +21,10 @@
 // nudge       the hint, shown when they pay for one: [bold part, the rest]
 // evidence    the line it adds to the case file
 const ROUTE = {
-  miles: "2½ miles",
-  time: "55 minutes",
+  miles: "3 miles",
+  time: "65 minutes",
   // The walk from the first stop to the last, on the same drawing as the pins in map.js. Redraw it if a stop moves.
-  line: "M739 203L721 226L693 204L612 308L640 330L527 475L477 436L471 441L409 396L391 418L387 418L365 452L350 511L349 552L320 670L315 700L267 699L315 700L333 714L316 745L318 747L252 851L254 853",
+  line: "M739 203L721 226L693 204L671 189L647 169L619 147L581 197L562 222L550 236L540 249L568 271L593 290L612 308L640 330L527 475L477 436L471 441L409 396L391 418L387 418L365 452L350 511L349 552L320 670L315 700L267 699L315 700L333 714L316 745L318 747L252 851L254 853",
 };
 
 const CASES = {
@@ -83,12 +83,43 @@ const CASES = {
     nudge: ["Look for the years Spain ran the city.", "They’re on the tile, above the old street name. The first starts with 17 and the second with 18."],
     evidence: "Henry Moity killed Theresa and Leonide Moity. He was pardoned in 1948.",
   },
+  addie: {
+    title: "The apartment on Rampart",
+    year: 2006,
+    place: "North Rampart and Dumaine, French Quarter",
+    directions: "Go to North Rampart and Dumaine. The scene is 826 North Rampart, a few doors toward St. Ann. The apartment was upstairs, over the Voodoo Spiritual Temple, which moved after a fire in 2016. Work from the corner building at 840. This one is recent, and people who loved her are still around. Keep it respectful.",
+    walk: ["0.4 mile", "Up Ursulines to North Rampart, then left to Dumaine."],
+    destination: "840 North Rampart Street, New Orleans, LA",
+    spot: [574, 206],
+    question: "What did she see?",
+    story: "Addie Hall tended bar in the Quarter. When Katrina hit in 2005, she and her boyfriend, Zackery Bowen, wouldn’t leave. They cooked over fallen branches and traded liquor for clean water. A year later they’d just moved in here. On October 5, 2006, he strangled her. He left a confession and took his own life twelve days after. So there’s no killer to find. I want something of hers in the file. With the power out, she told a reporter there was one thing they could see for the first time. Find out what.",
+    image: "img/rampart.webp",
+    alt: "Etching of a small Creole cottage with a dormer window on Rampart Street in 1927, a man standing on the sidewalk outside",
+    puzzle: {
+      kind: "letters",
+      ask: "The building at 840 was J&M, where Cosimo Matassa recorded some of the first rock and roll. Find the plaques that list who played here. Each clue is part of a name. Finish it, and the number says which letter to take.",
+      clues: [
+        ["Smiley", 5],
+        ["Dave", 4],
+        ["Professor", 6],
+        ["Little", 1],
+        ["The singer billed with Lee", 1],
+      ],
+      answer: "STARS",
+      onsite: "Two plaques. Both name Dave Bartholomew, Professor Longhair, Smiley Lewis, Little Richard, and Shirley and Lee, along with Fats Domino, Lloyd Price and Roy Brown.",
+      // hmdb.org/m.asp?m=148817 and m=149066, both photographed April 25, 2020. The building was sold in 2025, so check they're still up.
+      source: "HMDB 148817 and 149066, April 2020",
+    },
+    solved: ["The stars.", "“Before, this was a 24-hour lit city,” she said. “Now it’s peaceful.” Most people who tell this story only tell you what he did. Put her words in the file."],
+    nudge: ["You want last names.", "Smiley Lewis, Dave Bartholomew, Professor Longhair, Little Richard. The last one is a first name: Shirley."],
+    evidence: "Zackery Bowen killed Addie Hall. She stayed through Katrina and saw the stars over New Orleans.",
+  },
   axeman: {
     title: "The Axeman’s letter",
     year: 1918,
     place: "Preservation Hall, French Quarter",
     directions: "Go to 726 St. Peter Street in the French Quarter, between Royal and Bourbon. Pat O’Brien’s is a few steps toward Royal. You can work this one from the sidewalk, so you don’t need a ticket.",
-    walk: ["0.3 mile", "Down Bourbon, then left on St. Peter."],
+    walk: ["0.4 mile", "Down North Rampart, then left on St. Peter, across Bourbon."],
     destination: "Preservation Hall, 726 St. Peter Street, New Orleans, LA",
     spot: [635, 323],
     question: "What would save you?",

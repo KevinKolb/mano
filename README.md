@@ -3,7 +3,7 @@
 
 A scavenger hunt through real New Orleans murders.
 
-One map with six stops. Each stop is a different case with one puzzle that needs something at the stop.
+One map with seven stops. Each stop is a different case with one puzzle that needs something at the stop.
 
 ### How to play it
 

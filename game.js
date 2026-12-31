@@ -5,7 +5,7 @@
 // The game is saved on the player's own phone, so a team can close the page and come back.
 // clue.html#hennessy opens the way to that stop, once the clock is running.
 const PENALTY = { hint: 2, wrong: 5, reveal: 10 }; // minutes
-const RANKS = [[6, "Chief"], [4, "Captain"], [2, "Detective"], [0, "Patrol officer"]]; // clean answers needed
+const RANKS = [[7, "Chief"], [5, "Captain"], [3, "Detective"], [0, "Patrol officer"]]; // clean answers needed
 
 const names = Object.keys(CASES);
 const saveKey = "murder-atlas-map-2";
@@ -141,7 +141,7 @@ function showBriefing() {
   const rule = (title, text) => element("div", {}, element("h3", {}, title), element("p", {}, text));
   show(element("div", { className: "still" }, drawMap()), [
     element("h1", {}, "Here’s the job"),
-    element("p", { className: "lede" }, `Six stops across New Orleans, each one a real killing, and some of them cold cases. I can give you the file, but you’ll need something that’s really there to solve it. The numbers follow the easiest walk, about ${ROUTE.miles} or ${ROUTE.time} on foot. Take them in any order you like.`),
+    element("p", { className: "lede" }, `Seven stops across New Orleans, each one a real killing, and some of them cold cases. I can give you the file, but you’ll need something that’s really there to solve it. The numbers follow the easiest walk, about ${ROUTE.miles} or ${ROUTE.time} on foot. Take them in any order you like.`),
     element("div", { className: "briefing" },
       element("label", { htmlFor: "team" }, "What do I call your team?"), team,
       element("fieldset", {}, element("legend", {}, "Where are you working from?"), where),
@@ -155,7 +155,7 @@ function showBriefing() {
       rule(`Give up, ${PENALTY.reveal} minutes`, "I’ll tell you the answer and you move on."),
       rule("Gone or blocked? No minutes", "If what you need is missing or blocked, I’ll tell you what it said. The case won’t count as clean."),
       rule("Take a break", "Stop the clock for lunch, or until tomorrow. Never drive to save time."),
-      rule("Fill the case file", "Each case you solve adds a line. Get me all six and we’re done.")),
+      rule("Fill the case file", "Each case you solve adds a line. Get me all seven and we’re done.")),
   ]);
 }
 
@@ -286,7 +286,7 @@ function showVerdict() {
   });
   const figure = (label, value) => element("div", {}, element("dt", {}, label), element("dd", {}, value));
   show(element("div", { className: "still" }, drawMap(solved())), [
-    element("p", { className: "place" }, done === names.length ? `Good work, ${game.team}. That’s all six` : `${game.team}, here’s where you got to`),
+    element("p", { className: "place" }, done === names.length ? `Good work, ${game.team}. That’s all seven` : `${game.team}, here’s where you got to`),
     element("h1", {}, clockText(totalTime())),
     element("dl", { className: "score" },
       figure("Cases solved", `${solved().length} of ${names.length}`),
