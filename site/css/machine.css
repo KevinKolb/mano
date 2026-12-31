@@ -25,7 +25,7 @@
 
 /* What it says inside a case. */
 p.machine, .onsite p.machine { max-width: 40em; margin: 0; padding: 13px 17px 14px; border: 0; border-radius: var(--round); font: 400 17px/1.5 var(--font-body); text-align: left; }
-p.machine > b:first-child { display: block; margin-bottom: 2px; color: var(--accent); font: 700 15px/1.4 var(--font-label); }
+p.machine > strong { color: var(--accent); }
 
 .getting-there { background: var(--paper); }
 .sound { border-color: var(--rule); }

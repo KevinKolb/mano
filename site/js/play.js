@@ -135,8 +135,8 @@ function showCase(stop, key, number) {
       missing.hidden = !part.onsite || log.solved || away;
       onward.hidden = !log.solved || entry.closed;
       // Players at home can't see the real thing, so they get it in words.
-      field.replaceChildren(...(part.onsite && !log.solved && away ? [say([atHome() ? "What you’d see there." : "What it said.", part.onsite])] : []));
-      result.replaceChildren(...[note, log.hint && !log.solved && say(part.nudge), log.solved && say(part.after)].filter(Boolean));
+      field.replaceChildren(...(part.onsite && !log.solved && away ? [machine(`${atHome() ? "What you’d see there." : "What it said."} ${part.onsite}`)] : []));
+      result.replaceChildren(...[note, log.hint && !log.solved && machine(part.nudge.join(" ")), log.solved && say(part.after)].filter(Boolean));
       tick();
     }
 

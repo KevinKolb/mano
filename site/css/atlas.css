@@ -263,7 +263,7 @@ figcaption { margin-top: 9px; font: 500 14.5px/1.42 var(--font-label); }
 .stack { display: grid; gap: 10px; }
 .puzzle label { font-weight: 700; }
 .puzzle select { min-height: 50px; padding: 10px; border: 2px solid var(--rule); border-radius: 0; background: #fff; color: #111; font: 600 17px/1.2 var(--font-label); width: 100%; opacity: 1; }
-.puzzle input:disabled { opacity: 1; }
+.puzzle input:not([type=radio]):disabled { opacity: 1; }
 .cells { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 6px; }
 .word { display: flex; gap: 3px; }
 .cell { width: 34px; height: 48px; display: grid; justify-items: center; align-content: start; padding-top: 3px; border: 2px solid var(--rule); background: var(--panel); font-family: var(--font-label); line-height: 1.2; }
