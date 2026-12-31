@@ -1,7 +1,9 @@
 // Runs the shop's server against a pretend Stripe. Run with: npm test
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker from "../server/worker.js";
+import { readFile } from "node:fs/promises";
+import worker, { Group } from "../server/worker.js";
+import { PHONES, MOVES } from "../site/js/catalog.js";
 
 const SITE = "https://atlas.test";
 let payments = [], last = null;
@@ -15,9 +17,21 @@ globalThis.fetch = async (url, init) => {
   if (pathname === "/v1/payment_intents/search") return Response.json({ data: payments.filter((payment) => searchParams.get("query").includes(payment.metadata.access_code)) });
   return Response.json({ error: { message: "no" } }, { status: 404 });
 };
-const env = { STRIPE_SECRET_KEY: "sk_test_x", ASSETS: { fetch: async (request) => new Response(`file ${new URL(request.url).pathname}`) } };
+// Pretend Cloudflare storage, one Group for each code.
+const groups = new Map();
+const GROUPS = {
+  idFromName: (name) => name,
+  get: (name) => {
+    if (!groups.has(name)) { const kept = new Map(); groups.set(name, new Group({ storage: { get: async (k) => structuredClone(kept.get(k)), put: async (k, v) => { kept.set(k, structuredClone(v)); } } })); }
+    // The real ones also finish one request before they start the next.
+    const group = groups.get(name);
+    return { fetch: (url, init) => (group.turn = (group.turn || Promise.resolve()).then(() => group.fetch(new Request(url, init)))) };
+  },
+};
+const env = { GROUPS, STRIPE_SECRET_KEY: "sk_test_x", ASSETS: { fetch: async (request) => new Response(`file ${new URL(request.url).pathname}`) } };
 const post = (path, body, headers = {}) => worker.fetch(new Request(SITE + path, { method: "POST", body: JSON.stringify(body), headers }), env);
 const get = (path, cookie) => worker.fetch(new Request(SITE + path, { headers: cookie ? { Cookie: cookie } : {} }), env);
+const cookies = (answer) => answer.headers.getSetCookie().map((line) => line.split(";")[0]).join("; ");
 const PAID = "/paid/new-orleans/stops.json";
 const atlas = "new-orleans";
 
@@ -40,20 +54,19 @@ test("checkout charges the catalog price and ignores one sent by the page", asyn
   assert.equal(last["automatic_tax[enabled]"], "true");
   assert.equal(last["line_items[0][price_data][tax_behavior]"], "exclusive");
   assert.match(last["line_items[0][price_data][product_data][tax_code]"], /^txcd_\d{8}$/);
-  assert.match(last["payment_intent_data[description]"], /MA-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{2}$/);
+  assert.match(last["payment_intent_data[description]"], /MA-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{2}\. It opens on up to 5 phones/);
   assert.equal((await post("/api/checkout", { atlas: "constructor" })).status, 400);
   assert.equal((await post("/api/checkout", { atlas }, { Origin: "https://elsewhere.test" })).status, 403);
 });
 
 test("a finished payment opens the stops, and so does its code on another phone", async () => {
   const code = await buy();
-  for (const proof of [{ session: "cs_test_1234567890" }, { code }, { code: code.toLowerCase().replaceAll("-", " ") }]) {
+  for (const proof of [{ session: "cs_test_1234567890", open: true }, { code }, { code: code.toLowerCase().replaceAll("-", " ") }]) {
     const answer = await post("/api/unlock", { atlas, ...proof });
     assert.equal(answer.status, 200);
     assert.equal((await answer.json()).code, code);
-    const cookie = answer.headers.get("Set-Cookie");
-    assert.match(cookie, /HttpOnly/); assert.match(cookie, /Secure/);
-    assert.equal((await get(PAID, cookie.split(";")[0])).status, 200);
+    for (const line of answer.headers.getSetCookie()) { assert.match(line, /Secure/); if (!line.startsWith("code_")) assert.match(line, /HttpOnly/); }
+    assert.equal((await get(PAID, cookies(answer))).status, 200);
   }
 });
 
@@ -73,8 +86,10 @@ test("unpaid, refunded, wrong and made-up proofs are refused", async () => {
 test("a forged or stale pass doesn't open anything", async () => {
   assert.equal((await get(PAID, `pass_new-orleans=${Date.now() + 1e9}.${"0".repeat(64)}`)).status, 403);
   await buy();
-  const cookie = (await post("/api/unlock", { atlas, session: "cs_test_1234567890" })).headers.get("Set-Cookie").split(";")[0];
-  assert.equal((await get(PAID, cookie.replace(/=\d+/, `=${Date.now() + 9e9}`))).status, 403);
+  const cookie = cookies(await post("/api/unlock", { atlas, session: "cs_test_1234567890", open: true }));
+  assert.equal((await get(PAID, cookie)).status, 200);
+  assert.equal((await get(PAID, cookie.replace(/(pass_new-orleans=)\d+/, `$1${Date.now() + 9e9}`))).status, 403);
+  assert.equal((await get(PAID, cookie.replace(/phone=./, (start) => start.slice(0, -1) + (start.endsWith("0") ? "1" : "0")))).status, 403);
 });
 
 test("without a Stripe key the shop is closed and the stops stay sealed", async () => {
@@ -82,4 +97,46 @@ test("without a Stripe key the shop is closed and the stops stay sealed", async 
   const ask = (path, init) => worker.fetch(new Request(SITE + path, init), closed);
   assert.equal((await ask("/api/checkout", { method: "POST", body: JSON.stringify({ atlas }) })).status, 503);
   assert.equal((await ask(PAID)).status, 403);
+});
+
+test("a code opens five phones, and buying doesn't use one up", async () => {
+  const code = await buy();
+  const bought = await post("/api/unlock", { atlas, session: "cs_test_1234567890" });
+  assert.deepEqual(await bought.json(), { code });
+  assert.equal(bought.headers.getSetCookie().length, 0);
+
+  const answers = await Promise.all(Array.from({ length: PHONES }, () => post("/api/unlock", { atlas, code })));
+  assert.ok(answers.every(({ status }) => status === 200));
+  const phones = answers.map(cookies);
+  const full = await post("/api/unlock", { atlas, code });
+  assert.equal(full.status, 409);
+  assert.equal(full.headers.getSetCookie().length, 0);
+  const { phones: list, moves } = await full.json();
+  assert.equal(list.length, PHONES); assert.equal(moves, MOVES);
+  assert.ok(list.every((phone) => !("id" in phone)));
+  // A phone that's already in can use the code again.
+  assert.equal((await post("/api/unlock", { atlas, code }, { Cookie: phones[0] })).status, 200);
+  assert.equal((await (await get("/paid/new-orleans/phones", phones[0])).json()).used, PHONES);
+
+  // Swapping one out shuts that phone and no other.
+  const swapped = await post("/api/unlock", { atlas, code, drop: list[1].number });
+  assert.equal(swapped.status, 200);
+  assert.equal((await get(PAID, cookies(swapped))).status, 200);
+  assert.equal((await get(PAID, phones[1])).status, 403);
+  assert.equal((await get(PAID, phones[2])).status, 200);
+  assert.equal((await post("/api/unlock", { atlas, code, drop: list[1].number })).status, 409);
+
+  // Swaps run out.
+  for (let swap = 1; swap < MOVES; swap += 1) {
+    const { phones: now } = await (await post("/api/unlock", { atlas, code })).json();
+    assert.equal((await post("/api/unlock", { atlas, code, drop: now[0].number })).status, 200);
+  }
+  const { phones: last5 } = await (await post("/api/unlock", { atlas, code })).json();
+  assert.equal((await post("/api/unlock", { atlas, code, drop: last5[0].number })).status, 409);
+});
+
+test("the How It Works page gives the same number of phones", async () => {
+  const page = await readFile(new URL("../site/how-it-works.html", import.meta.url), "utf8");
+  const word = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight"][PHONES];
+  assert.match(page, new RegExp(`up to ${word} phones`));
 });

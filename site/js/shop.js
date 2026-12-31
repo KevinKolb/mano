@@ -1,18 +1,20 @@
 // Buying an atlas, opening it with an access code, and fetching its stops.
 // The server in server/worker.js checks every payment with Stripe. Nothing here can open a paid stop by itself.
-import { ATLASES, dollars } from "./catalog.js";
+import { ATLASES, PHONES, dollars } from "./catalog.js";
 import { el, button } from "./dom.js";
 
 // Set only in the private preview, which has no server and takes no money.
 const PREVIEW = Boolean(document.querySelector('meta[name="preview"]'));
 const codeKey = (atlas) => `murder-atlas-code-${atlas}`;
 const remember = (atlas, code) => { try { localStorage.setItem(codeKey(atlas), code); } catch {} };
-export const savedCode = (atlas) => { try { return localStorage.getItem(codeKey(atlas)); } catch { return null; } };
+const cookieCode = (atlas) => document.cookie.match(new RegExp(`(?:^|; )code_${atlas}=([A-Z0-9-]+)`))?.[1] || null;
+export const savedCode = (atlas) => { try { return localStorage.getItem(codeKey(atlas)) || cookieCode(atlas); } catch { return null; } };
+let lapsed = ""; // why a code this phone had doesn't open the atlas anymore
 
 async function post(path, body) {
   const answer = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await answer.json().catch(() => ({}));
-  if (!answer.ok) throw new Error(data.error || "Something went wrong. Try again in a minute.");
+  if (!answer.ok) throw Object.assign(new Error(data.error || "Something went wrong. Try again in a minute."), data);
   return data;
 }
 
@@ -35,7 +37,7 @@ async function loadPaid(atlas) {
   const stops = await get();
   if (stops || PREVIEW) return stops;
   // The pass runs out after a while. The code gets a new one.
-  try { await post("/api/unlock", { atlas, code }); } catch { return null; }
+  try { await post("/api/unlock", { atlas, code }); } catch (error) { lapsed = error.message; return null; }
   return get();
 }
 
@@ -50,9 +52,45 @@ export async function unlock(atlas, proof) {
 export async function finishPurchase(atlas) {
   const session = new URLSearchParams(location.search).get("session_id");
   if (!session) return null;
-  try { return { code: await unlock(atlas, { session }) }; }
+  try { return { session, code: (await post("/api/unlock", { atlas, session })).code }; }
   catch (error) { return { error: error.message }; }
-  finally { history.replaceState(null, "", location.pathname + location.hash); }
+}
+
+// How many phones the code is on, for a phone that's in the group. Null if the server doesn't say.
+export async function groupOf(atlas) {
+  if (PREVIEW) return { used: 1 };
+  try {
+    const answer = await fetch(`paid/${atlas}/phones`);
+    return answer.ok ? await answer.json() : null;
+  } catch { return null; }
+}
+
+export function shareButton(atlas, code) {
+  const { name, page } = ATLASES[atlas];
+  const text = `We’re playing The Murder Atlas: ${name}. Open ${new URL(page, location.href)}, tap “I already have a code” and type ${code}`;
+  const share = button("Send the code to your group", async () => {
+    if (navigator.share) return navigator.share({ text }).catch(() => {});
+    try { await navigator.clipboard.writeText(text); share.textContent = "Copied. Paste it in a message"; } catch { share.textContent = "Couldn’t copy. Write the code down"; }
+  });
+  return share;
+}
+
+// Opens the atlas on this phone. If the group is full, box offers to swap out one of its phones.
+export async function joinGroup(atlas, proof, box) {
+  try {
+    await unlock(atlas, { ...proof, open: true });
+    location.replace(location.pathname + location.hash);
+    if (!location.search) location.reload();
+  } catch (error) {
+    const day = (date) => new Date(`${date}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    box.replaceChildren(el("p", { className: "problem", role: "alert" }, error.message));
+    if (!error.phones) return;
+    if (!error.moves) return box.append(el("p", {}, "It has been moved as many times as it can be. Write to the address on the Stripe receipt."));
+    box.append(el("p", {}, "Take one off to make room for this phone. It stops working there, and that phone’s game stays behind."),
+      el("ul", { className: "phones" }, error.phones.map(({ number, kind, added, seen }) => el("li", {},
+        el("span", {}, el("b", {}, kind), ` Added ${day(added)}, last opened ${day(seen)}`),
+        button("Swap it", () => joinGroup(atlas, { ...proof, drop: number }, box), true)))));
+  }
 }
 
 function previewCheckout(atlas) {
@@ -76,18 +114,18 @@ export function buyBox(atlas) {
     catch (error) { note.textContent = error.message; buy.disabled = false; }
   });
   const code = el("input", { id: "access-code", type: "text", autocomplete: "off", spellcheck: false, maxLength: 20, placeholder: "MA-XXXX-XXXX-XX" });
-  const wrong = el("p", { className: "problem", role: "alert" });
+  const wrong = el("div", { className: "joining" }, lapsed && el("p", { className: "problem" }, lapsed));
   const form = el("form", { className: "code", noValidate: true, onsubmit: async (event) => {
     event.preventDefault();
     if (!code.value.trim()) return;
-    wrong.textContent = "";
-    try { await unlock(atlas, { code: code.value.trim() }); location.reload(); }
-    catch (error) { wrong.textContent = error.message; }
+    wrong.replaceChildren();
+    await joinGroup(atlas, { code: code.value.trim() }, wrong);
   } }, el("label", { htmlFor: "access-code" }, "Your access code"), code, el("button", { type: "submit", className: "button quiet" }, "Open it"), wrong);
   return el("div", { className: "buy" },
     el("p", { className: "price" }, dollars(price)),
     el("p", { className: "tax" }, "Plus sales tax where it applies"),
-    el("p", {}, `One payment opens the other ${stops.length - 1} cases for your whole group. No account, no app, no set day.`),
+    el("p", {}, `One payment opens the other ${stops.length - 1} cases on up to ${PHONES} phones, yours included. Everyone plays their own game.`),
+    el("p", {}, el("a", { href: `how-it-works.html#${atlas}` }, "What you need, and how sharing works")),
     buy, note,
-    el("details", {}, el("summary", {}, "I already have a code"), form));
+    el("details", { open: Boolean(lapsed) }, el("summary", {}, "I already have a code"), form));
 }

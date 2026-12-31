@@ -1,6 +1,12 @@
 // Every atlas for sale. The site and the server both read this file, so the price is set in one place.
+
+// How many phones one purchase opens, the buyer's included. how-it-works.html says it in words, and npm test checks that they agree.
+export const PHONES = 5;
+// How many times a full group can swap one phone for another.
+export const MOVES = 5;
+
 //
-// price     in US cents, for one group, before sales tax
+// price     in US cents, for one group of up to PHONES phones, before sales tax
 // taxCode   what Stripe Tax treats it as: hosted software for personal use. Confirm it with an accountant.
 //           The full list is at https://docs.stripe.com/tax/tax-codes
 // spot      where a stop's pin goes on the sheet, in the sheet's own pixels

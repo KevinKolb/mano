@@ -1,9 +1,9 @@
 // The atlas's own page: the sheet, the index of stops, the way to buy it, and the result.
-import { ATLASES, gridOf } from "./catalog.js";
+import { ATLASES, PHONES, gridOf } from "./catalog.js";
 import { eraFor, loadFonts } from "./eras.js";
 import { el, button } from "./dom.js";
 import { loadGame, clearGame, isClosed, isClean, caseTime, penalties, clockText } from "./game.js";
-import { loadStops, buyBox, finishPurchase, savedCode } from "./shop.js";
+import { loadStops, buyBox, finishPurchase, savedCode, groupOf, shareButton, joinGroup } from "./shop.js";
 import { drawSheet } from "./sheet.js";
 
 const ID = "new-orleans";
@@ -13,8 +13,12 @@ const bought = await finishPurchase(ID);
 const { stops, owned } = await loadStops(ID);
 const put = (id, ...nodes) => document.getElementById(id).replaceChildren(...nodes);
 
-if (bought?.code) put("welcome", el("h2", {}, "It’s yours. All seven cases are open"),
-  el("p", {}, "Write this code down. It opens the atlas on any phone, and it’s on your Stripe receipt too: "), el("p", { className: "access" }, bought.code));
+if (bought?.code) {
+  const note = el("div", { className: "joining" });
+  put("welcome", el("h2", {}, "It’s yours. Here’s your code"), el("p", { className: "access" }, bought.code),
+    el("p", {}, `It opens all seven cases on up to ${PHONES} phones, yours included. Buying didn’t use one up, so open it on the phone you’ll walk with. The code is on your Stripe receipt too.`),
+    el("div", { className: "actions" }, button("Open it on this phone", () => joinGroup(ID, { session: bought.session }, note)), shareButton(ID, bought.code)), note);
+}
 if (bought?.error) put("welcome", el("h2", {}, "I couldn’t open it yet"), el("p", {}, `${bought.error} If you’ve paid, use the code on your Stripe receipt below.`));
 
 const { node, locate } = drawSheet(atlas, { game, owned, label: "Map of all seven stops" });
@@ -32,7 +36,10 @@ put("index", ...atlas.stops.map((stop, i) => {
     el("span", { className: "facts" }, `Stop ${i + 1}, ${stop.area}, square ${gridOf(atlas, stop.spot)}`), el("em", { className: "state" }, state)));
 }));
 
-if (owned) put("buy", el("div", { className: "buy" }, el("h2", {}, "You own this edition"), el("p", {}, "To open it on another phone, use this code there."), el("p", { className: "access" }, savedCode(ID))));
+const count = el("p", { className: "count" });
+if (owned) groupOf(ID).then((group) => { if (group) count.textContent = `${group.used} of ${PHONES} phones opened`; });
+if (owned) put("buy", el("div", { className: "buy" }, el("h2", {}, "You own this edition"), el("p", { className: "access" }, savedCode(ID)),
+  el("p", {}, `This code opens it on up to ${PHONES} phones, yours included. Everyone plays their own game.`), count, shareButton(ID, savedCode(ID))));
 else put("buy", buyBox(ID));
 
 const closed = atlas.stops.filter((stop) => isClosed(game, stop.key) && stops[stop.key]);

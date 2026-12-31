@@ -5,7 +5,7 @@ City atlases of real murders, solved on foot. New Orleans is the first. Each atl
 ## What's here
 
 - `site/`: everything the browser gets
-  - `index.html` the storefront, `new-orleans.html` the atlas, `clue.html#key` one case, `store.html` the bookstore, `eras.html` the era library
+  - `index.html` the storefront, `new-orleans.html` the atlas, `clue.html#key` one case, `store.html` the bookstore, `eras.html` the era library, `how-it-works.html` what players need and how sharing works
   - `chicago.html`, `new-york.html`, `baltimore.html`, `st-louis.html`, `memphis.html`, `natchez.html`: landing pages, with no cases yet
   - Each city keeps to itself: its menu, buttons, footer and books never lead into another city. The way out is "All cities", plus the note in an unfinished city that New Orleans is open. `js/city.js` gives the bookstore and attributions the menu of the city you came from
   - `js/catalog.js`: every atlas, its price, its stops and where their pins go. Anyone can read this file
@@ -13,7 +13,7 @@ City atlases of real murders, solved on foot. New Orleans is the first. Each atl
   - `js/puzzles.js`: how each kind of puzzle works
   - `js/eras.js` and `css/eras.css`: the era library. A stop gets its look from its year
   - `books-data.js`: the bookstore's list
-- `server/worker.js`: takes payments through Stripe and guards `site/paid`
+- `server/worker.js`: takes payments through Stripe and guards `site/paid`. `server/group.js`: counts the phones on each code, in a Cloudflare Durable Object (included in the free plan, and set up by the deploy)
 - `archive/`: stops taken out of the hunt. `mockups/`: the first home page ideas
 
 [GAMEPLAY.md](GAMEPLAY.md) has the rules, the answers and what to check in person.
@@ -29,7 +29,7 @@ It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never
 1. In Cloudflare, make a Worker from this repository. Call it `murder-atlas`, to match `wrangler.jsonc`, and set the Git branch to `atlas-store`.
 2. Add the secret `STRIPE_SECRET_KEY` to the Worker. Start with a test key.
 3. Make this repository private before selling. The sealed stops and their answers are in it.
-4. In Stripe, turn on emailed receipts for successful payments. The buyer's access code is on the receipt.
+4. In Stripe, turn on emailed receipts for successful payments. The buyer's access code is on the receipt. Fill in a support email under your business details too, because a player whose code has run out of swaps is told to write to the address on the receipt.
 5. In Stripe, fill in the head office under Tax settings, and add a registration for each state where you collect. Stripe adds no tax anywhere else. Do this in the sandbox and again in live mode, because neither copies the other.
 6. Buy a copy with Stripe's test card, then swap in the live key. While a test key is in place, anyone who has the address can open the atlas with a test card, so don't share it yet.
 7. For your own address, open the Worker's Settings, then Domains & Routes, and add a custom domain. Add that address to the Amazon Associates account before the bookstore goes live.
@@ -37,6 +37,7 @@ It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never
 ## Change things
 
 - **Price:** `price` in `site/js/catalog.js`, in cents. The page and the server both use it.
+- **Phones per code:** `PHONES` in `site/js/catalog.js`, now 5, and the words on `how-it-works.html`. `MOVES` is how often a full code can swap a phone.
 - **New stop:** add it to `catalog.js` with a pin, and its case to `site/paid/<atlas>/stops.json`. The voice is always one investigator talking to another, in the words of the stop's own year, including `talk`, which answers a wrong guess. Rules are in the Director's Notes.
 - **New atlas:** add it to `catalog.js` with a map, make its page from `new-orleans.html`, and add its `free` and `paid` files.
 - **New era:** a line in `js/eras.js` and a block in `css/eras.css`.
