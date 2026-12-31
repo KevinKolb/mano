@@ -36,7 +36,7 @@ It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never
 ## Change things
 
 - **Price:** `price` in `site/js/catalog.js`, in cents. The page and the server both use it.
-- **New stop:** add it to `catalog.js` with a pin, and its case to `site/paid/<atlas>/stops.json`.
+- **New stop:** add it to `catalog.js` with a pin, and its case to `site/paid/<atlas>/stops.json`. The voice is always one investigator talking to another, in the words of the stop's own year, including `talk`, which answers a wrong guess. Rules are in the Director's Notes.
 - **New atlas:** add it to `catalog.js` with a map, make its page from `new-orleans.html`, and add its `free` and `paid` files.
 - **New era:** a line in `js/eras.js` and a block in `css/eras.css`.
 - **New picture, font or source:** credit it in `site/attributions.html`.
