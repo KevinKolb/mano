@@ -39,7 +39,7 @@ It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never
 
 - **Price:** `price` in `site/js/catalog.js`, in cents. The page and the server both use it.
 - **Phones per code:** `PHONES` in `site/js/catalog.js`, now 5, and the words on `how-it-works.html`. `MOVES` is how often a full code can swap a phone.
-- **New stop:** add it to `catalog.js` with a pin, and its case to `site/paid/<atlas>/stops.json`. The voice is always one investigator talking to another, in the words of the stop's own year, including `talk`, which answers a wrong guess. Rules are in the Director's Notes.
+- **New stop:** add it to `catalog.js` with a pin, and its case to `site/paid/<atlas>/stops.json`. The voice is always one investigator talking to another, in the words of the stop's own year, including `talk`, which answers a wrong guess. The investigator knows nothing after that year. Today's signs, streets and later events belong to the time machine: `directions`, each part's `machine`, `nudge` and `onsite`, and `closing.machine`. Rules are in the Director's Notes.
 - **New atlas:** add it to `catalog.js` with a map, make its page from `new-orleans.html`, and add its `free` and `paid` files.
 - **New era:** a line in `js/eras.js` and a block in `css/eras.css`.
 - **New picture, font or source:** credit it in `site/attributions.html`.

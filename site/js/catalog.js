@@ -39,7 +39,7 @@ export const ATLASES = {
       { key: "lalaurie", title: "The house on Royal Street", year: 1834, area: "French Quarter", spot: [1748, 486], hook: "A fire brought the neighbors in. What they found above stairs brought the mob." },
       { key: "moity", title: "The trunks on Ursulines", year: 1927, area: "French Quarter", spot: [1691, 428], hook: "Two trunks, two women, and a husband on the lam under a phony name." },
       { key: "addie", title: "The apartment on Rampart", year: 2006, area: "French Quarter", spot: [1576, 246], hook: "Everybody’s going to tell you what he did. I want something of hers in the file." },
-      { key: "axeman", title: "The Axeman’s letter", year: 1918, area: "French Quarter", spot: [1441, 456], hook: "He told the whole city how to live through one night. It’s still a cold case." },
+      { key: "axeman", title: "The Axeman’s letter", year: 1918, area: "French Quarter", spot: [1441, 456], hook: "He told the whole city how to live through one night. The trail has gone cold." },
       { key: "townsend", title: "The will on Basin Street", year: 1883, area: "Off Canal Street", spot: [1025, 196], hook: "We know who killed her. Then I had occasion to read the will." },
       { key: "hennessy", title: "The chief on Girod Street", year: 1890, area: "Downtown", spot: [508, 372], hook: "They have shot the chief. Nineteen men stand charged, and charged is not the same as proved." },
       { key: "mabry", title: "The night on Rousseau Street", year: 1900, area: "Central City", spot: [151, 529], hook: "Her name was Hannah Mabry. We must get it down right." },

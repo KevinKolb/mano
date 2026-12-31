@@ -18,4 +18,6 @@ export function svg(tag, attributes = {}, ...children) {
 }
 
 export const say = ([bold, rest]) => el("p", {}, el("strong", {}, bold), ` ${rest}`);
+// The time machine speaks here: what is on the spot today, and what happened after the investigator’s time.
+export const machine = (text) => text && el("p", { className: "machine" }, el("strong", {}, "Your time machine:"), ` ${text}`);
 export const button = (text, onclick, quiet) => el("button", { type: "button", className: quiet ? "button quiet" : "button", onclick }, text);
