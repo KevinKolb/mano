@@ -99,6 +99,18 @@
    "unfinished": "Hold your horses.",
    "again": "You gave me that one already, pal.",
    "wrong": "No dice."
+  },
+  "arrive": {
+   "at": [
+    29.96195,
+    -90.06284
+   ],
+   "within": 55
+  },
+  "sound": {
+   "src": "paid/new-orleans/sound/moity.mp3",
+   "label": "Hear Ursulines Avenue, 1927",
+   "title": "Ursulines Avenue, 1927"
   }
  },
  "addie": {
@@ -187,6 +199,18 @@
    "unfinished": "You’re not done yet.",
    "again": "You already gave me that one.",
    "wrong": "Nope, that’s not it."
+  },
+  "arrive": {
+   "at": [
+    29.962,
+    -90.0669
+   ],
+   "within": 65
+  },
+  "sound": {
+   "src": "paid/new-orleans/sound/addie.mp3",
+   "label": "Hear North Rampart, 2006",
+   "title": "North Rampart, 2006"
   }
  },
  "axeman": {
@@ -301,6 +325,13 @@
     "label": "Hear what he asked for",
     "title": "What the letter asked for"
    }
+  },
+  "arrive": {
+   "at": [
+    29.95817,
+    -90.06532
+   ],
+   "within": 65
   }
  },
  "townsend": {
@@ -425,6 +456,18 @@
    "unfinished": "You have not finished.",
    "again": "You have offered me that already.",
    "wrong": "I regret to say that is not it."
+  },
+  "arrive": {
+   "at": [
+    29.95511,
+    -90.07435
+   ],
+   "within": 70
+  },
+  "sound": {
+   "src": "paid/new-orleans/sound/townsend.mp3",
+   "label": "Hear Basin Street, 1883",
+   "title": "Basin Street, 1883"
   }
  },
  "hennessy": {
@@ -612,6 +655,18 @@
    "unfinished": "Not so hasty.",
    "again": "You have told me that already.",
    "wrong": "That is not the answer."
+  },
+  "arrive": {
+   "at": [
+    29.9461,
+    -90.0786
+   ],
+   "within": 110
+  },
+  "sound": {
+   "src": "paid/new-orleans/sound/hennessy.mp3",
+   "label": "Hear Girod Street, 1890",
+   "title": "Girod Street, 1890"
   }
  },
  "mabry": {
@@ -704,6 +759,18 @@
    "unfinished": "It is not complete.",
    "again": "You have given me that already.",
    "wrong": "That is not what it says."
+  },
+  "arrive": {
+   "at": [
+    29.941,
+    -90.0793
+   ],
+   "within": 75
+  },
+  "sound": {
+   "src": "paid/new-orleans/sound/mabry.mp3",
+   "label": "Hear Rousseau Street, 1900",
+   "title": "Rousseau Street, 1900"
   }
  }
 }

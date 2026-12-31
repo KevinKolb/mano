@@ -63,7 +63,9 @@ def db(v): return 10 ** (v / 20)
 def level(x, target):
     """Set loudness from the loudest quarter of the sound, so silence doesn't count."""
     m = np.sqrt((x ** 2).mean(axis=1)); w = SR // 5; r = np.sqrt((m[: len(m) // w * w].reshape(-1, w) ** 2).mean(1))
-    return x * db(target) / (np.quantile(r, 0.85) + 1e-9)
+    q = np.quantile(r, 0.85)
+    if q < r.max() * 0.03: q = np.quantile(r[r > r.max() * 0.03], 0.6)   # a solo that plays for only part of the piece
+    return x * db(target) / (q + 1e-9)
 def fade(x, a=0.0, b=0.0):
     x = x.copy(); i, o = int(a * SR), int(b * SR)
     if i: x[:i] *= (np.sin(np.linspace(0, np.pi / 2, i)) ** 2)[:, None]
@@ -95,3 +97,39 @@ def finish(mix, path, loud=-18, kbps=96):
     print(path, "peak %.2f" % abs(mix).max(), "%.0f s" % (len(mix) / SR))
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-map_metadata", "-1", "-ar", "44100", "-b:a", f"{kbps}k", path], stdin=subprocess.PIPE)
     p.communicate((mix * 0.89).astype("f4").tobytes())
+
+def whistle(t, mix, gain, pipes=(233, 293, 349), length=4.6):
+    """A boat on the river: pipes, breath and all, a long way off."""
+    n = int(length * SR); x = np.arange(n) / SR; env = np.clip(x / 0.5, 0, 1) * np.clip((length - 0.2 - x) / 0.7, 0, 1); y = np.zeros(n)
+    for f, a in zip(pipes, (1, 0.8, 0.6)):
+        ph = 2 * np.pi * np.cumsum(f * (1 - 0.05 * np.exp(-x * 5)) + rng.normal(0, 2, n)) / SR
+        y += a * (np.sin(ph) + 0.25 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph))
+    y = y + band(rng.normal(0, 1, (n, 1)), 200, 1400)[:, 0]
+    y = np.pad(np.stack([y * env] * 2, 1), ((0, SR * 5), (0, 0)))
+    put(mix, room(band(level(y, -39), 60, 700), 4.5, 0.85, 900, 0.1) * gain, t)
+
+def disc(x, low, high, crackle=1.0):
+    """Play it back from a 78."""
+    n = len(x); time = np.arange(n) / SR; turn = 60 / 78.26
+    mono = x.mean(1, keepdims=True).repeat(2, 1); x = band(0.85 * mono + 0.15 * x, low, high, 3); x = bump(x, 1100, 0.4); x = level(x, -17); x = np.tanh(x * 1.6) / 1.6
+    drift = time + 0.0003 * np.sin(2 * np.pi * time / turn) + 0.0005 * np.sin(2 * np.pi * time * 0.31)
+    x = np.stack([np.interp(drift, time, x[:, c]) for c in (0, 1)], 1)
+    hiss = band(rng.normal(size=(n, 1)), 700, 6000) * 0.0016 * (1 + 0.35 * np.sin(2 * np.pi * time / turn))[:, None]
+    k = int(n / SR * 7); ticks = np.zeros((n, 1)); ticks[rng.integers(0, n, k), 0] = rng.exponential(0.05, k) * rng.choice((-1, 1), k)
+    return x + (hiss + band(ticks, 900, 6000)) * crackle
+
+def bell_strike(mix, times, gain, wet=0.5):
+    """The cathedral's own bell."""
+    b = fade(band(field("aporee_14753_17211", 144.2, 4.6), 330, 3600), 0.02, 2.6); b = b / abs(b).max() * 0.42
+    b = room(np.pad(b, ((0, SR * 3), (0, 0))), 3.2, wet, 2400, 0.05) * gain
+    for t in times: put(mix, b, t)
+
+PITCH = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
+def chord(name):
+    """'Bbm7' to its notes, root first."""
+    root = PITCH[name[0]]; rest = name[1:]
+    if rest[:1] in ("b", "#"): root += 1 if rest[0] == "#" else -1; rest = rest[1:]
+    kind = {"": (0, 4, 7), "m": (0, 3, 7), "7": (0, 4, 7, 10), "m7": (0, 3, 7, 10)}[rest]
+    return [(root + k) % 12 for k in kind]
+def near(pc, low, high=None):
+    return next(n for n in range(low, low + 12) if n % 12 == pc)

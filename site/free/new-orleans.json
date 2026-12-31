@@ -199,6 +199,13 @@
    "src": "free/sound/lalaurie.mp3",
    "label": "Hear Royal Street, 1834",
    "title": "Royal Street, 1834"
+  },
+  "arrive": {
+   "at": [
+    29.9619,
+    -90.0611
+   ],
+   "within": 55
   }
  }
 }

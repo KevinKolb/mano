@@ -7,6 +7,7 @@ import { PENALTY, loadGame, saveGame, entryFor, penalties, caseTime, clockText, 
 import { loadStops, buyBox } from "./shop.js";
 import { drawSheet } from "./sheet.js";
 import { soundFor } from "./sound.js";
+import { makeWalk } from "./walk.js";
 
 const ID = "new-orleans";
 const atlas = ATLASES[ID];
@@ -15,6 +16,8 @@ const clock = document.getElementById("clock");
 const game = loadGame(ID);
 const { stops, owned } = await loadStops(ID);
 let ticking = null; // the case whose clock is running
+
+const walk = makeWalk({ stops, covers: atlas.stops, city: atlas.name, solved: (key) => Boolean(game.log[key]?.parts[0]?.solved), onscreen: () => document.documentElement.dataset.stop });
 
 const save = () => saveGame(ID, game);
 const paragraphs = (texts) => texts.map((text) => el("p", {}, text));
@@ -26,12 +29,13 @@ function open() {
   const era = eraFor(cover.year);
   loadFonts(era);
   document.documentElement.className = era.name;
+  document.documentElement.dataset.stop = key;
   document.title = `${cover.title} | The Murder Atlas: New Orleans`;
   ticking = null;
   clock.textContent = "";
   travel(cover.year);
   if (stops[key]) showCase(stops[key], key, number);
-  else { showSealed(cover, number); soundFor(null); }
+  else { showSealed(cover, number); soundFor(null, false, walk.on()); }
   // The bookstore's list for this stop, when its script is on the page.
   const books = document.getElementById("books");
   books.replaceChildren();
@@ -83,7 +87,7 @@ function showCase(stop, key, number) {
   function refresh(moved) {
     save();
     drawLead();
-    soundFor(stop.sound, entry.parts[0].solved);
+    soundFor(stop.sound, entry.parts[0].solved, walk.on());
     const next = entry.parts.findIndex((part) => !part.solved);
     sections.forEach((section, i) => section.show(next < 0 || i <= next));
     if (next < 0 && !entry.closed) { entry.closed = true; ticking = null; save(); }
@@ -144,6 +148,7 @@ function showCase(stop, key, number) {
       el("div", { className: "actions" },
         el("a", { className: "button quiet", target: "_blank", rel: "noopener", href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(stop.destination)}` }, "Open in Google Maps"),
         el("a", { className: "button quiet", href: atlas.page }, "See the whole sheet"))),
+    walk.box(),
     el("fieldset", { className: "piles" }, el("legend", {}, "Where are you working from?"), place(false, "I’m standing there"), place(true, "At home"),
       el("p", {}, "At home, I’ll tell you what the signs say.")));
 

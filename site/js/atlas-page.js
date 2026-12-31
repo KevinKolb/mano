@@ -5,6 +5,7 @@ import { el, button } from "./dom.js";
 import { loadGame, clearGame, isClosed, isClean, caseTime, penalties, clockText } from "./game.js";
 import { loadStops, buyBox, finishPurchase, savedCode } from "./shop.js";
 import { drawSheet } from "./sheet.js";
+import { makeWalk } from "./walk.js";
 
 const ID = "new-orleans";
 const atlas = ATLASES[ID];
@@ -22,6 +23,9 @@ const said = el("p", { role: "status" });
 put("sheet", node, el("div", { className: "under" },
   el("p", { className: "legend" }, el("span", { className: "pin open" }, "1"), " Open ", el("span", { className: "pin sealed" }, "2"), " Sealed ", el("span", { className: "pin closed" }, "3"), " Case closed"),
   button("Where am I?", async () => { said.textContent = "Looking…"; said.textContent = await locate(); }, true), said));
+
+put("walk", makeWalk({ stops, covers: atlas.stops, city: atlas.name, solved: (key) => Boolean(game.log[key]?.parts[0]?.solved) }).box());
+if (location.hash === "#walk") requestAnimationFrame(() => document.getElementById("walk").scrollIntoView());
 
 loadFonts(...new Set(atlas.stops.map((stop) => eraFor(stop.year))));
 put("index", ...atlas.stops.map((stop, i) => {
