@@ -1,0 +1,98 @@
+/* The era library. js/eras.js gives a stop one of these classes from its year, on the whole page or on one card.
+   Each block sets the variables css/atlas.css uses, then adds what made that time's printing look like itself.
+     --paper page   --panel boxes   --ink text   --accent   --on-accent text on the accent   --rule lines
+     --font-display   --font-body   --font-label small text   --display-size evens out wide and narrow type   --ground cover cards */
+
+/* 1834: a letterpress broadside. Fat wood type, one ink, centered, every line its own size. */
+.era-1830s { --paper: #efe3c6; --panel: #f7eed8; --ink: #1b140c; --accent: #7d1a12; --rule: #1b140c; --font-display: Ultra, Fat, serif; --font-body: "Old Standard TT", Bodoni, serif; --font-label: "Old Standard TT", Bodoni, serif; --font-tall: Fat, serif; --font-date: Fat; --display-size: .84; }
+.era-1830s .label { border: 0; border-block: 8px double; text-align: center; background: none; }
+.era-1830s .label .where { grid-template-columns: 1fr; } .era-1830s .label .where .when { border-left: 0; padding-top: 0; font-size: 27px; }
+.era-1830s .label h1 { font-size: clamp(36px, 5.6vw, 78px); }
+.era-1830s .victim { font-style: italic; font-size: 25px; }
+.era-1830s h2 { text-align: center; }
+.era-1830s h2::before, .era-1830s h2::after { content: "☞" / ""; font: 400 .9em/1 "Old Standard TT", serif; margin: 0 .45em; } .era-1830s h2::after { content: "☜" / ""; }
+.era-1830s .lead img { mix-blend-mode: multiply; }
+.era-1830s .getting-there, .era-1830s .part { border: 6px double; }
+.era-1830s.plate a { text-align: center; align-items: center; border: 7px double; } .era-1830s.plate .state { align-self: center; }
+
+/* 1850s: a daguerreotype case. Plum velvet, brass mat, a picture behind an arch. */
+.era-1850s { --paper: #f3e9dc; --panel: #fffaf1; --ink: #33121f; --accent: #8a5a12; --rule: #a77a2c; --ground: #471a2c; --font-display: "Playfair Display SC", serif; --font-body: "Playfair Display", serif; --font-label: "Playfair Display", serif; --font-date: Script; --display-size: 1.02; }
+.era-1850s.plate a, .era-1850s.specimen, .era-1850s .sealed-text { color: #f6e3b8; border: 9px ridge #b98d3d; --accent: #e2b75f; --on-accent: #33121f; }
+.era-1850s.specimen .label { color: #33121f; border-radius: 170px 170px 0 0; overflow: hidden; border-color: #b98d3d; text-align: center; padding-top: 34px; } .era-1850s.specimen .where { grid-template-columns: 1fr; } .era-1850s.specimen .label .when { border: 0; }
+.era-1850s .lead img { border-radius: 50% / 40%; border: 10px ridge #b98d3d; }
+
+/* 1883: a banknote. Engraved capitals, green ink, fine lines like a security border. */
+.era-1880s { --paper: #e6eddc; --panel: #f7f9ee; --ink: #12291f; --accent: #0f5b41; --rule: #1d5a43; --ground: repeating-radial-gradient(circle at 50% 120%, #dbe7cf 0 5px, #cfdfc3 5px 6px); --font-display: "Diplomata SC", Fat, serif; --font-body: "Old Standard TT", Bodoni, serif; --font-label: "Old Standard TT", Bodoni, serif; --font-date: Script; --display-size: .66; }
+.era-1880s .label, .era-1880s .part, .era-1880s .buy, .era-1880s.plate a, .era-1880s .sealed-text { border: 9px double var(--rule); outline: 1px solid var(--rule); outline-offset: -14px; }
+.era-1880s .label { padding: 9px; background: repeating-radial-gradient(circle at 50% 160%, #f7f9ee 0 6px, #dfe9d3 6px 7px); }
+.era-1880s h1 { line-height: 1.25; } .era-1880s.plate strong { line-height: 1.3; }
+.era-1880s .label dd { font-size: 15px; font-family: "Old Standard TT", serif; font-weight: 700; font-size: 20px; }
+.era-1880s .lead img { filter: sepia(.35) hue-rotate(60deg) saturate(.7); border: 6px double; }
+
+/* 1890: a police gazette. Pink paper, black slabs, everything shouting. */
+.era-1890s { --paper: #f3bdae; --panel: #f9d3c7; --ink: #170d0b; --accent: #8c0f12; --rule: #170d0b; --ground: #f2b3a2; --font-display: Bevan, Rockwell, serif; --font-body: "Old Standard TT", Bodoni, serif; --font-label: Archivo, Arial, sans-serif; --font-date: Fat; --display-size: .88; }
+.era-1890s .label h1 { background: var(--ink); color: var(--paper); font-size: clamp(34px, 5vw, 70px); }
+.era-1890s .label { border-width: 4px; }
+.era-1890s h2 { border-block: 4px solid; padding: 8px 0; }
+.era-1890s .getting-there h2, .era-1890s .buy h2, .era-1890s .verdict h2 { border: 0; padding: 0; }
+.era-1890s .lead img, .era-1890s .exhibit.print img { mix-blend-mode: multiply; }
+.era-1890s.plate strong { background: var(--ink); color: var(--paper); padding: 9px 10px; margin-inline: -18px; padding-inline: 18px; }
+
+/* 1900: a pamphlet. Gray cover stock, black rules, nothing for show. */
+.era-1900s { --paper: #dfddd6; --panel: #eeece6; --ink: #161616; --accent: #161616; --on-accent: #fff; --rule: #161616; --ground: #d3d0c8; --font-display: "Libre Caslon Display", Bodoni, serif; --font-body: "Libre Caslon Text", Bodoni, serif; --font-label: "Libre Caslon Text", Bodoni, serif; --font-tall: "Libre Caslon Display", serif; --font-date: "Libre Caslon Text"; --display-size: 1.14; }
+.era-1900s #case, .era-1900s main#case { max-width: 920px; }
+.era-1900s .label { border: 0; border-block: 14px solid; background: none; }
+.era-1900s .label h1 { text-align: center; padding-block: 34px; }
+.era-1900s .label .where .when { font-size: 16px; }
+.era-1900s .exhibits .wall { columns: 1; }
+.era-1900s .exhibit.paper { background: none; border: 0; border-left: 3px solid; font-family: inherit; font-size: 19px; }
+.era-1900s.plate a { border: 0; border-block: 10px solid; }
+.era-1900s .verdict .stamp { transform: none; color: inherit; border-width: 1px; }
+
+/* 1918: a sheet music cover. Flat night blue, an orange moon, rounded lettering. */
+.era-1910s { --paper: #f6e8c9; --panel: #fff6de; --ink: #14233f; --accent: #cf4a12; --rule: #14233f; --ground: radial-gradient(circle at 88% 96%, #ef9a35 0 78px, transparent 79px) #14233f; --font-display: Federo, Fat, serif; --font-body: "Goudy Bookletter 1911", Bodoni, serif; --font-label: "Goudy Bookletter 1911", Bodoni, serif; --font-date: Federo; --display-size: 1.1; }
+.era-1910s body { font-size: 20px; }
+.era-1910s .label { background: radial-gradient(circle at 100% 0, #cf4a12 0 130px, transparent 131px) #14233f; color: #fbeccb; border: 10px solid #14233f; --rule: #fbeccb; }
+.era-1910s .label h1 { font-size: clamp(46px, 7vw, 104px); padding-block: 44px 30px; }
+.era-1910s .label .victim b { color: #ef9a35; }
+.era-1910s h2 { color: var(--accent); } .era-1910s .verdict h2 { color: #ef9a35; }
+.era-1910s.plate a, .era-1910s .sealed-text { color: #fbeccb; --accent: #f7b45c; } .era-1910s.specimen { color: #fbeccb; } .era-1910s .label h2 { color: #fbeccb; }
+.era-1910s .sealed-text .folio { --rule: #fbeccb; } .era-1910s .sealed-text .button { --rule: #fbeccb; }
+.era-1910s.plate .state { background: #fbeccb; color: #14233f; }
+
+/* 1927: a tabloid under theater lights. Huge condensed headlines, black bars, halftone gray. */
+.era-1920s { --paper: #e9e7e1; --panel: #fbfaf6; --ink: #0c0c0c; --accent: #b3121a; --rule: #0c0c0c; --ground: radial-gradient(circle, #bdbab1 1.1px, transparent 1.3px) 0 0 / 6px 6px #e9e7e1; --font-display: Gothic, Impact, sans-serif; --font-body: "Libre Franklin", Arial, sans-serif; --font-label: "Libre Franklin", Arial, sans-serif; --font-date: Limelight; --display-size: 1.42; --display-case: uppercase; }
+.era-1920s body { font-size: 17px; }
+.era-1920s .masthead .brand { font-family: Limelight, serif; font-size: 27px; }
+.era-1920s .label { border: 0; background: none; border-top: 16px solid; }
+.era-1920s .label h1 { font-size: clamp(66px, 11.4vw, 176px); line-height: .88; padding: 14px 0 8px; }
+.era-1920s .opening .label { grid-column: 1 / -1; } .era-1920s .opening .lead { grid-row: 2; }
+.era-1920s h2 { background: var(--ink); color: var(--paper); padding: 9px 14px 5px; }
+.era-1920s .verdict h2, .era-1920s .getting-there h2, .era-1920s .buy h2 { padding: 0; background: none; color: inherit; }
+.era-1920s.plate .when { font: 400 43px/1 Limelight, serif; } .era-1920s.plate strong { font-size: 46px; line-height: .92; }
+
+/* 1970s: a paperback on a drugstore rack. Brown, orange and mustard stripes, soft fat type. */
+.era-1970s { --paper: #f3e2bd; --panel: #fbf0d5; --ink: #3b1d0e; --accent: #cf4b12; --rule: #3b1d0e; --round: 20px; --ground: linear-gradient(115deg, transparent 84%, #e9a32a 84% 88%, #cf4b12 88% 92%, #7a2f10 92% 96%, transparent 96%) #f3e2bd; --font-display: Caprasimo, "Cooper Black", serif; --font-body: Jost, Futura, sans-serif; --font-label: Jost, Futura, sans-serif; --font-tall: Jost, sans-serif; --font-date: Caprasimo; --display-size: 1.04; }
+.era-1970s .label { border: 0; border-radius: 20px; overflow: hidden; background: linear-gradient(#7a2f10 0 14px, #cf4b12 14px 28px, #e9a32a 28px 42px, transparent 42px) var(--panel); padding-top: 42px; }
+.era-1970s h2 { color: var(--accent); }
+
+/* 2006: the web just before phones took over. Glossy bars, rounded boxes, system type. */
+.era-2000s { --paper: #dfe6ee; --panel: #fff; --ink: #24313f; --accent: #1f5f9e; --rule: #a9b9ca; --round: 9px; --ground: linear-gradient(#5d8fc4, #2d649d 34px, #fff 34px); --font-display: "Trebuchet MS", "Lucida Grande", sans-serif; --font-body: Verdana, Geneva, sans-serif; --font-label: Verdana, Geneva, sans-serif; --font-tall: "Trebuchet MS", sans-serif; --font-date: "Trebuchet MS"; --display-size: .84; }
+.era-2000s body { font-size: 15.5px; }
+.era-2000s .story, .era-2000s .ask, .era-2000s .result { font-size: 17px; line-height: 1.6; }
+.era-2000s h1, .era-2000s h2, .era-2000s h3, .era-2000s .plate strong { font-weight: 700; letter-spacing: -.02em; }
+.era-2000s .masthead { background: linear-gradient(#6f9fd1, #2d649d 50%, #245588 51%, #2d649d); color: #fff; border-bottom: 1px solid #173f69; } .era-2000s .masthead a:hover { color: #fff; }
+.era-2000s .label { border: 1px solid var(--rule); border-radius: 9px; overflow: hidden; box-shadow: 0 3px 9px rgb(36 49 63 / .22); }
+.era-2000s .label .where { background: linear-gradient(#fff, #dce6f1); } .era-2000s .label .where .when { font-size: 17px; }
+.era-2000s .button { background: linear-gradient(#7fb0e2, #1f5f9e 52%, #1a5089 53%); border: 1px solid #173f69; } .era-2000s .button.quiet { background: linear-gradient(#fff, #dce6f1); border-color: var(--rule); } .era-2000s .button:hover { color: #fff; background: #173f69; }
+.era-2000s .part, .era-2000s .getting-there, .era-2000s .buy, .era-2000s .lead img { border-width: 1px; border-radius: 9px; box-shadow: 0 3px 9px rgb(36 49 63 / .18); outline: 0; }
+.era-2000s.plate a { padding-top: 46px; border-width: 1px; box-shadow: 0 3px 9px rgb(36 49 63 / .22); font-size: 15px; } .era-2000s.plate strong { font-weight: 700; font-size: 23px; } .era-2000s.plate .when { font-weight: 700; font-size: 36px; }
+
+/* The label names the place and date in the page's own small type, whatever the era. */
+.label .where p:first-child { font-family: var(--font-label); }
+
+/* Section headings carry decoration in some eras. The heading inside a case label never does. */
+.era-1830s .label h2::before, .era-1830s .label h2::after, .era-1830s .getting-there h2::before, .era-1830s .getting-there h2::after, .era-1830s .buy h2::before, .era-1830s .buy h2::after, .era-1830s .verdict h2::before, .era-1830s .verdict h2::after { content: none; }
+.era-1830s .getting-there h2, .era-1830s .verdict h2, .era-1830s .offer h2 { text-align: left; }
+.era-1920s .label h2 { background: none; color: inherit; padding: 14px 14px 8px; }
+.era-1890s .label h2 { border: 0; background: var(--ink); color: var(--paper); padding: 16px 14px; }

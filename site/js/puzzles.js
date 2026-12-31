@@ -1,9 +1,12 @@
-// The puzzles players solve at a stop. Each kind takes the `puzzle` from clue-data.js and gives back:
+// The puzzles players solve at a stop. Each kind takes the `puzzle` of a stop and gives back:
 //   node          what goes on the page
 //   read()        what the players entered, or null if a part is still empty
 //   finish(text)  shows the right answer and locks the puzzle
+//   grade(text)   optional: something useful to say about a wrong answer
+import { el as element, svg } from "./dom.js";
+
 const plain = (text) => text.toUpperCase().replace(/[^A-Z0-9]/g, "");
-const sameEntry = (a, b) => plain(a) === plain(b);
+export const sameEntry = (a, b) => plain(a) === plain(b);
 
 const textBox = (label, props = {}) => element("input", {
   type: "text", ariaLabel: label, autocomplete: "off", autocapitalize: "characters", spellcheck: false, ...props,
@@ -107,4 +110,55 @@ function recordPuzzle({ lines }) {
   };
 }
 
-const PUZZLES = { boxes: boxesPuzzle, dials: dialsPuzzle, grid: gridPuzzle, letters: lettersPuzzle, room: roomPuzzle, record: recordPuzzle };
+// Tap one corner in each row of an old map, bottom to top. Each corner drops a letter.
+function routePuzzle({ img, alt, start, rows, cols, letters, answer }) {
+  const picks = rows.map(() => null);
+  const line = svg("polyline", { class: "way" });
+  const dots = [];
+  const draw = () => {
+    const path = [start];
+    picks.forEach((col, row) => { if (col !== null) path.push([cols[col], rows[row][1]]); });
+    line.setAttribute("points", path.map((point) => point.join(",")).join(" "));
+    dots.forEach(({ dot, row, col }) => {
+      dot.classList.toggle("on", picks[row] === col);
+      dot.ariaPressed = String(picks[row] === col);
+      dot.textContent = picks[row] === col ? letters[row][col] : "";
+    });
+    out.textContent = picks.map((col, row) => (col === null ? "·" : letters[row][col])).join(" ");
+  };
+  const out = element("output", { className: "taken" });
+  const map = element("div", { className: "tapmap" }, element("img", { src: img, alt }),
+    svg("svg", { viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" }, line),
+    element("span", { className: "cross", style: `left:${start[0]}%;top:${start[1]}%`, ariaHidden: "true" }, "×"),
+    rows.map(([name, y], row) => [element("span", { className: "street", style: `top:${y}%`, ariaHidden: "true" }, name),
+      cols.map((x, col) => {
+        const dot = element("button", { type: "button", className: "corner", style: `left:${x}%;top:${y}%`, "aria-label": `${name}, corner ${col + 1} of ${cols.length} from the left`, onclick: () => { picks[row] = col; draw(); } });
+        dots.push({ dot, row, col });
+        return dot;
+      })]).flat(2));
+  draw();
+  return {
+    node: element("div", { className: "stack" }, map, out),
+    read: () => (picks.includes(null) ? null : picks.map((col, row) => letters[row][col]).join("")),
+    finish(text) { [...text].forEach((letter, row) => { picks[row] = letters[row].indexOf(letter); }); draw(); dots.forEach(({ dot }) => { dot.disabled = true; }); },
+  };
+}
+
+// Put each statement in a pile: proved, claimed or legend.
+const PILES = [["P", "Proved"], ["C", "Claimed"], ["L", "Legend"]];
+function sortPuzzle({ items, answer }) {
+  const rows = items.map((text, i) => {
+    const picks = PILES.map(([value, name]) => element("input", { type: "radio", name: `pile${i}`, id: `pile${i}${value}`, value }));
+    return { picks, node: element("fieldset", {}, element("legend", {}, text),
+      element("div", { className: "piles" }, picks.map((pick, j) => element("label", {}, pick, element("span", {}, PILES[j][1]))))) };
+  });
+  const chosen = (row) => row.picks.find((pick) => pick.checked)?.value;
+  return {
+    node: element("div", { className: "proof" }, rows.map((row) => row.node)),
+    read: () => (rows.every(chosen) ? rows.map(chosen).join("") : null),
+    grade: (text) => `${[...text].filter((pile, i) => pile === answer[i]).length} of ${items.length} are in the right pile.`,
+    finish(text) { rows.forEach((row, i) => row.picks.forEach((pick) => { pick.checked = pick.value === text[i]; pick.disabled = true; })); },
+  };
+}
+
+export const PUZZLES = { boxes: boxesPuzzle, dials: dialsPuzzle, grid: gridPuzzle, letters: lettersPuzzle, room: roomPuzzle, record: recordPuzzle, route: routePuzzle, sort: sortPuzzle };

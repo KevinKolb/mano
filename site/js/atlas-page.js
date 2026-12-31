@@ -1,0 +1,58 @@
+// The atlas's own page: the sheet, the index of stops, the way to buy it, and the result.
+import { ATLASES, gridOf } from "./catalog.js";
+import { eraFor, loadFonts } from "./eras.js";
+import { el, button } from "./dom.js";
+import { loadGame, clearGame, isClosed, isClean, caseTime, penalties, clockText } from "./game.js";
+import { loadStops, buyBox, finishPurchase, savedCode } from "./shop.js";
+import { drawSheet } from "./sheet.js";
+
+const ID = "new-orleans";
+const atlas = ATLASES[ID];
+const game = loadGame(ID);
+const bought = await finishPurchase(ID);
+const { stops, owned } = await loadStops(ID);
+const put = (id, ...nodes) => document.getElementById(id).replaceChildren(...nodes);
+
+if (bought?.code) put("welcome", el("h2", {}, "It’s yours. All seven cases are open"),
+  el("p", {}, "Write this code down. It opens the atlas on any phone, and it’s on your Stripe receipt too: "), el("p", { className: "access" }, bought.code));
+if (bought?.error) put("welcome", el("h2", {}, "I couldn’t open it yet"), el("p", {}, `${bought.error} If you’ve paid, use the code on your Stripe receipt below.`));
+
+const { node, locate } = drawSheet(atlas, { game, owned, label: "Map of all seven stops" });
+const said = el("p", { role: "status" });
+put("sheet", node, el("div", { className: "under" },
+  el("p", { className: "legend" }, el("span", { className: "pin open" }, "1"), " Open ", el("span", { className: "pin sealed" }, "2"), " Sealed ", el("span", { className: "pin closed" }, "3"), " Case closed"),
+  button("Where am I?", async () => { said.textContent = "Looking…"; said.textContent = await locate(); }, true), said));
+
+loadFonts(...new Set(atlas.stops.map((stop) => eraFor(stop.year))));
+put("index", ...atlas.stops.map((stop, i) => {
+  const free = stop.key === atlas.free;
+  const state = isClosed(game, stop.key) ? "Case closed" : owned ? "Open" : free ? "Play it free" : "Sealed";
+  return el("li", { className: `${eraFor(stop.year).name} plate` }, el("a", { href: `clue.html#${stop.key}` },
+    el("span", { className: "when" }, String(stop.year)), el("strong", {}, stop.title), el("span", { className: "hook" }, stop.hook),
+    el("span", { className: "facts" }, `Stop ${i + 1}, ${stop.area}, square ${gridOf(atlas, stop.spot)}`), el("em", { className: "state" }, state)));
+}));
+
+if (owned) put("buy", el("div", { className: "buy" }, el("h2", {}, "You own this atlas"), el("p", {}, "To open it on another phone, use this code there."), el("p", { className: "access" }, savedCode(ID))));
+else put("buy", buyBox(ID));
+
+const closed = atlas.stops.filter((stop) => isClosed(game, stop.key) && stops[stop.key]);
+if (closed.length) {
+  const entries = closed.map((stop) => game.log[stop.key]);
+  const clean = entries.filter(isClean).length;
+  const time = clockText(entries.reduce((total, entry) => total + caseTime(entry), 0));
+  const rank = atlas.ranks.find(([needed]) => clean >= needed)[1];
+  const all = closed.length === atlas.stops.length;
+  const result = `We closed ${closed.length} of ${atlas.stops.length} New Orleans murders in ${time}, ${clean} of them clean. Rank: ${rank}. Murder Atlas: New Orleans`;
+  const copy = button("Copy our result", async () => {
+    try { await navigator.clipboard.writeText(result); copy.textContent = "Copied"; } catch { copy.textContent = "Couldn’t copy. Take a screenshot"; }
+  });
+  let sure = false;
+  const again = button("Start over", () => { if (sure) { clearGame(ID); location.reload(); } sure = true; again.textContent = "Tap again to erase your game"; }, true);
+  const figure = (term, text) => el("div", {}, el("dt", {}, term), el("dd", {}, text));
+  put("result", el("h2", {}, all ? "Good work. That’s all seven" : "Your case file"),
+    el("dl", { className: "figures" }, figure("Your time", time), figure("Cases closed", `${closed.length} of ${atlas.stops.length}`), figure("Closed clean", String(clean)), figure("Minutes added", String(entries.reduce((total, entry) => total + penalties(entry), 0))), ...(all ? [figure("Rank", rank)] : [])),
+    el("ol", { className: "file" }, closed.sort((a, b) => a.year - b.year).map((stop) => el("li", {}, el("b", {}, String(stop.year)), ` ${stops[stop.key].evidence}`))),
+    el("div", { className: "actions" }, copy, again));
+  document.getElementById("result").hidden = false;
+  if (location.hash === "#result") document.getElementById("result").scrollIntoView();
+}

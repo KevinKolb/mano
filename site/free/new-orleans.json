@@ -1,0 +1,194 @@
+{
+ "lalaurie": {
+  "title": "The house on Royal Street",
+  "year": 1834,
+  "place": "1140 Royal Street, French Quarter",
+  "directions": "Head for the big three-story house at the corner of Royal and Governor Nicholls, in the French Quarter. That’s the address. It’s a private home, so work from the sidewalk.",
+  "destination": "1140 Royal Street, New Orleans, LA",
+  "story": [
+   "Here’s what we have. April 10, 1834, a fire in the kitchen of Delphine LaLaurie’s house. The cook was about seventy and chained in place. She told the mayor she’d set the fire herself.",
+   "Neighbors ran in to help. LaLaurie had them carry out the silver. When a judge asked about the people locked in the upper rooms, she changed the subject, so they broke the doors down. Seven people came out in irons, starved and hurt. Two of them died that day.",
+   "By evening a crowd had wrecked the house. We know who did it. The writer who collected this story never gives the names of the people she held, and that belongs in the file too. I need you to find out what happened to her."
+  ],
+  "question": "What became of her?",
+  "evidence": "Delphine LaLaurie tortured the people she enslaved. She fled to Paris and was never tried.",
+  "date": "April 10, 1834",
+  "victims": "The people she held in irons",
+  "label": [
+   [
+    "Found",
+    "Seven, alive"
+   ],
+   [
+    "Charged",
+    "Nobody"
+   ],
+   [
+    "Suspect",
+    "D. LaLaurie"
+   ]
+  ],
+  "address": "1140 Royal Street, at Hospital",
+  "lead": {
+   "img": "img/door.webp",
+   "alt": "Engraving of an arched stone entrance with an iron gate and a carved door",
+   "caption": "The entrance on Royal Street, engraved from a photograph for George W. Cable’s book in 1889."
+  },
+  "exhibits": [
+   {
+    "name": "Exhibit A",
+    "kind": "paper",
+    "head": "The law",
+    "text": [
+     "Slaves who shall not be properly fed, clad, and provided for by their masters, may give information thereof to the attorney-general."
+    ],
+    "caption": "Article XX of the old Black Code, as Cable quotes it. Before the fire, a lawyer sent his young student to remind her of the law. She charmed him, and he went home angry at her accusers."
+   },
+   {
+    "name": "Exhibit B",
+    "kind": "paper",
+    "head": "The judge’s statement",
+    "text": [
+     "“Are there slaves still in your garret, Monsieur?”",
+     "“There are persons who would do much better by remaining at home than visiting others to dictate to them laws in the quality of officious friends.”"
+    ],
+    "caption": "Judge Canonge’s question and Dr. LaLaurie’s answer. The judge swore to it before a magistrate the next day."
+   },
+   {
+    "name": "Exhibit C",
+    "kind": "paper",
+    "head": "The Advertiser",
+    "text": [
+     "We saw one of these miserable beings. The sight was so horrible that we could scarce look upon it. The most savage heart could not have witnessed the spectacle unmoved."
+    ],
+    "caption": "Written by the paper’s editor the day after the fire."
+   },
+   {
+    "name": "Exhibit D",
+    "kind": "photo",
+    "img": "img/royal-1920.webp",
+    "alt": "Black and white photograph of Royal Street with iron balconies, a tall pale house on the left and children crossing the road",
+    "caption": "The rebuilt house, left, in the early 1920s. Arnold Genthe took the picture."
+   },
+   {
+    "name": "Exhibit E",
+    "kind": "talk",
+    "head": "What people say",
+    "text": [
+     "The neighbor whose stairs overlooked the yard said she saw a girl of about eight run from LaLaurie’s whip and go off the roof. She reported it. Nobody tried LaLaurie for it.",
+     "A future king of France is supposed to have slept upstairs in 1798. Cable checked. Nobody in New Orleans was building houses that tall in 1798.",
+     "A woman walking by saw a figure at the roof lattice one night. She looked harder. It was moonlight through the skylight."
+    ],
+    "caption": "From George W. Cable, Strange True Stories of Louisiana, 1889."
+   }
+  ],
+  "parts": [
+   {
+    "title": "The name on the wall",
+    "kind": "boxes",
+    "ask": "Start with the address. The house stood at Royal and a street that isn’t on your map, because its name has changed. The Spanish name is still on a tile sign at this corner. There’s more than one tile, so find the one that fits. The numbered boxes will tell you what LaLaurie did next.",
+    "label": "The old street name",
+    "shape": [
+     5,
+     3,
+     8
+    ],
+    "picks": [
+     5,
+     11,
+     1,
+     2,
+     12,
+     7,
+     6
+    ],
+    "answer": "CALLE DEL HOSPITAL",
+    "onsite": "Two tile signs. One says this street bore the name Calle Real. The other says Calle del Hospital.",
+    "source": "HMDB 296172, February 2026",
+    "nudge": [
+     "Check the side street.",
+     "Calle Real is Royal Street, so that’s the wrong tile. You want three words: five letters, three and eight."
+    ],
+    "after": [
+     "She escaped.",
+     "Hospital Street is Governor Nicholls now. That’s the way her carriage went, straight through the crowd."
+    ]
+   },
+   {
+    "title": "Follow the carriage",
+    "kind": "route",
+    "img": "img/atlas/hospital-street.webp",
+    "alt": "Detail of an 1845 city plan showing Royal Street at the bottom and Rampart Street near the top",
+    "ask": "This is the neighborhood in 1845. The old street names are all here. Cable wrote that her carriage went down Hospital Street, “past Bourbon, Dauphine, Burgundy, and the Rampart,” with the crowd behind it. Start at the red cross and tap the four corners she passed, in order. The letters tell you where she was headed.",
+    "start": [
+     51.5,
+     78.1
+    ],
+    "rows": [
+     [
+      "Bourbon",
+      65
+     ],
+     [
+      "Dauphine",
+      51.8
+     ],
+     [
+      "Burgundy",
+      38.1
+     ],
+     [
+      "Rampart",
+      23
+     ]
+    ],
+    "cols": [
+     33.6,
+     51.5,
+     71.3
+    ],
+    "letters": [
+     "PLS",
+     "OAH",
+     "RKI",
+     "TEP"
+    ],
+    "answer": "LAKE",
+    "nudge": [
+     "Find Hospital on the plan.",
+     "It’s the street the cross is on. Go up the page, away from the river, one corner at a time."
+    ],
+    "after": [
+     "The lake.",
+     "She drove out the Bayou Road, and a schooner was waiting near the mouth of the bayou. By the time the crowd came back for the house, she was on the water."
+    ],
+    "onsite": null
+   },
+   {
+    "title": "What can we prove?",
+    "kind": "sort",
+    "ask": "Three piles. Proved means somebody was there and swore to it, or it’s in the court or city record. Claimed means somebody said it and nobody tested it. Legend means it falls apart when you check. Where does each one go?",
+    "items": [
+     "People were chained and locked in the upper rooms.",
+     "A girl fell from the roof, running from LaLaurie.",
+     "A future king of France slept in the house.",
+     "Dr. LaLaurie told the judge to mind his own business.",
+     "A dead woman watches from the roof at night."
+    ],
+    "answer": "PCLPL",
+    "nudge": [
+     "Go back to the exhibits.",
+     "Two have a sworn statement or a newspaper that saw it. Two fall apart when somebody checks. One has a single witness, and no court ever tested it."
+    ],
+    "after": [
+     "That holds up.",
+     "The girl may well have died just as the neighbor said. We can’t prove it, because nobody in 1834 tried to."
+    ]
+   }
+  ],
+  "closing": {
+   "head": "She was never tried",
+   "text": "She made it to Paris and never stood trial. The house was rebuilt after 1838, and it’s been a school, a music conservatory and a private home. Most people on this sidewalk come for the ghosts. You know what the record says."
+  }
+ }
+}

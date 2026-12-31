@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Orleans | Murder Atlas</title>
+<meta name="description" content="Seven real New Orleans murders on one walkable map, 1834 to 2006. Play the first case free, then buy the atlas to open the rest.">
+<link rel="icon" href="img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="css/eras.css">
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="index.html">Murder Atlas</a>
+  <nav aria-label="Main"><a href="index.html#atlases">Atlases</a><a href="new-orleans.html">New Orleans</a><a href="store.html">Books</a></nav>
+</header>
+<main class="atlas-page">
+  <section class="opening-sheet">
+    <div class="title-line"><h1>New Orleans</h1><p>Seven cases, 1834 to 2006. About 3 miles, or 65 minutes of walking, plus your time at the stops. The first case is free.</p></div>
+    <div id="welcome" role="status"></div>
+    <div id="sheet"></div>
+  </section>
+  <section class="band" id="result" hidden></section>
+  <section class="band index-and-buy">
+    <div><h2>The seven stops</h2><ol class="plates" id="index"></ol></div>
+    <aside id="buy"></aside>
+  </section>
+</main>
+<footer class="foot">
+  <p><strong>Murder Atlas</strong> Real cases, worked on foot.</p>
+  <p>Stay on the sidewalk. These are real homes and businesses, and some of these people are still missed.</p>
+  <p><a href="attributions.html">Attributions</a></p>
+</footer>
+<script type="module" src="js/atlas-page.js"></script>
+</body>
+</html>

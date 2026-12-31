@@ -47,39 +47,47 @@ Every puzzle needs something that is physically at the stop. The answer comes fr
 
 Players at home get the sign's words on screen. Players on the street can tap "It's gone or blocked" to get the same.
 
+## The parts of a case
+
+The first part of every case is the on-site puzzle above. Most cases have more:
+
+| Case | Part 2 | Part 3 |
+| --- | --- | --- |
+| LaLaurie (free) | Trace the carriage on the 1845 map: LAKE | Sort five statements |
+| Moity, Axeman, Townsend, Hennessy | Sort three or four statements | |
+| Addie Hall, Mabry | None, on purpose | |
+
+Sorting means proved, claimed or legend. The answers are the letters P, C and L in each case's file.
+
 ## The flow
 
 | Screen | What players see | What moves them on |
 | --- | --- | --- |
-| Cover | The map with its pins | Start the hunt, or any pin |
-| Briefing | The rules, team name, around the city or at home | Start the clock |
-| Map | Every stop, with solved ones filled in black, and the case file | Any pin |
-| Getting there | The stop on the map, how to find it, a Google Maps link | We're here |
-| Clue | The story and a puzzle that needs something at the stop | The right answer, or giving up |
-| Solved | What really happened, and a new line in the case file | Back to the map |
-| Finish | Final time, cases solved, clues solved clean and rank | Copy our result |
-
-A team can also end the hunt early from the map, and gets a time for the stops it solved.
+| Storefront | The map, the atlases, the seven years | Play the free case, or open an atlas |
+| Atlas | The 1845 sheet with the walk, open and sealed pins, the price | Any pin |
+| Sealed case | Its year, title and rough place, and how to buy | Buying, or an access code |
+| Case | The file, how to get there, the evidence, then each part in turn | Solving each part |
+| Case closed | What really happened, and the time | The next stop. After the free case, the offer to buy |
+| Result, on the atlas page | Time, cases closed, closed clean, and rank after all seven | Copy our result |
 
 ## The rules
 
 | Move | Cost |
 | --- | --- |
-| Hint, one for each case | 2 minutes |
+| Hint, one for each part | 2 minutes |
 | Wrong answer. The same one twice only counts once | 5 minutes |
 | Give up and see the answer | 10 minutes |
 | Say it's gone or blocked, and read what it said | Free, but the case isn't clean |
-| Take a break, which stops the clock | Free |
 
-A case is "solved clean" with no hint, no wrong answer, no missing sign and no giving up. Clean cases set the rank: 7 is Chief, 5 or 6 is Captain, 3 or 4 is Detective, and fewer is Patrol officer.
+The clock runs only while an unsolved case is open on the screen, so walking and lunch are free.
 
-To change the minutes or ranks, edit the first lines of `game.js`. Every screen updates from there.
+A case is "closed clean" with no hint, no wrong answer, no missing sign and no giving up. Clean cases set the rank: 7 is Chief, 5 or 6 is Captain, 3 or 4 is Detective, and fewer is Patrol officer. The minutes are in `site/js/game.js` and the ranks in `site/js/catalog.js`.
 
 ## Worth knowing
 
-- Arrival is on trust. The game doesn't check a phone's location.
-- The game is saved on the phone it was started on. Closing the page doesn't stop the clock, but taking a break does.
-- Teams compare times themselves. There is no shared leaderboard.
+- Arrival is on trust. "Where am I?" shows a player's place on the old map, but nothing checks it.
+- The game is saved on the phone it was started on. An access code opens the atlas on any phone, but doesn't move the game.
+- A group can share its code. Nothing limits how many phones use one.
 
 ## Check before anyone pays to play
 

@@ -1,49 +1,41 @@
-# mano
-## Murder Atlas: New Orleans
+# Murder Atlas
 
-A scavenger hunt through real New Orleans murders.
+City atlases of real murders, solved on foot. New Orleans is the first. Each atlas has one free case, and a payment opens the rest.
 
-One map with seven stops. Each stop is a different case with one puzzle that needs something at the stop.
+## What's here
 
-### How to play it
+- `site/`: everything the browser gets
+  - `index.html` the storefront, `new-orleans.html` the atlas, `clue.html#key` one case, `store.html` the bookstore, `eras.html` the era library
+  - `js/catalog.js`: every atlas, its price, its stops and where their pins go. Anyone can read this file
+  - `free/`: the free case. `paid/`: the sealed ones, which the server guards
+  - `js/puzzles.js`: how each kind of puzzle works
+  - `js/eras.js` and `css/eras.css`: the era library. A stop gets its look from its year
+  - `books-data.js`: the bookstore's list
+- `server/worker.js`: takes payments through Stripe and guards `site/paid`
+- `archive/`: stops taken out of the hunt. `mockups/`: the first home page ideas
 
-Open `index.html` in a browser. The rules, the flow of screens and the numbers you can change are in [GAMEPLAY.md](GAMEPLAY.md).
+[GAMEPLAY.md](GAMEPLAY.md) has the rules, the answers and what to check in person.
 
-### Files
+## Run it
 
-- `index.html` and `cover.js`: the home page, with the map on the cover
-- `clue.html`: where the hunt is played. `clue.html#hennessy` leads to that stop
-- `clue-data.js`: every stop, puzzle, hint and direction
-- `puzzles.js`: how each kind of puzzle works
-- `game.js`: the screens, the clock and the score
-- `map.js`: the city map and its pins
-- `styles.css`: the look of every page
-- `archive/`: stops taken out of the hunt, and how to bring them back
+`npm install`, then put a Stripe test key in a file called `.dev.vars`, as `STRIPE_SECRET_KEY=sk_test_...`, and run `npm run dev`. `npm test` checks the payment and the lock.
 
-To add a stop, add an entry to `clue-data.js`. It gets a pin and a number by itself. Numbers follow the order in that file, which is the walking order.
+## Put it online
 
-### When you change a script or the styles
+It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never publish `site/` with GitHub Pages or any plain file host: that would give the sealed stops away.**
 
-Raise the number after `?v=` in `index.html`, `clue.html` and `attributions.html`. Without that, phones can keep the old file for about ten minutes.
+1. In Cloudflare, make a Worker from this repository. `wrangler.jsonc` has the settings.
+2. Add the secret `STRIPE_SECRET_KEY` to the Worker. Start with a test key.
+3. Make this repository private before selling. The sealed stops and their answers are in it.
+4. In Stripe, turn on emailed receipts for successful payments. The buyer's access code is on the receipt.
+5. Buy a copy with Stripe's test card, then swap in the live key.
 
-### The six-stop Hennessy walk
+## Change things
 
-An earlier version followed Hennessy's last walk through six stops downtown. It is kept whole on the [hennessy-walk branch](https://github.com/KevinKolb/mano/tree/hennessy-walk).
+- **Price:** `price` in `site/js/catalog.js`, in cents. The page and the server both use it.
+- **New stop:** add it to `catalog.js` with a pin, and its case to `site/paid/<atlas>/stops.json`.
+- **New atlas:** add it to `catalog.js` with a map, make its page from `new-orleans.html`, and add its `free` and `paid` files.
+- **New era:** a line in `js/eras.js` and a block in `css/eras.css`.
+- **New picture, font or source:** credit it in `site/attributions.html`.
 
-### Home page mockups
-
-The site's design comes from the third one.
-
-Open any of these in a browser. They are plain HTML with no build step.
-
-- `mockups/1-red-map.html`: the French Quarter plan is the hero
-- `mockups/2-carnival-night.html`: Mardi Gras poster built around the Axeman's letter
-- `mockups/3-first-clue.html`: the page opens on a clue you can play
-
-Prices, play times and rules are placeholders. The Quarter plan is a schematic, not to scale.
-
-### Attributions
-
-`attributions.html` credits every picture, typeface and source on the site. Update it whenever you add one.
-
-The mockups also use engravings from *Peculiarities of American Cities* by Willard Glazier ([Project Gutenberg 35575](https://www.gutenberg.org/ebooks/35575)), and League Gothic, Libre Franklin and Alegreya Sans (SIL Open Font License) and Ultra (Apache License 2.0) from Google Fonts.
+The earlier six-stop Hennessy walk is on the [hennessy-walk branch](https://github.com/KevinKolb/mano/tree/hennessy-walk).
