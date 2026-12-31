@@ -63,6 +63,9 @@ function showCase(stop, key, number) {
   const entry = entryFor(game, key, stop.parts.length);
   if (!entry.closed) ticking = entry;
 
+  // What the investigator says about an answer, in the words of the stop's own year.
+  const talk = { unfinished: "You’re not finished.", again: "You gave me that already.", wrong: "That’s not it.", ...stop.talk };
+
   const lead = el("div", { className: "lead" });
   const drawLead = () => {
     if (!stop.lead) return lead.remove();
@@ -104,12 +107,12 @@ function showCase(stop, key, number) {
       event.preventDefault();
       if (log.solved) return;
       const attempt = lock.read();
-      if (attempt === null) return draw(say(["You’re not finished.", "Fill in every part first. Nothing added."]));
+      if (attempt === null) return draw(say([talk.unfinished, "Fill in every part first. Nothing added."]));
       if (sameEntry(attempt, part.answer)) { log.solved = true; draw(); return refresh(); }
       // The same wrong answer twice only costs once.
-      if (log.wrong.some((old) => sameEntry(old, attempt))) return draw(say(["You gave me that already.", "Nothing added."]));
+      if (log.wrong.some((old) => sameEntry(old, attempt))) return draw(say([talk.again, "Nothing added."]));
       log.wrong.push(attempt);
-      draw(say(["That’s not it.", `${lock.grade ? `${lock.grade(attempt)} ` : ""}${PENALTY.wrong} minutes added.`]));
+      draw(say([talk.wrong, `${lock.grade ? `${lock.grade(attempt)} ` : ""}${PENALTY.wrong} minutes added.`]));
     }
 
     function draw(note) {

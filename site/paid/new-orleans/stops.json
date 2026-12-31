@@ -3,14 +3,14 @@
   "title": "The trunks on Ursulines",
   "year": 1927,
   "place": "Ursulines and Bourbon, French Quarter",
-  "directions": "Walk past 715 Ursulines Avenue. That’s the scene. Then stop at the corner of Bourbon and work from there. People live at 715, so keep your voice down.",
+  "directions": "Walk past 715 Ursulines Avenue. That’s the scene. Then plant yourself at the corner of Bourbon and work from there. Folks live at 715, so keep it down.",
   "destination": "Ursulines Avenue and Bourbon Street, New Orleans, LA",
   "walk": [
    "0.1 mile",
    "Down Royal, then right on Ursulines to Bourbon."
   ],
   "story": [
-   "October 27, 1927. A housekeeper found blood in the second-floor apartment at 715 Ursulines, and two trunks. Inside were Theresa Moity and her sister-in-law, Leonide. Theresa’s husband, Henry, had run. He got aboard a freighter under a false name, but the crew had read about him in the papers. One look and they turned him in. I want to know what they saw."
+   "Here’s the dope. October 27, 1927. A housekeeper spots blood in the second-floor flat at 715 Ursulines, and two trunks. Theresa Moity and her sister-in-law, Leonide, were inside. Theresa’s husband, Henry, took it on the lam. He got aboard a freighter under a phony name, but the crew had read about him in the papers. One look and they turned him in. What did they see? That’s your end of it."
   ],
   "question": "What gave him away?",
   "evidence": "Henry Moity killed Theresa and Leonide Moity. He was pardoned in 1948.",
@@ -48,7 +48,7 @@
     "kind": "talk",
     "head": "What Henry said",
     "text": [
-     "First he denied it. Then he said a red-haired sailor had killed them both. Then he confessed."
+     "First he said it wasn’t him. Then it was some red-haired sailor who killed them both. Then he came clean."
     ],
     "caption": "His story changed after the arrest."
    }
@@ -57,24 +57,24 @@
    {
     "title": "Open the trunk",
     "kind": "dials",
-    "ask": "Let’s open the trunk. Henry ran under a false name, and this street has gone by another name too. A tile sign at the corner of Bourbon and Ursulines gives the old one, and the years it was used. Set the first year on the top row and the last year on the bottom. Each number moves its letter that many places back in the alphabet.",
+    "ask": "Let’s crack the trunk. Henry used a phony name, and this street has gone by another name too. A tile sign at the corner of Bourbon and Ursulines gives the old one, and the years it was used. Put the first year on the top row and the last year on the bottom. Each number moves its letter that many places back in the alphabet.",
     "cipher": "UHZVPWEG",
     "answer": "17621803",
     "onsite": "A tile sign: When New Orleans was the capital of the Spanish province of Luisiana, 1762–1803, this street bore the name Calle del Arsenal y de las Ursulinas.",
     "source": "HMDB 249709, June 2024",
     "nudge": [
-     "Look for the years Spain ran the city.",
-     "They’re on the tile, above the old street name. The first starts with 17 and the second with 18."
+     "Get wise to the Spanish years.",
+     "They’re on the tile, up over the old street name. The first starts with 17 and the second with 18."
     ],
     "after": [
      "He was tattooed.",
-     "A flower with a lady’s face in it, on his arm. The crew had read about it in the paper."
+     "A flower with a lady’s face in it, right there on his arm. The crew had read all about it in the paper."
     ]
    },
    {
     "title": "What can we prove?",
     "kind": "sort",
-    "ask": "Three piles. Proved means somebody was there and swore to it, or it’s in the court or city record. Claimed means somebody said it and nobody tested it. Legend means it falls apart when you check. Where does each one go?",
+    "ask": "Three piles, pal. Proved means somebody was there and swore to it, or it’s in the court or city record. Claimed means some bird said it and nobody checked. Legend means it goes bust when you look into it. Where does each one go?",
     "items": [
      "Henry Moity killed Theresa and Leonide.",
      "A red-haired sailor did it.",
@@ -82,32 +82,37 @@
     ],
     "answer": "PCP",
     "nudge": [
-     "One of these came only from Henry.",
+     "One of these came from nobody but Henry.",
      "And he took it back himself."
     ],
     "after": [
      "That holds up.",
-     "The sailor never existed outside Henry’s story."
+     "The sailor was the bunk. He never existed outside Henry’s story."
     ]
    }
   ],
   "closing": {
    "head": "Life, for a while",
-   "text": "Henry got life. He escaped in 1944, was caught in 1946 and was pardoned in 1948. I don’t like it either."
+   "text": "Henry got life, and that’s as far as my file goes. Yours says he broke out in 1944, got pinched in 1946 and walked with a pardon in 1948. Can you beat that?"
+  },
+  "talk": {
+   "unfinished": "Hold your horses.",
+   "again": "You gave me that one already, pal.",
+   "wrong": "No dice."
   }
  },
  "addie": {
   "title": "The apartment on Rampart",
   "year": 2006,
   "place": "North Rampart and Dumaine, French Quarter",
-  "directions": "Go to North Rampart and Dumaine. The scene is 826 North Rampart, a few doors toward St. Ann. The apartment was upstairs, over the Voodoo Spiritual Temple, which moved after a fire in 2016. Work from the corner building at 840. This one is recent, and people who loved her are still around. Keep it respectful.",
+  "directions": "Go to North Rampart and Dumaine. The scene is 826 North Rampart, a few doors toward St. Ann. The apartment’s upstairs, over the Voodoo Spiritual Temple. You won’t see the temple there now, because it moved after a fire in 2016. Work from the corner building at 840. People who loved her are still around, so keep it respectful.",
   "destination": "840 North Rampart Street, New Orleans, LA",
   "walk": [
    "0.4 mile",
    "Up Ursulines to North Rampart, then left to Dumaine."
   ],
   "story": [
-   "Addie Hall tended bar in the Quarter. When Katrina hit in 2005, she and her boyfriend, Zackery Bowen, wouldn’t leave. They cooked over fallen branches and traded liquor for clean water. A year later they’d just moved in here. On October 5, 2006, he strangled her. He left a confession and took his own life twelve days after. So there’s no killer to find. I want something of hers in the file. With the power out, she told a reporter there was one thing they could see for the first time. Find out what."
+   "Thanks for coming out. Addie Hall tended bar in the Quarter. When Katrina hit in ’05, she and her boyfriend, Zackery Bowen, wouldn’t evacuate. They cooked over fallen branches and traded liquor for clean water. A year later they’d just moved in here. On October 5, 2006, he strangled her. He left a confession and took his own life twelve days after. So there’s nobody to arrest. I want something of hers in the file. With the power out, she told a reporter there was one thing they could see for the first time. Find out what."
   ],
   "question": "What did she see?",
   "evidence": "Zackery Bowen killed Addie Hall. She stayed through Katrina and saw the stars over New Orleans.",
@@ -138,7 +143,7 @@
    {
     "title": "Something of hers",
     "kind": "letters",
-    "ask": "The building at 840 was J&M, where Cosimo Matassa recorded some of the first rock and roll. Find the plaques that list who played here. Each clue is part of a name. Finish it, and the number says which letter to take.",
+    "ask": "You could Google this one, but walk over and look. The building at 840 was J&M, where Cosimo Matassa recorded some of the first rock and roll. Find the plaques that list who played here. Each clue is part of a name. Finish it, and the number says which letter to take.",
     "clues": [
      [
       "Smiley",
@@ -165,7 +170,7 @@
     "onsite": "Two plaques. Both name Dave Bartholomew, Professor Longhair, Smiley Lewis, Little Richard, and Shirley and Lee, along with Fats Domino, Lloyd Price and Roy Brown.",
     "source": "HMDB 148817 and 149066, April 2020",
     "nudge": [
-     "You want last names.",
+     "You’re looking for last names.",
      "Smiley Lewis, Dave Bartholomew, Professor Longhair, Little Richard. The last one is a first name: Shirley."
     ],
     "after": [
@@ -176,21 +181,26 @@
   ],
   "closing": {
    "head": "Her words, in the file",
-   "text": "Most people who tell this story only tell you what he did. Put her words in the file."
+   "text": "Most people who tell this story are only going to tell you what he did. Put her words in the file."
+  },
+  "talk": {
+   "unfinished": "You’re not done yet.",
+   "again": "You already gave me that one.",
+   "wrong": "Nope, that’s not it."
   }
  },
  "axeman": {
   "title": "The Axeman’s letter",
   "year": 1918,
   "place": "Preservation Hall, French Quarter",
-  "directions": "Go to 726 St. Peter Street in the French Quarter, between Royal and Bourbon. Pat O’Brien’s is a few steps toward Royal. You can work this one from the sidewalk, so you don’t need a ticket.",
+  "directions": "Go to 726 St. Peter Street in the French Quarter, between Royal and Bourbon. In your day it’s Preservation Hall, and Pat O’Brien’s is a few steps toward Royal. You can do the whole job from the sidewalk, so you don’t need a ticket.",
   "destination": "Preservation Hall, 726 St. Peter Street, New Orleans, LA",
   "walk": [
    "0.4 mile",
    "Down North Rampart, then left on St. Peter, across Bourbon."
   ],
   "story": [
-   "This one’s a cold case. Nobody ever closed it. In 1918 and 1919 someone broke into homes around the city at night and attacked people with an axe. Grocer Joseph Maggio and his wife, Catherine, were killed in their bed. That was Uptown. We’re here about the letter. The Times-Picayune printed it, and whoever wrote it claimed to be the killer. He’d strike again on St. Joseph’s night, but spare any house that had one thing. Find out what."
+   "This one has us stumped. All through 1918 and into 1919, some fiend has been breaking into homes around the city by night and going at people with an axe. Joseph Maggio, a grocer, and his wife, Catherine, were killed in their bed. That was uptown. What brings us here is the letter. The Times-Picayune printed it, and whoever wrote it claims to be the killer. He says he’ll strike again on St. Joseph’s night, but he’ll pass over any house that has one thing. Find out what. They tell me it’s still a cold case in your day."
   ],
   "question": "What would save you?",
   "evidence": "The Axeman killed Joseph and Catherine Maggio. He was never identified.",
@@ -227,7 +237,7 @@
    {
     "title": "What the letter wanted",
     "kind": "grid",
-    "ask": "The letter says he’d spare any house with this inside. Near the hall, at Pat O’Brien’s, a plaque tells the story of the building. Get me the year it was built as a home, then the year the bar first opened. Write the two years side by side and split them into pairs. In each pair, the first number is the row and the second is the column.",
+    "ask": "The letter says he’ll spare any house with this inside. Near the hall, at Pat O’Brien’s, there’s a plaque that tells the story of the building. Bring me the year it was built as a home, then the year the bar first opened. Set the two years side by side and split them into pairs. In each pair, the first number is the row and the second is the column.",
     "label": "The four letters",
     "grid": [
      "KTMRODJES",
@@ -244,18 +254,18 @@
     "onsite": "The plaque says the building went up in 1791 as a private home and later held a Spanish theater. Pat O’Brien opened his bar on December 3, 1933.",
     "source": "HMDB 51376, December 2011",
     "nudge": [
-     "You need eight digits.",
-     "The first year is in the 1790s and the second is the year Prohibition ended. The first pair is row 1, column 7."
+     "You want eight figures.",
+     "The first year is in the 1790s. The second is the year Prohibition ended, which is news to me. The first pair is row 1, column 7."
     ],
     "after": [
-     "Jass. That’s how plenty of people spelled it then.",
-     "Dance halls filled up, bands played in houses all over town, and nobody was killed that night."
+     "Jass. That’s how plenty of us spell it.",
+     "The dance halls filled up, bands played in houses all over town, and not a soul was killed that night."
     ]
    },
    {
     "title": "What can we prove?",
     "kind": "sort",
-    "ask": "Three piles. Proved means somebody was there and swore to it, or it’s in the court or city record. Claimed means somebody said it and nobody tested it. Legend means it falls apart when you check. Where does each one go?",
+    "ask": "Make three piles of it. Proved means somebody was there and swore to it, or it’s in the court or city record. Claimed means somebody said it and nobody put it to the test. Legend means it won’t stand up when you look into it. Where does each one go?",
     "items": [
      "Someone killed the Maggios in their bed.",
      "The killer wrote the letter.",
@@ -264,18 +274,23 @@
     ],
     "answer": "PCPL",
     "nudge": [
-     "Printing a letter doesn’t prove who wrote it.",
-     "And a quiet night doesn’t prove why it was quiet."
+     "Printing a letter doesn’t tell you who wrote it.",
+     "And a quiet night doesn’t tell you why it was quiet."
     ],
     "after": [
      "That holds up.",
-     "Anyone with a stamp could have written it."
+     "Anybody with a stamp could have sent it."
     ]
    }
   ],
   "closing": {
    "head": "Still a cold case",
-   "text": "We don’t have a name for him. Preservation Hall didn’t open until 1961, but if you believe the letter, he’d have had to pass it by."
+   "text": "We never got his name, and nobody has since. Preservation Hall won’t open until 1961, but if you believe the letter, he’d have had to pass it by."
+  },
+  "talk": {
+   "unfinished": "Not so fast.",
+   "again": "You’ve told me that one already.",
+   "wrong": "That isn’t it, I’m afraid."
   },
   "sound": {
    "src": "paid/new-orleans/sound/night.mp3",
@@ -292,14 +307,14 @@
   "title": "The will on Basin Street",
   "year": 1883,
   "place": "Elk Place at Cleveland Avenue",
-  "directions": "Go to Elk Place and Cleveland Avenue, just off Canal Street. This stretch was the start of Basin Street then, and the house stood on this block. You want the monument in the median. Use the crosswalk and watch for streetcars.",
+  "directions": "Go to Elk Place and Cleveland Avenue, just off Canal Street. I know this stretch as the start of Basin Street, and the house stood upon this block. What you want is the monument in the median, which was put up long after my time. Use the crosswalk, and mind the streetcars.",
   "destination": "Elk Place and Cleveland Avenue, New Orleans, LA",
   "walk": [
    "0.8 mile",
    "Down Royal, right on Canal, then left on Elk Place."
   ],
   "story": [
-   "We know who killed her. Kate Townsend ran a brownstone and marble brothel here. In November 1883 her old lover, Troisville Sykes, stabbed her to death. He said it was self-defense and a jury agreed. Then I read the will. She’d left everything to him, and the estate was worth about $82,000. The court fight lasted until 1888, and he ended up with $34. Follow the money."
+   "There is no mystery as to who killed her. Miss Kate Townsend kept a house of ill fame here, a brothel of brownstone and marble. In November of 1883 her old lover, Mr. Troisville Sykes, stabbed her to death. He said it was self-defense, and a jury agreed with him. I then had occasion to read the will. She had left him everything, an estate of about $82,000. I am told the court fight will last until 1888, and that Mr. Sykes will come away with $34. Find out where the money went."
   ],
   "question": "What ate the fortune?",
   "evidence": "Troisville Sykes killed Kate Townsend, walked free and inherited $34.",
@@ -349,9 +364,9 @@
   ],
   "parts": [
    {
-    "title": "Follow the money",
+    "title": "Where the money went",
     "kind": "letters",
-    "ask": "The house is gone, so work with what’s here. The median has a monument to military women with a dove on top. Walk around all four sides. Each clue is a nickname carved on one of them, and the number says which letter to take.",
+    "ask": "The house is gone in your day, so we must make do with what is here. In the median stands a monument to military women, with a dove on top. Walk around all four sides. Each clue is a nickname carved upon one of them, and the number says which letter to take.",
     "clues": [
      [
       "Air Force side: the Women’s Air Force, for short",
@@ -374,18 +389,18 @@
     "onsite": "Air Force side: Women’s Air Force (WAF). Navy side: Yeomanettes in World War I, then WAVES. Marines and Coast Guard side: SPARS.",
     "source": "HMDB 239616, January 2024",
     "nudge": [
-     "Look in the brackets.",
+     "Look within the brackets.",
      "The nicknames are WAF, WAVES, Yeomanettes and SPARS. Now count the letters."
     ],
     "after": [
      "Fees.",
-     "They ate about $30,000."
+     "They ate up about $30,000."
     ]
    },
    {
     "title": "What can we prove?",
     "kind": "sort",
-    "ask": "Three piles. Proved means somebody was there and swore to it, or it’s in the court or city record. Claimed means somebody said it and nobody tested it. Legend means it falls apart when you check. Where does each one go?",
+    "ask": "Let us have three piles. Proved means somebody was there and swore to it, or it is in the court or city record. Claimed means somebody said so, and nobody tested it. Legend means it comes apart when examined. Where does each one belong?",
     "items": [
      "Troisville Sykes stabbed her.",
      "He had no choice.",
@@ -394,31 +409,36 @@
     "answer": "PCP",
     "nudge": [
      "A jury believed one of these.",
-     "Only Sykes was in the room to say it."
+     "Only Mr. Sykes was in the room to say so."
     ],
     "after": [
-     "That holds up.",
-     "The jury took his word. She couldn’t give hers."
+     "That will hold.",
+     "The jury took his word. She could not give hers."
     ]
    }
   ],
   "closing": {
    "head": "Thirty-four dollars",
-   "text": "The man who killed her inherited thirty-four dollars. Put that in the file."
+   "text": "The man who killed her inherited thirty-four dollars. Be good enough to put that in the file."
+  },
+  "talk": {
+   "unfinished": "You have not finished.",
+   "again": "You have offered me that already.",
+   "wrong": "I regret to say that is not it."
   }
  },
  "hennessy": {
   "title": "The chief on Girod Street",
   "year": 1890,
   "place": "Union Passenger Terminal, downtown",
-  "directions": "Walk down Loyola Avenue and stop a minute at Girod Street. That’s where the chief was shot. Loyola was Basin Street then, and he lived on Girod. Then keep going to the train station at 1001 Loyola. The waiting room is listed as open 5 a.m. to 10 p.m. People are catching trains, so stay out of their way.",
+  "directions": "Walk down Loyola Avenue and stop a minute at Girod Street. That is where the chief was shot. Loyola was Basin Street in my day, and he lived on Girod. Then keep on to the train station at 1001 Loyola. The waiting room is listed as open 5 a.m. to 10 p.m. People have trains to catch, so keep out of their way.",
   "destination": "Union Passenger Terminal, 1001 Loyola Avenue, New Orleans, LA",
   "walk": [
    "0.8 mile",
    "Down Elk Place, which turns into Loyola Avenue, past Girod to the train station."
   ],
   "story": [
-   "The victim was a cop. October 15, 1890, close to midnight. Police chief David Hennessy was almost home when shotguns fired from across Girod. He shot back, went after the men and collapsed around the corner on Basin. He died the next morning. Nineteen men were charged. Be careful with this file, because charged isn’t the same as proved."
+   "They have shot the chief. October 15, 1890, close upon midnight. David Hennessy was almost at his own door when shotguns opened on him from across Girod Street. He returned fire, went after the men and fell around the corner on Basin. He died the next morning. Nineteen men stand charged. Go carefully with this file, my friend, for charged is not the same as proved."
   ],
   "question": "Who stood where?",
   "evidence": "Nobody was ever convicted of killing David Hennessy, or the eleven men lynched for it.",
@@ -538,7 +558,7 @@
    {
     "title": "Who stood where?",
     "kind": "room",
-    "ask": "Witnesses swore to who stood where in the dark. Let’s see how you do in daylight. Four huge murals run along the walls above the waiting room. Stand in the middle and face the one with the Four Horsemen riding over a battlefield, The Age of Struggle. Keep turning to your right and give me the next three in order.",
+    "ask": "Witnesses have sworn to who stood where in the dark. Let us see how you do by daylight. Four great murals run along the walls above the waiting room. Stand in the middle and face the one with the Four Horsemen riding over a battlefield, The Age of Struggle. Keep turning to your right and give me the next three in order.",
     "start": "The Age of Struggle",
     "slots": [
      "Turn right",
@@ -554,18 +574,18 @@
     "onsite": "The Age of Struggle is in the northeast corner. The Modern Age is southeast, The Age of Exploration southwest and The Age of Colonization northwest.",
     "source": "Michael Minn, April 2013",
     "nudge": [
-     "Look at the subjects.",
+     "Look to the subjects.",
      "The Modern Age has scientists. The Age of Exploration has explorers chasing visions of wealth. The one left over is The Age of Colonization."
     ],
     "after": [
-     "Good eye.",
-     "It’s hard enough in daylight. The witnesses did it at midnight."
+     "You have a sharp eye.",
+     "It is hard enough by daylight. The witnesses did it at midnight."
     ]
    },
    {
     "title": "What can we prove?",
     "kind": "sort",
-    "ask": "Three piles. Proved means somebody was there and swore to it, or it’s in the court or city record. Claimed means somebody said it and nobody tested it. Legend means it falls apart when you check. Where does each one go?",
+    "ask": "Sort these into three piles. Proved means somebody was there and swore to it, or it is in the court or city record. Claimed means somebody said it and nobody tested it. Legend means it falls down when you check. Where does each one go?",
     "items": [
      "Hennessy named his killers to O’Connor.",
      "The jury cleared six men.",
@@ -574,19 +594,24 @@
     "answer": "CPP",
     "nudge": [
      "Who else heard it?",
-     "Look at Exhibit C again."
+     "Look again at Exhibit C."
     ],
     "after": [
      "That holds up.",
-     "Police went into the Italian neighborhoods and made arrests by the hundred anyway."
+     "The police went into the Italian neighborhoods and made arrests by the hundred all the same."
     ]
    }
   ],
   "closing": {
    "head": "It was never proved",
-   "text": "A jury cleared six men and couldn’t agree on three. The next morning a mob killed eleven of the prisoners. Nobody was convicted of either crime, so the chief’s murder is still a cold case. In 2019 the mayor apologized for the lynchings.",
+   "text": "A jury cleared six men and could not agree on three. The next morning a mob killed eleven of the prisoners. Nobody was convicted of either crime, so the chief’s murder is a cold case to this day. Your records show that in 2019 the mayor apologized for the lynchings.",
    "img": "paid/new-orleans/img/mob.webp",
    "alt": "Illustration of a crowd with guns outside a brick prison"
+  },
+  "talk": {
+   "unfinished": "Not so hasty.",
+   "again": "You have told me that already.",
+   "wrong": "That is not the answer."
   }
  },
  "mabry": {
@@ -600,7 +625,7 @@
    "Right out of the station onto Loyola, left on Howard, then right on Oretha Castle Haley."
   ],
   "story": [
-   "I’ll keep this one plain. In July 1900 police tried to arrest a Black man named Robert Charles, and he shot back. White mobs then hunted Black people across the city. Hannah Mabry was shot in her bed on Rousseau Street. The mob also destroyed a school. She’s the reason we’re here, so get it down right."
+   "I will set this down plainly. In July of 1900 the police tried to arrest a Black man named Robert Charles, and he shot back. White mobs then hunted Black people across the city. Hannah Mabry was shot in her bed on Rousseau Street. The mob destroyed a school besides. She is the reason we are here, so we must get it down right."
   ],
   "question": "What does the record say?",
   "evidence": "A white mob killed Hannah Mabry in her bed. Nobody was convicted.",
@@ -639,7 +664,7 @@
    {
     "title": "The record",
     "kind": "record",
-    "ask": "Nobody answered for these deaths, so the marker is the record. Read both sides and write down what it says.",
+    "ask": "Nobody has answered for these deaths, so the marker is the record. Read both sides and write down what it says.",
     "lines": [
      [
       "At least",
@@ -662,18 +687,23 @@
     "onsite": "The marker says at least seven Black people were lynched, and that losing the Thomy Lafon School left no public school past fifth grade for nearly 20 years. It counts 548 documented lynchings in Louisiana, at least 15 of them in Orleans Parish.",
     "source": "HMDB 163962, December 2020",
     "nudge": [
-     "Use both sides.",
-     "One side is about 1900. The other is about the whole country, and has the last two numbers. Type words as numbers."
+     "You need both sides.",
+     "One side tells of 1900. The other tells of the whole country, and has the last two numbers. Write words as numbers."
     ],
     "after": [
-     "The school was the Thomy Lafon School.",
+     "It was the Thomy Lafon School.",
      "The marker went up in 2020, a hundred and twenty years later."
     ]
    }
   ],
   "closing": {
    "head": "Hannah Mabry",
-   "text": "Nobody was convicted of killing her. That’s the record, and now you’ve read it where it stands."
+   "text": "Nobody was convicted of killing her. That is the record, and you have now read it where it stands."
+  },
+  "talk": {
+   "unfinished": "It is not complete.",
+   "again": "You have given me that already.",
+   "wrong": "That is not what it says."
   }
  }
 }

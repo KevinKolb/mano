@@ -6,7 +6,8 @@ City atlases of real murders, solved on foot. New Orleans is the first. Each atl
 
 - `site/`: everything the browser gets
   - `index.html` the storefront, `new-orleans.html` the atlas, `clue.html#key` one case, `store.html` the bookstore, `eras.html` the era library
-  - `chicago.html`, `new-york.html`: landing pages, with no cases yet
+  - `chicago.html`, `new-york.html`, `baltimore.html`, `st-louis.html`, `memphis.html`, `natchez.html`: landing pages, with no cases yet
+  - Each city keeps to itself: its menu, buttons, footer and books never lead into another city. The way out is "All cities", plus the note in an unfinished city that New Orleans is open. `js/city.js` gives the bookstore and attributions the menu of the city you came from
   - `js/catalog.js`: every atlas, its price, its stops and where their pins go. Anyone can read this file
   - `free/`: the free case. `paid/`: the sealed ones, which the server guards
   - `js/puzzles.js`: how each kind of puzzle works
@@ -36,7 +37,7 @@ It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never
 ## Change things
 
 - **Price:** `price` in `site/js/catalog.js`, in cents. The page and the server both use it.
-- **New stop:** add it to `catalog.js` with a pin, and its case to `site/paid/<atlas>/stops.json`.
+- **New stop:** add it to `catalog.js` with a pin, and its case to `site/paid/<atlas>/stops.json`. The voice is always one investigator talking to another, in the words of the stop's own year, including `talk`, which answers a wrong guess. Rules are in the Director's Notes.
 - **New atlas:** add it to `catalog.js` with a map, make its page from `new-orleans.html`, and add its `free` and `paid` files.
 - **New era:** a line in `js/eras.js` and a block in `css/eras.css`.
 - **New picture, font or source:** credit it in `site/attributions.html`.

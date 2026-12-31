@@ -3,12 +3,12 @@
   "title": "The house on Royal Street",
   "year": 1834,
   "place": "1140 Royal Street, French Quarter",
-  "directions": "Head for the big three-story house at the corner of Royal and Governor Nicholls, in the French Quarter. That’s the address. It’s a private home, so work from the sidewalk.",
+  "directions": "Proceed to the great house of three stories at the corner of Royal and Governor Nicholls, in the French Quarter. It is a private residence, so kindly make your inquiries from the banquette, which you would call the sidewalk.",
   "destination": "1140 Royal Street, New Orleans, LA",
   "story": [
-   "Here’s what we have. April 10, 1834, a fire in the kitchen of Delphine LaLaurie’s house. The cook was about seventy and chained in place. She told the mayor she’d set the fire herself.",
-   "Neighbors ran in to help. LaLaurie had them carry out the silver. When a judge asked about the people locked in the upper rooms, she changed the subject, so they broke the doors down. Seven people came out in irons, starved and hurt. Two of them died that day.",
-   "By evening a crowd had wrecked the house. We know who did it. The writer who collected this story never gives the names of the people she held, and that belongs in the file too. I need you to find out what happened to her."
+   "I am obliged to you for coming. On the tenth of April, 1834, a fire broke out in the kitchen of Madame Delphine LaLaurie. The cook, a woman of about seventy years, was found chained in her place. She declared to the Mayor that she had set the fire herself.",
+   "The neighbors went in to render aid, and Madame set them to carrying out the silver. When a judge inquired after the persons locked in the upper rooms, she turned the conversation, and so they broke down the doors. Seven persons were brought out in irons, starved and injured. Two of them died that same day.",
+   "By evening a crowd had made a ruin of the house. The guilty party is not in doubt. I am told that the gentleman who will one day collect this history never gives the names of those she held, and I ask that you enter that in the file also. Pray discover what became of Madame."
   ],
   "question": "What became of her?",
   "evidence": "Delphine LaLaurie tortured the people she enslaved. She fled to Paris and was never tried.",
@@ -86,7 +86,7 @@
    {
     "title": "The name on the wall",
     "kind": "boxes",
-    "ask": "Start with the address. The house stood at Royal and a street that isn’t on your map, because its name has changed. The Spanish name is still on a tile sign at this corner. There’s more than one tile, so find the one that fits. The numbered boxes will tell you what LaLaurie did next.",
+    "ask": "Let us begin with the address. The house stood at Royal and a street you will not find upon your map, for its name has since been changed. The Spanish name is still to be read on a tile sign at this corner. There is more than one such tile, so be certain you have the one that fits. The numbered boxes will then tell you what Madame did next.",
     "label": "The old street name",
     "shape": [
      5,
@@ -106,12 +106,12 @@
     "onsite": "Two tile signs. One says this street bore the name Calle Real. The other says Calle del Hospital.",
     "source": "HMDB 296172, February 2026",
     "nudge": [
-     "Check the side street.",
-     "Calle Real is Royal Street, so that’s the wrong tile. You want three words: five letters, three and eight."
+     "Look to the side street.",
+     "Calle Real is Royal Street, and therefore the wrong tile. You require three words, of five letters, three and eight."
     ],
     "after": [
      "She escaped.",
-     "Hospital Street is Governor Nicholls now. That’s the way her carriage went, straight through the crowd."
+     "Hospital Street is called Governor Nicholls in your day. By that road her carriage went, straight through the crowd."
     ]
    },
    {
@@ -119,7 +119,7 @@
     "kind": "route",
     "img": "img/atlas/hospital-street.webp",
     "alt": "Detail of an 1845 city plan showing Royal Street at the bottom and Rampart Street near the top",
-    "ask": "This is the neighborhood in 1845. The old street names are all here. Cable wrote that her carriage went down Hospital Street, “past Bourbon, Dauphine, Burgundy, and the Rampart,” with the crowd behind it. Start at the red cross and tap the four corners she passed, in order. The letters tell you where she was headed.",
+    "ask": "Here is the neighborhood as it was drawn in 1845, with every old street name in its place. Mr. Cable writes that her carriage went down Hospital Street, “past Bourbon, Dauphine, Burgundy, and the Rampart,” with the crowd behind it. Begin at the red cross and tap the four corners she passed, in their order. The letters will tell you whither she was bound.",
     "start": [
      51.5,
      78.1
@@ -155,19 +155,19 @@
     ],
     "answer": "LAKE",
     "nudge": [
-     "Find Hospital on the plan.",
-     "It’s the street the cross is on. Go up the page, away from the river, one corner at a time."
+     "Find Hospital upon the plan.",
+     "It is the street that bears the cross. Go up the page, away from the river, one corner at a time."
     ],
     "after": [
      "The lake.",
-     "She drove out the Bayou Road, and a schooner was waiting near the mouth of the bayou. By the time the crowd came back for the house, she was on the water."
+     "She drove out by the Bayou Road, and a schooner lay waiting near the mouth of the bayou. By the time the crowd came back for the house, she was upon the water."
     ],
     "onsite": null
    },
    {
     "title": "What can we prove?",
     "kind": "sort",
-    "ask": "Three piles. Proved means somebody was there and swore to it, or it’s in the court or city record. Claimed means somebody said it and nobody tested it. Legend means it falls apart when you check. Where does each one go?",
+    "ask": "I ask you to make three piles. Proved: a witness was present and swore to it, or it stands in the record of the court or the city. Claimed: it was said, and no one put it to the test. Legend: it falls to pieces upon examination. Where does each belong?",
     "items": [
      "People were chained and locked in the upper rooms.",
      "A girl fell from the roof, running from LaLaurie.",
@@ -177,18 +177,23 @@
     ],
     "answer": "PCLPL",
     "nudge": [
-     "Go back to the exhibits.",
-     "Two have a sworn statement or a newspaper that saw it. Two fall apart when somebody checks. One has a single witness, and no court ever tested it."
+     "Return to the exhibits.",
+     "Two rest upon a sworn statement, or upon a newspaper that saw for itself. Two fall to pieces when examined. One has a single witness, and no court ever tested it."
     ],
     "after": [
-     "That holds up.",
-     "The girl may well have died just as the neighbor said. We can’t prove it, because nobody in 1834 tried to."
+     "That will stand.",
+     "The girl may well have died just as the neighbor said. We cannot prove it, for nobody in 1834 made the attempt."
     ]
    }
   ],
   "closing": {
    "head": "She was never tried",
-   "text": "She made it to Paris and never stood trial. The house was rebuilt after 1838, and it’s been a school, a music conservatory and a private home. Most people on this sidewalk come for the ghosts. You know what the record says."
+   "text": "She reached Paris and never stood trial. Your records run longer than mine. They say the house was rebuilt after 1838, and that it has been a school, a music conservatory and a private home. Most who stand upon this sidewalk come in search of ghosts. You know what the record says."
+  },
+  "talk": {
+   "unfinished": "You are not finished.",
+   "again": "You have given me that answer already.",
+   "wrong": "I fear that is not it."
   },
   "sound": {
    "src": "free/sound/lalaurie.mp3",
