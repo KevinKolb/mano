@@ -6,6 +6,7 @@ City atlases of real murders, solved on foot. New Orleans is the first. Each atl
 
 - `site/`: everything the browser gets
   - `index.html` the storefront, `new-orleans.html` the atlas, `clue.html#key` one case, `store.html` the bookstore, `eras.html` the era library
+  - `chicago.html`, `new-york.html`: landing pages, with no cases yet
   - `js/catalog.js`: every atlas, its price, its stops and where their pins go. Anyone can read this file
   - `free/`: the free case. `paid/`: the sealed ones, which the server guards
   - `js/puzzles.js`: how each kind of puzzle works
@@ -30,6 +31,7 @@ It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never
 4. In Stripe, turn on emailed receipts for successful payments. The buyer's access code is on the receipt.
 5. In Stripe, fill in the head office under Tax settings, and add a registration for each state where you collect. Stripe adds no tax anywhere else. Do this in the sandbox and again in live mode, because neither copies the other.
 6. Buy a copy with Stripe's test card, then swap in the live key. While a test key is in place, anyone who has the address can open the atlas with a test card, so don't share it yet.
+7. For your own address, open the Worker's Settings, then Domains & Routes, and add a custom domain. Add that address to the Amazon Associates account before the bookstore goes live.
 
 ## Change things
 
