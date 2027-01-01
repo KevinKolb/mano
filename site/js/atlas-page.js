@@ -29,7 +29,7 @@ put("sheet", node, el("div", { className: "under" },
   button("Find me on the map", async () => { said.textContent = "Finding you…"; said.textContent = await locate(); }, true), said));
 
 const walkBox = makeWalk({ stops, covers: atlas.stops, city: atlas.name, solved: (key) => Boolean(game.log[key]?.parts[0]?.solved) }).box();
-put("walk", el("h2", {}, "Your time machine"), el("p", {}, "It’s your phone, in disguise like you are. Pick a stop and it takes you to that year."), walkBox);
+put("walk", el("h2", {}, "Your time machine"), el("p", {}, "It’s your phone, and nobody else can see it. Pick a stop and it takes you to that year."), walkBox);
 if (location.hash === "#walk") requestAnimationFrame(() => document.getElementById("walk").scrollIntoView());
 
 loadFonts(...new Set(atlas.stops.map((stop) => eraFor(stop.year))));
