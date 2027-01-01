@@ -89,13 +89,6 @@ a.pin:hover, .pin.here { color: #fff; background: #c4161c; transform: translate(
 .cartouche h1 { font-size: clamp(30px, 3.5vw, 52px); }
 .cartouche p { font-size: 20px; line-height: 1.4; }
 .shelf { display: grid; grid-template-columns: minmax(280px, 5fr) 7fr; gap: 28px clamp(28px, 5vw, 80px); align-items: center; }
-.volume { position: relative; display: grid; gap: 8px; justify-items: center; text-align: center; padding: 26px 26px 30px 58px; background: #7c1417; color: #fdf3d8; text-decoration: none; box-shadow: 14px 16px 0 rgb(17 17 17 / .14); }
-.volume:hover { color: #fff; }
-.volume::before { content: ""; position: absolute; inset: 12px 12px 12px 46px; border: 1px solid #d9b45c; outline: 1px solid #d9b45c; outline-offset: -5px; pointer-events: none; }
-.volume img { width: calc(100% - 24px); margin: 18px 12px 12px; border: 1px solid #d9b45c; }
-.volume strong { font: 400 clamp(26px, 2.6vw, 38px)/1.05 Stint, serif; }
-.volume span { font: 400 21px/1.2 Script, cursive; padding-bottom: 14px; }
-.volume .spine { position: absolute; left: 0; top: 0; bottom: 0; width: 34px; padding: 0; background: #59090c; color: #e6c77a; font: 400 20px/34px Gothic, sans-serif; letter-spacing: .04em; writing-mode: vertical-rl; transform: rotate(180deg); }
 .about { display: grid; gap: 20px; }
 .about h3 { font-size: clamp(27px, 3.1vw, 44px); }
 .about > p { max-width: 36em; }
@@ -105,7 +98,7 @@ a.pin:hover, .pin.here { color: #fff; background: #c4161c; transform: translate(
 .figures dd { font: 400 30px/1.1 Fat, serif; }
 
 .cartouche .tagline { font: 400 27px/1.2 Script, cursive; color: #c4161c; }
-h1 small, .volume small { display: block; font-size: .46em; line-height: 1.3; }
+h1 small { display: block; font-size: .46em; line-height: 1.3; }
 
 /* The country, and the three city volumes */
 .country .cartouche { left: calc(var(--gutter) + 36px); top: 56px; width: min(470px, 35%); }
@@ -117,20 +110,25 @@ h1 small, .volume small { display: block; font-size: .46em; line-height: 1.3; }
 .map-key { display: block; font-weight: 700; }
 .city.open { background: #c4161c; }
 .city:hover { background: #fff; color: #111; } .city:hover::before { background: #c4161c; }
-.library { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 36px; padding-right: 14px; }
-.volume { align-content: start; }
-.volume.green { background: #1f3b2d; } .volume.green .spine { background: #14281e; }
-.volume.blue { background: #1d2f4f; } .volume.blue .spine { background: #121f37; }
-.volume.plum { background: #472338; } .volume.plum .spine { background: #311626; }
-.volume.slate { background: #33424a; } .volume.slate .spine { background: #222d33; }
-.volume.brown { background: #573518; } .volume.brown .spine { background: #3c230e; }
-.volume.moss { background: #45481f; } .volume.moss .spine { background: #2f3113; }
-@media (min-width: 901px) {
-  .lead-volume { grid-column: 1 / -1; grid-template-columns: 5fr 6fr; align-content: center; column-gap: 24px; }
-  .lead-volume img { grid-row: 1 / 4; }
-  .lead-volume strong { align-self: end; font-size: 52px; } .lead-volume span { font-size: 27px; } .lead-volume em { align-self: start; font-size: 17px; }
-}
-.volume em { font: 700 14px/1.2 var(--font-label); padding: 7px 12px; margin-bottom: 14px; background: #fdf3d8; color: #111; }
+/* Each city is a book: its own old map, aged, under a compass from a 1544 atlas. Sizes are in cqw, so a cover scales as one piece. */
+.library { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 34px); align-items: end; }
+.volume { container-type: inline-size; position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px 5px 5px 2px; background: #cdb483; color: #1d1410; text-align: center; text-decoration: none; box-shadow: 0 1px 2px rgb(40 20 10 / .5), 9px 12px 18px rgb(40 20 10 / .32); transition: transform .25s; }
+.volume:hover { color: #1d1410; transform: translateY(-6px) rotate(-.4deg); }
+.volume > * { position: absolute; left: 11cqw; right: 0; margin: 0 auto; }
+.volume img { left: 0; width: 100%; height: 100%; object-fit: cover; }
+.volume::after { content: ""; position: absolute; inset: 0 0 0 11cqw; background: radial-gradient(ellipse 52% 31% at 50% 60%, rgb(246 232 199 / .97) 42%, rgb(246 232 199 / .8) 66%, transparent); }
+.volume > :not(img) { z-index: 1; }
+.volume .spine { left: 0; right: auto; top: 0; bottom: 0; width: 11cqw; background: url(../img/atlas/leather.webp) center / 100% 100%; box-shadow: inset -2px 0 3px rgb(0 0 0 / .45), 2px 0 4px rgb(40 20 10 / .5); color: #d9b45c; font: 400 6.4cqw/11cqw Bodoni, serif; writing-mode: vertical-rl; }
+.volume .compass { top: 9cqw; width: 50cqw; aspect-ratio: 1; background: url(../img/atlas/compass.webp) center / contain no-repeat; border-radius: 50%; box-shadow: 0 1.2cqw 3cqw rgb(50 25 10 / .5); }
+.volume strong { top: 64cqw; padding: 0 4cqw; display: grid; align-content: center; min-height: 44cqw; font: 400 17cqw/.95 Fat, serif; text-wrap: balance; }
+.volume small { display: block; margin-bottom: 2.5cqw; color: #a91218; font: 700 6.6cqw/1.1 Bodoni, serif; letter-spacing: .01em; }
+.volume .edition { top: 110cqw; padding: 0 12cqw; text-wrap: balance; font: italic 400 max(6cqw, 13px)/1.2 Bodoni, serif; }
+.volume em { bottom: 9cqw; width: max-content; padding: 2.4cqw 6cqw; background: #f6ecd2; color: #1d1410; font: 700 max(5.4cqw, 13px)/1.2 var(--font-label); transform: rotate(-2deg); box-shadow: 0 1px 3px rgb(40 20 10 / .5); }
+.volume em::before, .volume em::after { content: ""; position: absolute; top: -1.4cqw; width: 9cqw; height: 4cqw; background: rgb(214 190 130 / .78); transform: rotate(-38deg); left: -4.5cqw; } .volume em::after { left: auto; right: -4.5cqw; top: auto; bottom: -1.4cqw; }
+.lead-volume { grid-area: span 2 / span 2; align-self: stretch; }
+.lead-volume em { background: #c4161c; color: #fff; }
+@media (max-width: 1000px) { .library { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lead-volume { grid-area: auto / 1 / auto / -1; width: min(100%, 440px); justify-self: center; } }
+@media (max-width: 620px) { .library { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .landing .opening-sheet { position: relative; }
 .view img { width: 100%; }
 .landing .cartouche { left: auto; right: calc(var(--gutter) + 28px); top: 60px; width: min(480px, 42%); }
