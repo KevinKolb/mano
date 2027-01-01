@@ -24,7 +24,7 @@ export const ATLASES = {
     span: "1834 to 2006",
     ranks: [[7, "Chief"], [5, "Captain"], [3, "Detective"], [0, "Patrol officer"]],
     sheet: {
-      img: "img/atlas/sheet.webp", width: 2004, height: 972, columns: 8, rows: 4,
+      img: "img/atlas/sheet-aged.webp", width: 2004, height: 972, columns: 8, rows: 4,
       alt: "Hand-colored 1845 street plan of New Orleans, from Central City on the left to the French Quarter on the right, with the Mississippi below",
       credit: "Norman’s Plan of New Orleans & Environs, 1845. Library of Congress",
       // The walk, drawn along the 1845 streets.

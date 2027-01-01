@@ -11,6 +11,8 @@
 #   rose2     service:gmd:gmdatlases:98:68:72:06:98687206:ca000016   59.5,31,24.5,34   (size 900,)
 #   blank     the same page                                     8,10,39,80
 #   raw-bind  service:gmd:gmdatlases:98:68:72:06:98687206:ca000001   5,4,92,93
+# The wide maps on the city pages, each at size 2000, :
+#   wide-chi 11,33,79,32   wide-ny 1,7,60,88   wide-balt 6,26,80,64   wide-stl 3,16,94,66   wide-mem 3,20,94,66   wide-nat 4,34,56,27
 # For a new city, add its map to C and a book in site/index.html, and credit it in site/attributions.html.
 import pathlib
 from PIL import Image,ImageChops,ImageDraw,ImageFilter,ImageEnhance
@@ -48,3 +50,22 @@ a,z=int(S2*k*.3),int(S2*k*.7)
 for l in ([(a,a),(z,z)],[(z,a),(a,z)]): d.line(l,fill=(190,24,30),width=62)
 c.paste(patch.resize((S2,S2),Image.LANCZOS),(x0,y0),m.resize((S2,S2),Image.LANCZOS)); c.putalpha(mask)
 c.crop((cx-R-2,cy-R-2,cx+R+2,cy+R+2)).resize((520,520),Image.LANCZOS).save(O+'compass.webp',quality=84,method=6)
+
+# The wide maps for the city pages, the New Orleans sheet at the same size so its pins still fit, and the stained paper behind its title.
+def stained(w,h,edge,reach):
+    q=np.asarray(Image.open('blank.jpg').convert('RGB').rotate(90,expand=True).resize((w,h))).astype(float)
+    q=q/np.percentile(q,75,axis=(0,1))*np.array([243,226,186])
+    yy,xx=np.mgrid[0:h,0:w]; near=np.minimum(np.minimum(xx,w-xx),np.minimum(yy,h-yy))/reach
+    n=np.asarray(Image.fromarray((np.random.default_rng(7).random((9,18))*255).astype('uint8')).resize((w,h),Image.BICUBIC)).astype(float)/255
+    e=np.clip(1-near+(n-.5)*.8,0,1)[...,None]*edge
+    return q*(1-e*(1-np.array([.60,.36,.33])))
+def aged(src,out,w,h,edge,reach,color=.8):
+    m=Image.open(src).convert('RGB')
+    if out!='sheet-aged':
+        k=min(m.width/w,m.height/h); cw,ch=int(w*k),int(h*k); l=(m.width-cw)//2; u=(m.height-ch)//2; m=m.crop((l,u,l+cw,u+ch))
+    a=np.asarray(ImageEnhance.Color(m.resize((w,h),Image.LANCZOS)).enhance(color)).astype(float)
+    a=a/np.percentile(a,92,axis=(0,1)).clip(150)
+    Image.fromarray((np.clip(a,0,1.02)*stained(w,h,edge,reach)).clip(0,255).astype('uint8')).save(O+out+'.webp',quality=66,method=6)
+for name,f in {'chicago':'chi','new-york':'ny','baltimore':'balt','st-louis':'stl','memphis':'mem','natchez':'nat'}.items(): aged(f'wide-{f}.jpg','map-'+name,1800,810,.95,190)
+aged(O+'sheet.webp','sheet-aged',2004,972,.8,110,.9)
+Image.fromarray(stained(1600,520,.8,120).clip(0,255).astype('uint8')).save(O+'parchment.webp',quality=60,method=6)

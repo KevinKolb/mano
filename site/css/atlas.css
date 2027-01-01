@@ -110,6 +110,32 @@ h1 small { display: block; font-size: .46em; line-height: 1.3; }
 .map-key { display: block; font-weight: 700; }
 .city.open { background: #c4161c; }
 .city:hover { background: #fff; color: #111; } .city:hover::before { background: #c4161c; }
+/* A city's own page opens like its book: the same aged map, compass, lettering and spine, with an old view taped on. */
+.spread, .title-line { position: relative; overflow: hidden; border-radius: 2px 6px 6px 2px; background: #e9d6a8; color: #1d1410; box-shadow: 0 1px 2px rgb(40 20 10 / .5), 9px 12px 18px rgb(40 20 10 / .28); }
+.spread { display: grid; grid-template-columns: 5fr 6fr; gap: 20px clamp(20px, 4vw, 60px); align-items: center; min-height: min(660px, 52vw); padding: 34px clamp(24px, 4vw, 60px) 40px calc(clamp(20px, 3.2vw, 46px) + 24px); }
+.spread .ground { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.spread > :not(.ground) { position: relative; z-index: 1; }
+.spread .spine, .title-line .spine { position: absolute; z-index: 1; inset: 0 auto 0 0; width: clamp(20px, 3.2vw, 46px); background: url(../img/atlas/leather.webp) center / 100% 100%; box-shadow: inset -2px 0 3px rgb(0 0 0 / .45), 2px 0 4px rgb(40 20 10 / .5); }
+.plate-title { display: grid; justify-items: center; gap: 14px; text-align: center; padding: 10px 26px 26px; }
+.plate-title::before { content: ""; position: absolute; z-index: -1; inset: 12% -12% -8%; background: radial-gradient(closest-side, rgb(246 232 199 / .98) 58%, rgb(246 232 199 / .82) 76%, transparent); }
+.compass { border-radius: 50%; box-shadow: 0 6px 16px rgb(50 25 10 / .5); }
+.plate-title .compass { width: clamp(130px, 15vw, 210px); height: auto; }
+.plate-title h1, .title-line h1 { font: 400 clamp(46px, 6vw, 88px)/.95 Fat, serif; letter-spacing: 0; text-transform: none; }
+.plate-title h1 small, .title-line h1 small { margin-bottom: 8px; color: #a91218; font: 700 clamp(20px, 2.1vw, 31px)/1.1 Bodoni, serif; }
+.plate-title p { max-width: 25em; } .plate-title .stamp { justify-self: center; background: #f6ecd2; }
+.taped { padding: 10px 10px 8px; background: #fbf4e1; transform: rotate(1.2deg); box-shadow: 0 2px 9px rgb(40 20 10 / .5); }
+.taped img { display: block; width: 100%; height: auto; } .taped figcaption { margin-top: 8px; color: #1d1410; }
+.taped::before, .taped::after { content: ""; position: absolute; top: -11px; left: -26px; width: 84px; height: 27px; background: rgb(214 190 130 / .84); transform: rotate(-38deg); } .taped::after { left: auto; right: -26px; transform: rotate(38deg); }
+.source { font: 500 14px/1.3 var(--font-label); }
+.title-line { display: grid; grid-template-columns: auto auto minmax(0, 28em); gap: 14px clamp(20px, 3vw, 44px); align-items: center; justify-content: space-between; padding: 24px clamp(24px, 4vw, 54px) 26px calc(clamp(20px, 3.2vw, 46px) + 26px); background: #e9d6a8 url(../img/atlas/parchment.webp) center / 100% 100%; }
+.title-line h1 { font-size: clamp(46px, 5vw, 72px); white-space: nowrap; }
+.title-line .compass { width: clamp(96px, 11vw, 158px); height: auto; }
+@media (max-width: 860px) {
+  .spread { grid-template-columns: minmax(0, 1fr); padding-right: 22px; gap: 30px; }
+  .plate-title { padding: 0 6px 10px; } .plate-title::before { inset: 27% -2% -3%; background: rgb(246 232 199 / .93); filter: blur(16px); }
+  .title-line { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding-right: 22px; }
+}
+
 /* Each city is a book: its own old map, aged, under a compass from a 1544 atlas. Sizes are in cqw, so a cover scales as one piece. */
 .library { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 34px); align-items: end; }
 .volume { container-type: inline-size; position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 2px 5px 5px 2px; background: #cdb483; color: #1d1410; text-align: center; text-decoration: none; box-shadow: 0 1px 2px rgb(40 20 10 / .5), 9px 12px 18px rgb(40 20 10 / .32); transition: transform .25s; }
@@ -129,9 +155,6 @@ h1 small { display: block; font-size: .46em; line-height: 1.3; }
 .lead-volume em { background: #c4161c; color: #fff; }
 @media (max-width: 1000px) { .library { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lead-volume { grid-area: auto / 1 / auto / -1; width: min(100%, 440px); justify-self: center; } }
 @media (max-width: 620px) { .library { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.landing .opening-sheet { position: relative; }
-.view img { width: 100%; }
-.landing .cartouche { left: auto; right: calc(var(--gutter) + 28px); top: 60px; width: min(480px, 42%); }
 .stamp { justify-self: start; padding: 5px 12px; border: 3px solid #c4161c; color: #c4161c; font: 800 17px/1.2 var(--font-label) !important; transform: rotate(-2deg); }
 .steps.three { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 
@@ -161,7 +184,6 @@ details p { padding: 0 0 16px; max-width: 38em; }
 
 /* ---------- The atlas page ---------- */
 .opening-sheet { padding: 26px var(--gutter) 0; max-width: 1480px; margin: 0 auto; display: grid; gap: 20px; }
-.title-line { display: grid; grid-template-columns: auto minmax(0, 32em); gap: 12px 48px; align-items: end; justify-content: space-between; }
 #welcome:empty { display: none; }
 #welcome { background: var(--panel); border: 3px solid var(--accent); padding: 20px 24px; display: grid; gap: 8px; }
 .access { font: 400 34px/1.1 var(--font-tall); letter-spacing: .05em; user-select: all; }
@@ -344,10 +366,9 @@ figcaption { margin-top: 9px; font: 500 14.5px/1.42 var(--font-label); }
 /* ---------- Phones and narrow windows ---------- */
 @media (max-width: 900px) {
   .cartouche { position: static; width: auto; margin: 0 0 22px; }
-  .landing .cartouche, .country .cartouche { width: auto; }
+  .country .cartouche { width: auto; }
   .hero { display: flex; flex-direction: column-reverse; padding-top: 22px; }
-  .view img { min-height: 300px; object-fit: cover; }
-  .shelf, .questions, .index-and-buy, .title-line, .opening, .getting-there, .sealed-case, .offer { grid-template-columns: minmax(0, 1fr); }
+  .shelf, .questions, .index-and-buy, .opening, .getting-there, .sealed-case, .offer { grid-template-columns: minmax(0, 1fr); }
   .opening .label, .opening .lead { grid-column: 1; grid-row: auto; }
   .lead.lead figure:not(.document) img { max-height: 420px; object-fit: cover; object-position: 50% 30%; }
   .index-and-buy aside { position: static; grid-row: 1; }
