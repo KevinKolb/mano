@@ -178,7 +178,7 @@ h1 small { display: block; font-size: .46em; line-height: 1.3; }
 .steps img { width: calc(100% + 44px); max-width: none; height: 190px; margin: -20px -22px 8px; object-fit: cover; border-bottom: var(--line); }
 .questions { grid-template-columns: 4fr 8fr; }
 details { border-top: var(--line); }
-details:last-child { border-bottom: var(--line); }
+details:last-child, details:has(+ details[hidden]:last-child) { border-bottom: var(--line); }
 summary { padding: 13px 0; font: 700 18px/1.3 var(--font-label); cursor: pointer; }
 details p { padding: 0 0 16px; max-width: 38em; }
 
@@ -190,6 +190,8 @@ details p { padding: 0 0 16px; max-width: 38em; }
 .index-and-buy { grid-template-columns: minmax(0, 1fr) minmax(290px, 370px); gap: 32px 40px; align-items: start; }
 .index-and-buy > div { display: grid; gap: 22px; }
 .index-and-buy aside { position: sticky; top: 18px; }
+.index-and-buy:has(> aside[hidden]) { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 901px) { .index-and-buy:has(> aside[hidden]) .plates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .buy { display: grid; gap: 14px; padding: 22px 24px; background: var(--panel); border: 2px solid var(--rule); outline: 1px solid var(--rule); outline-offset: 4px; border-radius: var(--round, 0); }
 .joining { display: grid; gap: 10px; } .joining:empty { display: none; }
 .phones li { display: flex; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: var(--line); }

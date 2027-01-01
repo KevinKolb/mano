@@ -1,5 +1,9 @@
 // Every atlas for sale. The site and the server both read this file, so the price is set in one place.
 
+// Off: every case is open to anyone, and nothing on the site asks for money or a code. Turn it on once Stripe is set up,
+// and each atlas goes back to one free case with the rest sealed. The server reads it too. See "Going live" in README.md.
+export const SELLING = false;
+
 // How many phones one purchase opens, the buyer's included. how-it-works.html says it in words, and npm test checks that they agree.
 export const PHONES = 5;
 // How many times a full group can swap one phone for another.
@@ -11,7 +15,7 @@ export const MOVES = 5;
 //           The full list is at https://docs.stripe.com/tax/tax-codes
 // spot      where a stop's pin goes on the sheet, in the sheet's own pixels
 // area      all a sealed stop shows. Never put an answer or the exact place here: anyone can read this file
-// free      the stop anyone can play
+// free      the stop anyone can play while the others are for sale, and the only one that can be tried from home
 export const ATLASES = {
   "new-orleans": {
     name: "New Orleans",

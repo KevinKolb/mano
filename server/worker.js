@@ -1,17 +1,19 @@
 // The shop's server, for Cloudflare Workers. It does three things:
 //   POST /api/checkout  starts a Stripe payment and gives back the page to send the buyer to
 //   POST /api/unlock    checks a finished payment, or an access code, with Stripe, and hands the phone a pass
-//   GET  /paid/...      serves the sealed stops, only to a phone with a pass
+//   GET  /paid/...      serves the sealed stops, only to a phone with a pass. While SELLING is off in catalog.js, to anyone
 // Everything else comes straight from site/. Stripe keeps the access code with the payment, and group.js counts the
 // phones each code has opened.
 //
 // It needs one secret, STRIPE_SECRET_KEY. Use a test key (sk_test_ or rk_test_) until you're ready to take money.
-import { ATLASES, PHONES } from "../site/js/catalog.js";
+import { ATLASES, PHONES, SELLING } from "../site/js/catalog.js";
 export { Group } from "./group.js";
 
 const LETTERS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // no 0, 1, I or O, which look alike. 32 of them, so every byte maps evenly
 const PASS_DAYS = 90;   // then the page asks for a new pass by itself, and the payment is checked again
 const PHONE_DAYS = 400; // as long as browsers allow
+// env.SELLING is only for the tests, which check both settings.
+const selling = (env) => env.SELLING ?? SELLING;
 const encoder = new TextEncoder();
 
 class Refusal extends Error {
@@ -71,6 +73,7 @@ function newCode() {
 }
 
 async function checkout({ atlas }, url, env) {
+  if (!selling(env)) throw new Refusal(503, "Nothing is for sale yet. Every case is open.");
   const { name, price, taxCode, stops, page } = ATLASES[atlas];
   const code = newCode();
   const session = await stripe(env, "checkout/sessions", {
@@ -184,6 +187,7 @@ const hex = (bytes) => [...bytes].map((byte) => byte.toString(16).padStart(2, "0
 
 async function sealed(request, atlas, rest, env) {
   if (!Object.hasOwn(ATLASES, atlas || "")) throw new Refusal(404, "There’s nothing here.");
+  if (!selling(env)) return unsaved(await env.ASSETS.fetch(request));
   const phone = phoneOf(request);
   const pass = request.headers.get("Cookie")?.match(new RegExp(`(?:^|;\\s*)pass_${atlas}=(\\d+)\\.(MA-[A-Z0-9-]{12}|${TRIAL})\\.([0-9a-f]{64})(?:;|$)`));
   const mark = pass && Uint8Array.from(pass[3].match(/../g), (pair) => parseInt(pair, 16));
@@ -192,7 +196,11 @@ async function sealed(request, atlas, rest, env) {
   const group = good && (pass[2] === TRIAL ? { open: trying(env) } : await ask(env, pass[2], { action: "look", phone }));
   if (!group?.open) throw new Refusal(403, "This stop is sealed.");
   if (rest.join("/") === "phones") return json({ used: group.used, moves: group.moves, phones: group.phones });
-  const answer = await env.ASSETS.fetch(request);
+  return unsaved(await env.ASSETS.fetch(request));
+}
+
+// Nothing keeps a copy, so a stop that's open today can be sealed tomorrow.
+function unsaved(answer) {
   const open = new Response(answer.body, answer);
   open.headers.set("Cache-Control", "private, no-store");
   return open;

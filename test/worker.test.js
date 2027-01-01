@@ -28,7 +28,8 @@ const GROUPS = {
     return { fetch: (url, init) => (group.turn = (group.turn || Promise.resolve()).then(() => group.fetch(new Request(url, init)))) };
   },
 };
-const env = { GROUPS, STRIPE_SECRET_KEY: "sk_test_x", ASSETS: { fetch: async (request) => new Response(`file ${new URL(request.url).pathname}`) } };
+// The payment tests run with sales on, whatever catalog.js says today.
+const env = { SELLING: true, GROUPS, STRIPE_SECRET_KEY: "sk_test_x", ASSETS: { fetch: async (request) => new Response(`file ${new URL(request.url).pathname}`) } };
 const post = (path, body, headers = {}) => worker.fetch(new Request(SITE + path, { method: "POST", body: JSON.stringify(body), headers }), env);
 const get = (path, cookie) => worker.fetch(new Request(SITE + path, { headers: cookie ? { Cookie: cookie } : {} }), env);
 const cookies = (answer) => answer.headers.getSetCookie().map((line) => line.split(";")[0]).join("; ");
@@ -133,6 +134,19 @@ test("a code opens five phones, and buying doesn't use one up", async () => {
   }
   const { phones: last5 } = await (await post("/api/unlock", { atlas, code })).json();
   assert.equal((await post("/api/unlock", { atlas, code, drop: last5[0].number })).status, 409);
+});
+
+test("before sales start every stop is open and nothing can be bought", async () => {
+  for (const key of [undefined, "sk_test_x", "sk_live_x"]) {
+    const ask = (path, init) => worker.fetch(new Request(SITE + path, init), { ...env, SELLING: false, STRIPE_SECRET_KEY: key });
+    const open = await ask(PAID);
+    assert.equal(open.status, 200);
+    assert.match(open.headers.get("Cache-Control"), /no-store/);
+    last = null;
+    assert.equal((await ask("/api/checkout", { method: "POST", body: JSON.stringify({ atlas }) })).status, 503);
+    assert.equal(last, null);
+    assert.equal((await ask("/paid/nowhere/stops.json")).status, 404);
+  }
 });
 
 test("the How It Works page gives the same number of phones", async () => {

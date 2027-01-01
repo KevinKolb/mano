@@ -1,5 +1,5 @@
 // The atlas's own page: the sheet, the index of stops, the way to buy it, and the result.
-import { ATLASES, PHONES, gridOf } from "./catalog.js";
+import { ATLASES, PHONES, SELLING, gridOf } from "./catalog.js";
 import { eraFor, loadFonts } from "./eras.js";
 import { el, button } from "./dom.js";
 import { loadGame, clearGame, isClosed, isClean, caseTime, penalties, clockText } from "./game.js";
@@ -25,7 +25,7 @@ if (bought?.error) put("welcome", el("h2", {}, "I couldn’t open it yet"), el("
 const { node, locate } = drawSheet(atlas, { game, owned, label: "Map of all seven stops" });
 const said = el("p", { role: "status" });
 put("sheet", node, el("div", { className: "under" },
-  el("p", { className: "legend" }, el("span", { className: "pin open" }, "1"), " Open ", el("span", { className: "pin sealed" }, "2"), " Sealed ", el("span", { className: "pin closed" }, "3"), " Case closed"),
+  el("p", { className: "legend" }, el("span", { className: "pin open" }, "1"), " Open ", ...(owned ? [] : [el("span", { className: "pin sealed" }, "2"), " Sealed "]), el("span", { className: "pin closed" }, owned ? "2" : "3"), " Case closed"),
   button("Find me on the map", async () => { said.textContent = "Finding you…"; said.textContent = await locate(); }, true), said));
 
 const walkBox = makeWalk({ stops, covers: atlas.stops, city: atlas.name, solved: (key) => Boolean(game.log[key]?.parts[0]?.solved) }).box();
@@ -41,9 +41,11 @@ put("index", ...atlas.stops.map((stop, i) => {
     el("span", { className: "facts" }, `Stop ${i + 1}, ${stop.area}, square ${gridOf(atlas, stop.spot)}`), el("em", { className: "state" }, state)));
 }));
 
+document.getElementById("buy").hidden = !SELLING;
 const count = el("p", { className: "count" });
-if (owned && isBought(savedCode(ID))) groupOf(ID).then((group) => { if (group) count.textContent = `${group.used} of ${PHONES} phones opened`; });
-if (owned && !isBought(savedCode(ID))) put("buy", el("div", { className: "buy" }, el("h2", {}, "Open for testing"), el("p", {}, "You used a test code, so all seven cases are open on this phone. It stops working when sales start.")));
+if (SELLING && owned && isBought(savedCode(ID))) groupOf(ID).then((group) => { if (group) count.textContent = `${group.used} of ${PHONES} phones opened`; });
+if (!SELLING) put("buy");
+else if (owned && !isBought(savedCode(ID))) put("buy", el("div", { className: "buy" }, el("h2", {}, "Open for testing"), el("p", {}, "You used a test code, so all seven cases are open on this phone. It stops working when sales start.")));
 else if (owned) put("buy", el("div", { className: "buy" }, el("h2", {}, "You own this edition"), el("p", { className: "access" }, savedCode(ID)),
   el("p", {}, `This code opens it on up to ${PHONES} phones, yours included. Everyone plays their own game.`), count, shareButton(ID, savedCode(ID))));
 else put("buy", buyBox(ID));

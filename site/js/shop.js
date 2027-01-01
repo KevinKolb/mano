@@ -1,6 +1,6 @@
 // Buying an atlas, opening it with an access code, and fetching its stops.
 // The server in server/worker.js checks every payment with Stripe. Nothing here can open a paid stop by itself.
-import { ATLASES, PHONES, dollars } from "./catalog.js";
+import { ATLASES, PHONES, SELLING, dollars } from "./catalog.js";
 import { el, button } from "./dom.js";
 
 // Set only in the private preview, which has no server and takes no money.
@@ -18,7 +18,7 @@ async function post(path, body) {
   return data;
 }
 
-// The free stop, plus the paid ones if this phone has opened them.
+// The free stop, plus the paid ones if this phone has opened them or nothing is for sale yet.
 export async function loadStops(atlas) {
   const free = await fetch(`free/${atlas}.json`).then((answer) => answer.json());
   const paid = await loadPaid(atlas);
@@ -26,6 +26,7 @@ export async function loadStops(atlas) {
 }
 
 async function loadPaid(atlas) {
+  if (!SELLING) return fetch(`paid/${atlas}/stops.json`).then((answer) => answer.json());
   const code = savedCode(atlas);
   if (!code) return null;
   const get = async () => {

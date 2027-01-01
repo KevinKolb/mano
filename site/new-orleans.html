@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Murder Atlas: New Orleans</title>
-<meta name="description" content="Seven real New Orleans murders on one walkable map, 1834 to 2006. Play the first case free, then buy the atlas to open the rest.">
+<meta name="description" content="Seven real New Orleans murders on one walkable map, 1834 to 2006. Walk to each address and solve it with something that’s really there.">
 <link rel="icon" href="img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="css/atlas.css">
@@ -20,7 +20,7 @@
 </header>
 <main class="atlas-page">
   <section class="opening-sheet">
-    <div class="title-line"><i class="spine" aria-hidden="true"></i><img class="compass" src="img/atlas/compass.webp" alt="" width="520" height="520"><h1><small>The Murder Atlas</small> New Orleans</h1><p>Seven cases, 1834 to 2006. About 3 miles, or 65 minutes of walking, plus your time at the stops. The first case is free.</p></div>
+    <div class="title-line"><i class="spine" aria-hidden="true"></i><img class="compass" src="img/atlas/compass.webp" alt="" width="520" height="520"><h1><small>The Murder Atlas</small> New Orleans</h1><p>Seven cases, 1834 to 2006. About 3 miles, or 65 minutes of walking, plus your time at the stops. <span data-when="free">Every case is free for now.</span><span data-when="selling" hidden>The first case is free.</span></p></div>
     <div id="welcome" role="status"></div>
     <div id="sheet"></div>
     <section id="walk" class="console"></section>
@@ -28,7 +28,7 @@
   <section class="band" id="result" hidden></section>
   <section class="band index-and-buy">
     <div><h2>The seven stops</h2><ol class="plates" id="index"></ol></div>
-    <aside id="buy"></aside>
+    <aside id="buy" hidden></aside>
   </section>
 </main>
 <footer class="foot">
@@ -36,6 +36,7 @@
   <p>Stay on the sidewalk. These are real homes and businesses, and some of these people are still missed.</p>
   <p><a href="attributions.html#new-orleans">Attributions</a></p>
 </footer>
+<script type="module" src="js/selling.js"></script>
 <script type="module" src="js/atlas-page.js"></script>
 </body>
 </html>

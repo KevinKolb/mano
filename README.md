@@ -1,6 +1,6 @@
 # The Murder Atlas
 
-City atlases of real murders, solved on foot. New Orleans is the first. Each atlas has one free case, and a payment opens the rest.
+City atlases of real murders, solved on foot. New Orleans is the first. Every case is free and open for now. Once `SELLING` is on in `site/js/catalog.js`, each atlas has one free case and a payment opens the rest.
 
 ## What's here
 
@@ -24,11 +24,12 @@ City atlases of real murders, solved on foot. New Orleans is the first. Each atl
 
 ## Put it online
 
-It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never publish `site/` with GitHub Pages or any plain file host: that would give the sealed stops away.**
+It needs Cloudflare Workers, because GitHub Pages can't check a payment. Even while everything is free, **never publish `site/` with GitHub Pages or any plain file host: the stops there couldn't be sealed again once sales start.**
 
 1. In Cloudflare, make a Worker from this repository. Call it `murder-atlas`, to match `wrangler.jsonc`, and set the Git branch to `atlas-store`.
-2. Add the secret `STRIPE_SECRET_KEY` to the Worker. Start with a test key.
-   Before Stripe is set up, the code `KK` opens everything. It comes from `TRY_CODE` in `wrangler.jsonc`, and the server ignores it once the key is a live one. Delete that line when you go live.
+   That's all it takes while everything is free. The rest is for selling.
+2. Add the secret `STRIPE_SECRET_KEY` to the Worker, starting with a test key, and set `SELLING` to `true` in `site/js/catalog.js`. That one line brings back the price, the Buy button, the codes, the sealed stops and the wording on `how-it-works.html`.
+   Until the key is a live one, the code `KK` also opens everything. It comes from `TRY_CODE` in `wrangler.jsonc`, and the server ignores it once the key is a live one. Delete that line when you go live.
 3. Make this repository private before selling. The sealed stops and their answers are in it.
 4. In Stripe, turn on emailed receipts for successful payments. The buyer's access code is on the receipt. Fill in a support email under your business details too, because a player whose code has run out of swaps is told to write to the address on the receipt.
 5. In Stripe, fill in the head office under Tax settings, and add a registration for each state where you collect. Stripe adds no tax anywhere else. Do this in the sandbox and again in live mode, because neither copies the other.
@@ -37,6 +38,7 @@ It needs Cloudflare Workers, because GitHub Pages can't check a payment. **Never
 
 ## Change things
 
+- **Free or for sale:** `SELLING` in `site/js/catalog.js`. Wording that depends on it is marked `data-when="free"` or `data-when="selling"` in the pages, and `js/selling.js` picks.
 - **Price:** `price` in `site/js/catalog.js`, in cents. The page and the server both use it.
 - **Phones per code:** `PHONES` in `site/js/catalog.js`, now 5, and the words on `how-it-works.html`. `MOVES` is how often a full code can swap a phone.
 - **New stop:** add it to `catalog.js` with a pin, and its case to `site/paid/<atlas>/stops.json`. The voice is always one investigator talking to another, in the words of the stop's own year, including `talk`, which answers a wrong guess. The investigator knows nothing after that year. Today's signs, streets and later events belong to the time machine: `directions`, each part's `machine`, `nudge` and `onsite`, and `closing.machine`. Rules are in the Director's Notes.

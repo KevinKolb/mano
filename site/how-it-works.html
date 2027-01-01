@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How it works | The Murder Atlas</title>
-<meta name="description" content="What you need to walk a Murder Atlas edition: your phone, headphones, location, and how to share one code with your group.">
+<meta name="description" content="What you need to walk a Murder Atlas edition: your phone, headphones, location, and how to play with other people.">
 <link rel="icon" href="img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="css/atlas.css">
@@ -20,9 +20,12 @@
     <h1>How it works</h1>
     <p class="lede">You walk to where it happened, read the file and solve it with something that’s really there. In the story you’re a time traveler and your phone is the time machine. This page is the manual.</p>
     <ol class="steps">
-      <li><h3>Pick a city</h3><p>Each city is its own edition, and one case in it is free. Play that first and see if you like the work.</p></li>
-      <li><h3>Buy it once</h3><p>You pay on Stripe and get a code. The code is on your receipt too.</p></li>
-      <li><h3>Send the code around</h3><p>It opens the edition on up to five phones, yours included.</p></li>
+      <li data-when="free"><h3>Pick a city</h3><p>Each city is its own edition. Every case that’s open is free for now, with nothing to buy and no code to type.</p></li>
+      <li data-when="selling" hidden><h3>Pick a city</h3><p>Each city is its own edition, and one case in it is free. Play that first and see if you like the work.</p></li>
+      <li data-when="free"><h3>Open it on your phone</h3><p>The edition’s page has the map and all its stops.</p></li>
+      <li data-when="selling" hidden><h3>Buy it once</h3><p>You pay on Stripe and get a code. The code is on your receipt too.</p></li>
+      <li data-when="free"><h3>Bring people</h3><p>Send them the edition’s address. Everyone plays on their own phone.</p></li>
+      <li data-when="selling" hidden><h3>Send the code around</h3><p>It opens the edition on up to five phones, yours included.</p></li>
       <li><h3>Walk it</h3><p>Take the stops in any order. Your phone keeps your place, so you can stop for lunch.</p></li>
     </ol>
   </section>
@@ -30,7 +33,7 @@
   <section class="band questions">
     <h2>Before you leave</h2>
     <ul class="checks">
-      <li><h3>Be in the city</h3><p>The puzzles use street tiles, plaques and monuments, so you have to be standing there. Only the free case can be tried from home.</p></li>
+      <li><h3>Be in the city</h3><p>The puzzles use street tiles, plaques and monuments, so you have to be standing there. Only one case in each edition can be tried from home.</p></li>
       <li><h3>A phone with a full battery</h3><p>An iPhone or Android phone with an up-to-date browser. There’s no app to install and no account to make. Bring a spare battery if you have one.</p></li>
       <li><h3>A signal</h3><p>The cases load over the internet as you open them.</p></li>
       <li><h3>Location turned on</h3><p>It tells the map where you’re standing, and starts a stop’s sound when you get there. Tap “Play the sound when I arrive” once, on the map or at any stop, and say yes when your phone asks. Turn on Precise Location for your browser. It can still be off by a block near tall buildings, so every stop has a play button that works anywhere. Your location stays on your phone, and we never see it.</p></li>
@@ -43,23 +46,27 @@
   <section class="band questions" id="group">
     <h2>Going with other people</h2>
     <ul class="checks">
-      <li><h3>One code, up to five phones</h3><p>Only one of you has to buy it. Send the others the code. They open the edition’s page, tap “I already have a code” and type it in.</p></li>
+      <li data-when="free"><h3>Everyone opens the same page</h3><p>Send the others the edition’s address. There’s no code, and no limit on how many of you can play.</p></li>
+      <li data-when="selling" hidden><h3>One code, up to five phones</h3><p>Only one of you has to buy it. Send the others the code. They open the edition’s page, tap “I already have a code” and type it in.</p></li>
       <li><h3>Everyone plays their own game</h3><p>The phones aren’t connected. Each one has its own answers, clock and score, so compare notes out loud or race each other.</p></li>
-      <li><h3>More than five of you</h3><p>Buy a second copy for the next five, or pair up and share phones.</p></li>
-      <li><h3>Two people on one phone</h3><p>Please don’t play it out loud on the street. Use a headphone splitter, which gives one phone two headphone jacks. Most new phones also need an adapter for the splitter. Many phones can play to two pairs of Bluetooth headphones at once instead. On an iPhone it’s called <a href="https://support.apple.com/102526">Share Audio</a>, and it takes AirPods or Beats. On Android it’s <a href="https://support.google.com/android/answer/16550669">audio sharing</a>, on phones and headphones that have it. Otherwise, put the code on a second phone.</p></li>
+      <li data-when="selling" hidden><h3>More than five of you</h3><p>Buy a second copy for the next five, or pair up and share phones.</p></li>
+      <li><h3>Two people on one phone</h3><p>Please don’t play it out loud on the street. Use a headphone splitter, which gives one phone two headphone jacks. Most new phones also need an adapter for the splitter. Many phones can play to two pairs of Bluetooth headphones at once instead. On an iPhone it’s called <a href="https://support.apple.com/102526">Share Audio</a>, and it takes AirPods or Beats. On Android it’s <a href="https://support.google.com/android/answer/16550669">audio sharing</a>, on phones and headphones that have it. Otherwise, open it on a second phone.</p></li>
     </ul>
   </section>
 
   <section class="band questions">
     <h2>The small print</h2>
     <div>
-      <details open><summary>What if I get a new phone?</summary><p>Type the code in on the new one. If all five places are taken, the page shows you the phones and lets you swap one out. A code can do that five times.</p></details>
-      <details><summary>Does buying it on my computer use up a phone?</summary><p>No. A place is used only when you open the edition on something. Buy it on the computer, then open it on the phone you’ll carry.</p></details>
-      <details><summary>What about private browsing?</summary><p>Don’t use it. A private window forgets it was ever here, so each new one counts as another phone. Clearing your browser’s data does the same.</p></details>
-      <details><summary>How long is my game saved?</summary><p>It’s saved in your phone’s browser, and only there. An iPhone can clear it if you don’t open the site for a week of using Safari. The code still works after that, but your answers and time would be gone.</p></details>
+      <details open data-when="free"><summary>What if I get a new phone?</summary><p>Open the edition on the new one. Your answers and time stay behind on the old one.</p></details>
+      <details open data-when="selling" hidden><summary>What if I get a new phone?</summary><p>Type the code in on the new one. If all five places are taken, the page shows you the phones and lets you swap one out. A code can do that five times.</p></details>
+      <details data-when="selling" hidden><summary>Does buying it on my computer use up a phone?</summary><p>No. A place is used only when you open the edition on something. Buy it on the computer, then open it on the phone you’ll carry.</p></details>
+      <details data-when="free"><summary>What about private browsing?</summary><p>Don’t use it. A private window forgets your game when you close it. Clearing your browser’s data does the same.</p></details>
+      <details data-when="selling" hidden><summary>What about private browsing?</summary><p>Don’t use it. A private window forgets it was ever here, so each new one counts as another phone. Clearing your browser’s data does the same.</p></details>
+      <details><summary>How long is my game saved?</summary><p>It’s saved in your phone’s browser, and only there. An iPhone can clear it if you don’t open the site for a week of using Safari. The cases will still open after that, but your answers and time would be gone.</p></details>
       <details><summary>What if a sign is gone?</summary><p>Tap “The sign is gone or blocked” and the time machine tells you what it said. It costs you no time.</p></details>
       <details><summary>Is it all right for kids?</summary><p>These are real killings, and some involve slavery and lynching. We tell them plainly and leave out the gore. You know your kids.</p></details>
-      <details><summary>What do you keep about me?</summary><p>Stripe handles the payment, so we never see your card number. For each code we keep the kind of phone that opened it and the days it was added and last used. That’s how we count to five.</p></details>
+      <details data-when="free"><summary>What do you keep about me?</summary><p>We don’t ask for your name, email or card. Your answers, your time and your location stay on your phone.</p></details>
+      <details data-when="selling" hidden><summary>What do you keep about me?</summary><p>Stripe handles the payment, so we never see your card number. For each code we keep the kind of phone that opened it and the days it was added and last used. That’s how we count to five.</p></details>
     </div>
   </section>
 </main>
@@ -69,5 +76,6 @@
   <p><a href="attributions.html">Attributions</a></p>
 </footer>
 <script src="js/city.js"></script>
+<script type="module" src="js/selling.js"></script>
 </body>
 </html>
