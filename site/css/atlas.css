@@ -312,9 +312,21 @@ figcaption { margin-top: 9px; font: 500 14.5px/1.42 var(--font-label); }
 .sealed-text .when { font: 400 calc(clamp(64px, 10vw, 140px) * var(--display-size))/.95 var(--font-display); color: var(--accent); }
 #books:empty { display: none; }
 
-.travel { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: #0d0b09; color: #f6efdc; transition: opacity .45s; }
-.travel b { font: 400 clamp(110px, 26vw, 340px)/1 Fat, serif; font-variant-numeric: tabular-nums; }
+.travel { position: fixed; inset: 0; z-index: 60; user-select: none; -webkit-user-select: none; display: grid; place-items: center; overflow: hidden; background: #0d0b09; color: #f6efdc; cursor: pointer; transition: opacity .45s; }
 .travel.gone { opacity: 0; pointer-events: none; }
+.travel > * { grid-area: 1 / 1; margin: 0; }
+.travel canvas { width: 100%; height: 100%; }
+.gate { --dial: min(74vw, 62vh, 560px); position: relative; display: grid; place-items: center; width: var(--dial); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #0d0b09 62%, rgb(13 11 9 / .55) 80%, transparent); }
+.gate b { font: 400 calc(var(--dial) * .27)/1 Fat, serif; font-variant-numeric: tabular-nums; }
+.gate i { position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(#e3b04b 0 .7deg, transparent .7deg 6deg); mask: radial-gradient(closest-side, transparent 91%, #000 91.5% 99%, transparent); }
+.gate i + i { inset: 7.5%; background: repeating-conic-gradient(#f6efdc 0 1.2deg, transparent 1.2deg 30deg); mask: radial-gradient(closest-side, transparent 88%, #000 88.5% 99%, transparent); }
+.travel .bound, .travel .skip { padding: 16px 44px; background: radial-gradient(closest-side, rgb(13 11 9 / .92) 55%, transparent); }
+.travel .bound { align-self: start; margin-top: 5vh; font: 600 18px/1.3 Archivo, sans-serif; text-align: center; text-shadow: 0 0 12px #0d0b09, 0 0 4px #0d0b09; } .travel .bound strong { display: block; color: #e3b04b; font: 400 clamp(28px, 5vw, 44px)/1.15 Stint, Rockwell, serif; }
+.travel .skip { align-self: end; margin-bottom: 2.5vh; font: 600 15px/1.3 Archivo, sans-serif; text-shadow: 0 0 8px #0d0b09, 0 0 3px #0d0b09; }
+.arrival { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; opacity: 0; }
+.arrival img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.arrival p { position: absolute; inset: auto 0 0; margin: 0; padding: 90px 20px 9vh; background: linear-gradient(transparent, rgb(13 11 9 / .88) 55%); font: 400 clamp(30px, 6vw, 62px)/1.1 Stint, Rockwell, serif; text-align: center; } .arrival b { display: block; color: #e3b04b; font: 400 1.5em/1.1 Fat, serif; }
+@keyframes step-in { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150vmax at var(--x) var(--y)); } }
 
 #eras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(370px, 100%), 1fr)); gap: 22px; }
 .specimen { display: grid; gap: 18px; align-content: start; justify-items: start; padding: 22px; background: var(--ground, var(--paper)); color: var(--ink); font-family: var(--font-body); }

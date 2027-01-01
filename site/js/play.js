@@ -1,6 +1,7 @@
 // One case, on clue.html#key. A sealed case shows its cover and how to buy the atlas.
 import { ATLASES, gridOf } from "./catalog.js";
-import { eraFor, loadFonts, travel } from "./eras.js";
+import { eraFor, loadFonts } from "./eras.js";
+import { travel } from "./trip.js";
 import { el, say, button, machine } from "./dom.js";
 import { PUZZLES, sameEntry } from "./puzzles.js";
 import { PENALTY, loadGame, saveGame, entryFor, penalties, caseTime, clockText, isClosed } from "./game.js";
