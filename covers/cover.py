@@ -13,6 +13,7 @@
 #   raw-bind  service:gmd:gmdatlases:98:68:72:06:98687206:ca000001   5,4,92,93
 # The wide maps on the city pages, each at size 2000, :
 #   wide-chi 11,33,79,32   wide-ny 1,7,60,88   wide-balt 6,26,80,64   wide-stl 3,16,94,66   wide-mem 3,20,94,66   wide-nat 4,34,56,27
+# New Orleans has a finished cover of its own (cutout.py), so its cover from here isn't used.
 # For a new city, add its map to C and a book in site/index.html, and credit it in site/attributions.html.
 import pathlib
 from PIL import Image,ImageChops,ImageDraw,ImageFilter,ImageEnhance

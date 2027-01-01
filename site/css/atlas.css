@@ -153,6 +153,11 @@ h1 small { display: block; font-size: .46em; line-height: 1.3; }
 .volume em::before, .volume em::after { content: ""; position: absolute; top: -1.4cqw; width: 9cqw; height: 4cqw; background: rgb(214 190 130 / .78); transform: rotate(-38deg); left: -4.5cqw; } .volume em::after { left: auto; right: -4.5cqw; top: auto; bottom: -1.4cqw; }
 .lead-volume { grid-area: span 2 / span 2; align-self: stretch; }
 .lead-volume em { background: #c4161c; color: #fff; }
+/* A cover that's a finished picture of a book, cut out by covers/cutout.py. Nothing is laid over it, so its label sits below. */
+.bound { display: grid; justify-items: center; align-content: center; gap: 5cqw; aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; }
+.bound::after { content: none; }
+.bound > * { position: relative; inset: auto; margin: 0; }
+.bound img { height: auto; filter: drop-shadow(0 1px 1px rgb(40 20 10 / .5)) drop-shadow(9px 12px 10px rgb(40 20 10 / .32)); }
 @media (max-width: 1000px) { .library { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lead-volume { grid-area: auto / 1 / auto / -1; width: min(100%, 440px); justify-self: center; } }
 @media (max-width: 620px) { .library { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .stamp { justify-self: start; padding: 5px 12px; border: 3px solid #c4161c; color: #c4161c; font: 800 17px/1.2 var(--font-label) !important; transform: rotate(-2deg); }
