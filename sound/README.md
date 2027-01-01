@@ -13,6 +13,12 @@
 
 A stop plays what its `sound` entry says, in `site/free/*.json` or `site/paid/*/stops.json`. `sound.solved` takes over once part 1 is solved. Never let the first sound give away an answer.
 
+## The time machine trip
+
+    python3 trip.py city ../site/sound/trip-city.mp3
+
+Also `again` (the same city a second time) and `stop` (before a stop opens). They need no recordings. Their timing and speed copy `site/js/trip.js`, so make all three again if that changes. `site/js/trip-sound.js` plays them.
+
 ## Starting when the player arrives
 
 Each stop's `arrive` entry has its place, `at` (latitude, longitude), and how many meters around it count, `within`. `site/js/fence.js` decides when someone has arrived, `site/js/walk.js` asks the phone for its location and starts the sound, and `test/fence.test.js` checks both the rules and that no two areas touch. The places come from historical marker listings, except Hennessy's, which comes from the old map pin and is only good to about a block. Check them all on the street.

@@ -7,7 +7,7 @@ import { PUZZLES, sameEntry } from "./puzzles.js";
 import { PENALTY, loadGame, saveGame, entryFor, penalties, caseTime, clockText, isClosed } from "./game.js";
 import { loadStops, buyBox } from "./shop.js";
 import { drawSheet } from "./sheet.js";
-import { soundFor } from "./sound.js";
+import { soundFor, playing } from "./sound.js";
 import { makeWalk } from "./walk.js";
 
 const ID = "new-orleans";
@@ -40,7 +40,7 @@ function open() {
     el("p", { className: "set" }, "Time machine set to ", el("b", {}, String(cover.year))), clock,
     el("a", { href: atlas.page }, `Return to ${new Date().getFullYear()}`));
   clock.replaceChildren();
-  travel(cover.year);
+  travel(cover.year, walk.on() && playing());
   if (stops[key]) showCase(stops[key], key, number);
   else { showSealed(cover, number); soundFor(null, false, walk.on()); }
   // The bookstore's list for this stop, when its script is on the page.

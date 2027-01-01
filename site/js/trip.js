@@ -1,8 +1,10 @@
 // The trip through time. Choosing an atlas plays the whole thing: step in, the dates fly by, land on the city's old view.
 // Opening a stop plays a short one. Every date goes by in the typeface and color of its own era, from ERAS in eras.js.
 // People who ask for less motion never see it, and a tap or a key skips it.
+// Its sound follows the timing here (js/trip-sound.js). If you change the timing, make the sounds again with sound/trip.py.
 import { ERAS, eraFor, loadFonts } from "./eras.js";
 import { el } from "./dom.js";
+import { readyTripSound, startTripSound, stopTripSound, soundSwitch } from "./trip-sound.js";
 
 const STILL = matchMedia("(prefers-reduced-motion: reduce)");
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -91,21 +93,26 @@ function tunnel(canvas, phone) {
 }
 
 // Runs one trip. `step` is the time to step in, `fly` the time in flight and `land` the time to arrive, in milliseconds.
-function ride({ year, step, fly, land, at, name, view, done }) {
+function ride({ year, step, fly, land, at, name, view, sound, done }) {
   loadPrint();
+  const started = performance.now();
+  if (sound) startTripSound(sound, started);
   const today = new Date().getFullYear(), total = step + fly + land;
   const canvas = el("canvas"), count = el("b", {}, String(today)), outer = el("i"), inner = el("i");
   const gate = el("div", { className: "gate" }, outer, inner, count);
   const arrival = view && el("div", { className: "arrival" }, el("img", { src: view, alt: "" }), el("p", {}, name, el("b", {}, String(year))));
-  const veil = el("div", { className: "travel", ariaHidden: "true" }, canvas, name && el("p", { className: "bound" }, "Time machine set for ", el("strong", {}, name)), gate, arrival, el("p", { className: "skip" }, "Tap to skip"));
+  const veil = el("div", { className: "travel" }, canvas, name && el("p", { className: "bound" }, "Time machine set for ", el("strong", {}, name)), gate, arrival, el("p", { className: "skip" }, "Tap to skip"));
+  for (const piece of veil.children) piece.ariaHidden = "true"; // all but the sound switch
+  if (sound) veil.append(soundSwitch(sound, started));
   let over = false, began = 0, last = 0, turned = 0;
-  const end = () => {
+  const end = (finished) => {
     if (over) return;
     over = true;
+    if (finished !== true) stopTripSound();
     removeEventListener("keydown", key, true);
     done(veil);
   };
-  const key = (event) => { if (!event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); end(); } };
+  const key = (event) => { if (event.key === "Tab" || event.target.closest?.(".hush")) return; if (!event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); end(); } };
   veil.addEventListener("click", end);
   addEventListener("keydown", key, true);
   if (at) { veil.style.setProperty("--x", `${at.x}px`); veil.style.setProperty("--y", `${at.y}px`); veil.style.animation = `step-in ${step}ms cubic-bezier(.5,0,.2,1) both`; }
@@ -128,24 +135,26 @@ function ride({ year, step, fly, land, at, name, view, done }) {
     gate.style.scale = 1 + (landed ** 2.2) * 7;
     gate.style.opacity = 1 - part(landed, .35, .9);
     if (arrival) { const seen = smooth(part(landed, .1, .75)); arrival.style.opacity = seen; arrival.firstChild.style.filter = `blur(${(1 - seen) * 18}px)`; arrival.firstChild.style.scale = 1.25 - seen * .25; }
-    if (time >= total) return end();
+    if (time >= total) return end(true);
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
-  setTimeout(end, total + 1200); // in case the tab was hidden
+  setTimeout(() => end(true), total + 1200); // in case the tab was hidden
 }
 
 // Before a stop opens: once per stop.
-export function travel(year) {
+// quiet: a stop's own music is already playing and stays on, so the trip makes no sound.
+export function travel(year, quiet = false) {
   if (STILL.matches) return;
   try { if (sessionStorage.getItem(`been-${year}`)) return; sessionStorage.setItem(`been-${year}`, 1); } catch { return; }
   loadFonts(...ERAS);
-  ride({ year, step: 150, fly: 1900, land: 550, done: (veil) => { veil.classList.add("gone"); setTimeout(() => veil.remove(), 500); } });
+  ride({ year, step: 150, fly: 1900, land: 550, sound: !quiet && "stop", done: (veil) => { veil.classList.add("gone"); setTimeout(() => veil.remove(), 500); } });
 }
 
 // From the home page into a city's atlas. The second time you choose the same city, it's quicker.
 export function rideOnChoosing(links) {
   let going = null;
+  if (!STILL.matches) readyTripSound("city", "again");
   for (const link of links) link.addEventListener("click", (event) => {
     if (going === link) return; // the trip is over, so let the link work
     if (going) return event.preventDefault();
@@ -158,9 +167,9 @@ export function rideOnChoosing(links) {
     const box = link.getBoundingClientRect();
     going = true;
     ride({ year: Number(book.dataset.year), name: book.dataset.name, view: book.dataset.view, at: { x: within(event.clientX || box.x + box.width / 2, innerWidth), y: within(event.clientY || box.y + box.height / 2, innerHeight) },
-      ...(again ? { step: 350, fly: 1000, land: 650 } : { step: 800, fly: 2900, land: 1100 }),
+      ...(again ? { step: 350, fly: 1000, land: 650, sound: "again" } : { step: 800, fly: 2900, land: 1100, sound: "city" }),
       done: () => { going = link; link.click(); } });
   });
   // Coming back with the Back button shows the page as it was left, so clear the trip away.
-  addEventListener("pageshow", () => { going = null; document.querySelector(".travel")?.remove(); });
+  addEventListener("pageshow", () => { going = null; stopTripSound(); document.querySelector(".travel")?.remove(); });
 }

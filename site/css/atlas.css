@@ -323,6 +323,7 @@ figcaption { margin-top: 9px; font: 500 14.5px/1.42 var(--font-label); }
 .travel .bound, .travel .skip { padding: 16px 44px; background: radial-gradient(closest-side, rgb(13 11 9 / .92) 55%, transparent); }
 .travel .bound { align-self: start; margin-top: 5vh; font: 600 18px/1.3 Archivo, sans-serif; text-align: center; text-shadow: 0 0 12px #0d0b09, 0 0 4px #0d0b09; } .travel .bound strong { display: block; color: #e3b04b; font: 400 clamp(28px, 5vw, 44px)/1.15 Stint, Rockwell, serif; }
 .travel .skip { align-self: end; margin-bottom: 2.5vh; font: 600 15px/1.3 Archivo, sans-serif; text-shadow: 0 0 8px #0d0b09, 0 0 3px #0d0b09; }
+.travel .hush { align-self: start; justify-self: end; z-index: 1; margin: max(10px, env(safe-area-inset-top)) 10px 0 0; min-height: 44px; padding: 8px 14px; border: 1px solid #e3b04b; border-radius: 0; background: rgb(13 11 9 / .8); color: #f6efdc; font: 600 14px/1.2 Archivo, sans-serif; cursor: pointer; } .travel .hush:focus-visible { outline: 3px solid #e3b04b; outline-offset: 2px; }
 .arrival { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; opacity: 0; }
 .arrival img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .arrival p { position: absolute; inset: auto 0 0; margin: 0; padding: 90px 20px 9vh; background: linear-gradient(transparent, rgb(13 11 9 / .88) 55%); font: 400 clamp(30px, 6vw, 62px)/1.1 Stint, Rockwell, serif; text-align: center; } .arrival b { display: block; color: #e3b04b; font: 400 1.5em/1.1 Fat, serif; }
