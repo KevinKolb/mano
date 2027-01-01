@@ -20,7 +20,7 @@ window.cityHere = () => (Object.hasOwn(CITIES, location.hash.slice(1)) ? locatio
       link(`${city}.html`, CITIES[city]),
       link(`how-it-works.html#${city}`, "How it works"),
       ...(WITH_BOOKS.includes(city) ? [link(`store.html#${city}`, "Books")] : []),
-      link("index.html#atlases", "All cities"));
+      link("cities.html", "All cities"));
     document.querySelectorAll('footer a[href="attributions.html"]').forEach((node) => { node.href = `attributions.html#${city}`; });
   }
   // Moving between the city version and the full one only changes the part after #, so draw the page again.

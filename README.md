@@ -5,7 +5,7 @@ City atlases of real murders, solved on foot. New Orleans is the first. Every ca
 ## What's here
 
 - `site/`: everything the browser gets
-  - `index.html` the storefront, `new-orleans.html` the atlas, `clue.html#key` one case, `store.html` the bookstore, `eras.html` the era library, `how-it-works.html` what players need and how sharing works
+  - `index.html` the front page, which welcomes the player and tells the time travel story, `cities.html` the map and books that lead into each city, `new-orleans.html` the atlas, `clue.html#key` one case, `store.html` the bookstore, `eras.html` the era library, `how-it-works.html` what players need and how sharing works
   - `chicago.html`, `new-york.html`, `baltimore.html`, `st-louis.html`, `memphis.html`, `natchez.html`: landing pages, with no cases yet
   - Each city keeps to itself: its menu, buttons, footer and books never lead into another city. The way out is "All cities", plus the note in an unfinished city that New Orleans is open. `js/city.js` gives the bookstore and attributions the menu of the city you came from
   - `js/catalog.js`: every atlas, its price, its stops and where their pins go. Anyone can read this file

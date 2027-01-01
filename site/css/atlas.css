@@ -163,6 +163,46 @@ h1 small { display: block; font-size: .46em; line-height: 1.3; }
 .stamp { justify-self: start; padding: 5px 12px; border: 3px solid #c4161c; color: #c4161c; font: 800 17px/1.2 var(--font-label) !important; transform: rotate(-2deg); }
 .steps.three { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 
+/* ---------- The front page: the time machine welcomes you ---------- */
+.splash .masthead { --panel: #0d0b09; --rule: #8a7650; --accent: #e3b04b; position: sticky; top: 0; z-index: 20; color: #f6efdc; border-bottom: 2px solid var(--rule); }
+.splash .masthead nav { align-items: center; }
+.splash .masthead a[href="cities.html"] { padding: 8px 18px; background: #e3b04b; color: #0d0b09; text-decoration: none; font-weight: 800; } .splash .masthead a[href="cities.html"]:hover { background: #f6efdc; }
+.splash { scroll-padding-top: 76px; }
+html:has(.splash) { scroll-padding-top: 76px; }
+.welcome { position: relative; display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 30px clamp(28px, 5vw, 80px); align-items: center; min-height: min(860px, calc(100svh - 62px)); padding: 48px max(var(--gutter), (100vw - 1380px) / 2); overflow: hidden; background: #0d0b09; color: #f6efdc; }
+.welcome canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.welcome::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(13 11 9 / .93) 30%, rgb(13 11 9 / .55) 52%, transparent 72%); }
+.welcome > :not(canvas) { z-index: 1; }
+.greeting { position: relative; display: grid; gap: 20px; }
+.greeting .title { font: 400 clamp(24px, 2.3vw, 34px)/1.15 var(--font-display); } .greeting .title b { font-weight: 400; } .greeting .title span { display: block; margin-top: 4px; color: #e3b04b; font: 400 clamp(21px, 1.8vw, 27px)/1.2 Script, cursive; }
+.greeting h1 { font: 400 clamp(50px, 7.4vw, 112px)/.95 Fat, serif; }
+.greeting > p:not(.title) { max-width: 29em; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.45; }
+.greeting .button, .departure .button { background: #e3b04b; border-color: #e3b04b; color: #0d0b09; } .greeting .button:hover { background: #f6efdc; border-color: #f6efdc; }
+.greeting :focus-visible, .splash .masthead :focus-visible { outline-color: #e3b04b; }
+.welcome .gate { --dial: min(36vw, 62svh, 500px); justify-self: center; }
+.welcome .hush { position: absolute; right: var(--gutter); bottom: 14px; margin: 0; }
+.briefing { grid-template-columns: 7fr 5fr; gap: 36px clamp(28px, 6vw, 96px); align-items: center; padding-top: clamp(50px, 6vw, 90px); }
+.briefing > div:first-child { display: grid; gap: 18px; } .briefing p { max-width: 36em; }
+.rules { counter-reset: rule; margin-top: 8px; }
+.rules li { counter-increment: rule; display: grid; grid-template-columns: 58px 1fr; padding: 14px 0 16px; border-top: var(--line); }
+.rules li::before { content: counter(rule); grid-row: span 2; color: var(--accent); font: 400 44px/1 Fat, serif; }
+.papers { position: relative; padding: 34px 34px 40px; background: #e9d6a8 url(../img/atlas/parchment.webp) center / 100% 100%; color: #1d1410; transform: rotate(1.4deg); box-shadow: 0 1px 2px rgb(40 20 10 / .5), 9px 12px 18px rgb(40 20 10 / .3); }
+.papers h3 { padding-bottom: 14px; border-bottom: 5px double #1d1410; font-size: 32px; text-align: center; }
+.papers dl div { display: grid; grid-template-columns: 7.2em 1fr; align-items: baseline; padding: 12px 0 9px; border-bottom: 1px solid #1d1410; }
+.papers dt { font: 600 15px/1.3 var(--font-label); } .papers dd { font: italic 400 25px/1.2 Bodoni, serif; }
+.papers .stamp { position: absolute; right: 26px; top: 47%; padding: 7px 15px; font-size: 21px !important; transform: rotate(-9deg); mix-blend-mode: multiply; }
+.departure { display: grid; gap: 16px; justify-items: center; margin-top: 30px; padding: clamp(56px, 8vw, 110px) var(--gutter); background: radial-gradient(ellipse 60% 90% at 50% 110%, rgb(227 176 75 / .3), transparent), #0d0b09; color: #f6efdc; text-align: center; }
+.departure h2 { font: 400 clamp(42px, 6vw, 84px)/1 Fat, serif; } .departure p { max-width: 30em; font-size: 21px; line-height: 1.45; } .departure strong { color: #e3b04b; }
+.departure + .foot { border-top: 0; }
+@media (max-width: 860px) {
+  .welcome { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 22px; padding-block: 26px 74px; }
+  .welcome::after { background: linear-gradient(rgb(13 11 9 / .1) 20%, rgb(13 11 9 / .88) 40%); }
+  .greeting { gap: 16px; } .greeting .title b { display: none; }
+  .welcome .gate { order: -1; --dial: min(56vw, 30svh); }
+  .briefing { grid-template-columns: minmax(0, 1fr); }
+  .papers { padding: 26px 22px 32px; } .papers dl div { grid-template-columns: 6.2em 1fr; } .papers dd { font-size: 22px; } .papers .stamp { top: auto; bottom: -14px; background: #f6ecd2; mix-blend-mode: normal; }
+}
+
 /* The stops as little covers, each in its own era */
 .plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 18px; }
 #index li:first-child { grid-column: 1 / -1; }
@@ -171,7 +211,7 @@ h1 small { display: block; font-size: .46em; line-height: 1.3; }
 .plate { display: grid; }
 .plate > * { display: flex; flex-direction: column; gap: 9px; min-height: 270px; padding: 18px 18px 16px; text-decoration: none; color: var(--ink); background: var(--ground, var(--paper)); border: 2px solid var(--rule); border-radius: var(--round, 0); font: 400 17px/1.4 var(--font-body); transition: transform .15s; }
 .plate a:hover { transform: translateY(-4px); }
-#years .plate > * { min-height: 150px; }
+#years .plate > * { min-height: 170px; }
 .plate .when { font: 400 calc(40px * var(--display-size))/1 var(--font-display); color: var(--accent); }
 .plate strong { font: 400 calc(25px * var(--display-size))/1.1 var(--font-display); text-transform: var(--display-case); text-wrap: balance; }
 .plate .facts { font: 500 14px/1.35 var(--font-label); }
@@ -350,7 +390,7 @@ figcaption { margin-top: 9px; font: 500 14.5px/1.42 var(--font-label); }
 .travel .bound, .travel .skip { padding: 16px 44px; background: radial-gradient(closest-side, rgb(13 11 9 / .92) 55%, transparent); }
 .travel .bound { align-self: start; margin-top: 5vh; font: 600 18px/1.3 Archivo, sans-serif; text-align: center; text-shadow: 0 0 12px #0d0b09, 0 0 4px #0d0b09; } .travel .bound strong { display: block; color: #e3b04b; font: 400 clamp(28px, 5vw, 44px)/1.15 Stint, Rockwell, serif; }
 .travel .skip { align-self: end; margin-bottom: 2.5vh; font: 600 15px/1.3 Archivo, sans-serif; text-shadow: 0 0 8px #0d0b09, 0 0 3px #0d0b09; }
-.travel .hush { align-self: start; justify-self: end; z-index: 1; margin: max(10px, env(safe-area-inset-top)) 10px 0 0; min-height: 44px; padding: 8px 14px; border: 1px solid #e3b04b; border-radius: 0; background: rgb(13 11 9 / .8); color: #f6efdc; font: 600 14px/1.2 Archivo, sans-serif; cursor: pointer; } .travel .hush:focus-visible { outline: 3px solid #e3b04b; outline-offset: 2px; }
+.hush { align-self: start; justify-self: end; z-index: 1; margin: max(10px, env(safe-area-inset-top)) 10px 0 0; min-height: 44px; padding: 8px 14px; border: 1px solid #e3b04b; border-radius: 0; background: rgb(13 11 9 / .8); color: #f6efdc; font: 600 14px/1.2 Archivo, sans-serif; cursor: pointer; } .hush:focus-visible { outline: 3px solid #e3b04b; outline-offset: 2px; }
 .arrival { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; opacity: 0; }
 .arrival img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .arrival p { position: absolute; inset: auto 0 0; margin: 0; padding: 90px 20px 9vh; background: linear-gradient(transparent, rgb(13 11 9 / .88) 55%); font: 400 clamp(30px, 6vw, 62px)/1.1 Stint, Rockwell, serif; text-align: center; } .arrival b { display: block; color: #e3b04b; font: 400 1.5em/1.1 Fat, serif; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Murder Atlas: Real cases, city by city</title>
-<meta name="description" content="You’re a time traveler disguised as an investigator. Real cases, city by city, solved on foot. New Orleans is open. Chicago, New York, Baltimore, St. Louis, Memphis and Natchez are on the way.">
+<meta name="description" content="Welcome, traveler. You’re a time traveler disguised as an investigator, and your phone is the time machine. Real cases, city by city, solved on foot.">
 <link rel="icon" href="img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="css/atlas.css">
@@ -12,55 +12,74 @@
 <link rel="stylesheet" href="css/machine.css">
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 </head>
-<body>
+<body class="splash">
 <header class="masthead">
   <a class="brand" href="index.html">The Murder Atlas</a>
-  <nav aria-label="Main"><a href="index.html#atlases">Cities</a><a href="how-it-works.html">How it works</a><a href="store.html">Books</a></nav>
+  <nav aria-label="Main"><a href="cities.html">Cities</a><a href="how-it-works.html">How it works</a><a href="store.html">Books</a></nav>
 </header>
-<main class="home">
-  <section class="hero country">
-    <figure class="sheet">
-      <div class="scroller"><div class="plane" id="country"><img src="img/atlas/america.webp" alt="Engraved 1849 map of the United States with a border of vines" width="2000" height="974">
-        <a class="city open" href="new-orleans.html" style="left:56.3%;top:80.2%" aria-label="New Orleans, open now">New Orleans</a>
-        <a class="city left" href="chicago.html" style="left:57.5%;top:49.3%" aria-label="Chicago, on the way">Chicago</a>
-        <a class="city left" href="st-louis.html" style="left:55.5%;top:57.8%" aria-label="St. Louis, on the way">St. Louis</a>
-        <a class="city left" href="memphis.html" style="left:56%;top:66.9%" aria-label="Memphis, on the way">Memphis</a>
-        <a class="city left" href="natchez.html" style="left:55%;top:75.6%" aria-label="Natchez, on the way">Natchez</a>
-        <a class="city" href="baltimore.html" style="left:68.6%;top:50.9%" aria-label="Baltimore, on the way">Baltimore</a>
-        <a class="city" href="new-york.html" style="left:70.6%;top:45.1%" aria-label="New York, on the way">New York</a>
-      </div></div>
-      <figcaption><span class="map-key">Red is open now. Black is on the way.</span> Colton’s Map of the United States, 1849. Library of Congress</figcaption>
-    </figure>
-    <div class="cartouche">
-      <h1>The Murder Atlas</h1>
-      <p class="tagline">Real cases, city by city</p>
-      <p>You’re a time traveler disguised as an investigator. Your phone is the time machine. Pick a city, go to where a murder happened, and solve it on foot.</p>
-      <div class="actions"><a class="button" href="#atlases">Pick a city</a></div>
+<main>
+  <section class="welcome">
+    <canvas id="drift" aria-hidden="true"></canvas>
+    <div class="greeting">
+      <p class="title"><b>The Murder Atlas</b> <span>Real cases, city by city</span></p>
+      <h1>Welcome, traveler</h1>
+      <p>The phone in your pocket is a time machine. It looks ordinary enough here. Where you’re going, keep it out of sight.</p>
+      <p>You’re going back to years when somebody was murdered and an investigator needed help. They’ll think you’re an investigator too. Let them.</p>
+      <div class="actions"><a class="button" href="#briefing">Read your briefing</a></div>
+    </div>
+    <div class="gate" id="dial" aria-hidden="true"><i></i><i></i><b>1834</b></div>
+    <button type="button" class="hush" id="still" hidden>Stop the dates</button>
+  </section>
+
+  <section class="band briefing" id="briefing">
+    <div>
+      <h2>First, who you are</h2>
+      <p class="lede">You’re a time traveler. Nobody you meet can know that, so you travel as an investigator who has come to help with the case.</p>
+      <p>It’s a good disguise. An investigator can walk up to a house, ask hard questions and read the file, and no one thinks twice. Keep to three rules and it will hold.</p>
+      <ol class="rules">
+        <li><h3>Don’t mention the phone</h3><p>They’ve never seen one, and you can’t explain it.</p></li>
+        <li><h3>Don’t say how it ends</h3><p>They only know their own year. What happens next isn’t yours to tell.</p></li>
+        <li><h3>Respect the dead</h3><p>These murders are real, and so are the people. Get it right for them.</p></li>
+      </ol>
+    </div>
+    <div class="papers">
+      <h3>Your papers</h3>
+      <dl>
+        <div><dt>Name</dt><dd>Your own</dd></div>
+        <div><dt>Occupation</dt><dd>Investigator</dd></div>
+        <div><dt>In truth</dt><dd>Time traveler</dd></div>
+        <div><dt>Carrying</dt><dd>One phone</dd></div>
+        <div><dt>Expected in</dt><dd>1834, 1883, 1890, 1900, 1918, 1927 and 2006</dd></div>
+      </dl>
+      <p class="stamp">Tell no one</p>
     </div>
   </section>
 
-  <section class="band" id="atlases">
-    <h2>The editions</h2>
-    <div class="library">
-      <a class="volume lead-volume bound" href="new-orleans.html" data-name="New Orleans" data-year="1845" data-view="img/atlas/sheet-aged.webp"><img src="img/atlas/book-new-orleans.webp" alt="The Murder Atlas: New Orleans. Seven cases, 1834 to 2006" width="986" height="1278"><em>Open now</em></a>
-      <a class="volume" href="chicago.html" data-name="Chicago" data-year="1871" data-view="img/atlas/map-chicago.webp"><img src="img/atlas/cover-chicago.webp" alt="Chicago in an 1871 map, with the district burned in the fire in red" width="800" height="1200"><i class="spine" aria-hidden="true">The Murder Atlas</i><span class="compass" aria-hidden="true"></span><strong><small>The Murder Atlas</small> Chicago</strong><em>On the way</em></a>
-      <a class="volume" href="new-york.html" data-name="New York" data-year="1865" data-view="img/atlas/map-new-york.webp"><img src="img/atlas/cover-new-york.webp" alt="Lower Manhattan in an 1865 map" width="800" height="1200"><i class="spine" aria-hidden="true">The Murder Atlas</i><span class="compass" aria-hidden="true"></span><strong><small>The Murder Atlas</small> New York</strong><em>On the way</em></a>
-      <a class="volume" href="baltimore.html" data-name="Baltimore" data-year="1836" data-view="img/atlas/map-baltimore.webp"><img src="img/atlas/cover-baltimore.webp" alt="Baltimore and its harbor in an 1836 map" width="800" height="1200"><i class="spine" aria-hidden="true">The Murder Atlas</i><span class="compass" aria-hidden="true"></span><strong><small>The Murder Atlas</small> Baltimore</strong><em>On the way</em></a>
-      <a class="volume" href="st-louis.html" data-name="St. Louis" data-year="1870" data-view="img/atlas/map-st-louis.webp"><img src="img/atlas/cover-st-louis.webp" alt="St. Louis in an 1870 map" width="800" height="1200"><i class="spine" aria-hidden="true">The Murder Atlas</i><span class="compass" aria-hidden="true"></span><strong><small>The Murder Atlas</small> St. Louis</strong><em>On the way</em></a>
-      <a class="volume" href="memphis.html" data-name="Memphis" data-year="1858" data-view="img/atlas/map-memphis.webp"><img src="img/atlas/cover-memphis.webp" alt="Memphis on the Mississippi in an 1858 map" width="800" height="1200"><i class="spine" aria-hidden="true">The Murder Atlas</i><span class="compass" aria-hidden="true"></span><strong><small>The Murder Atlas</small> Memphis</strong><em>On the way</em></a>
-      <a class="volume" href="natchez.html" data-name="Natchez" data-year="1886" data-view="img/atlas/map-natchez.webp"><img src="img/atlas/cover-natchez.webp" alt="Natchez in an 1886 map" width="800" height="1200"><i class="spine" aria-hidden="true">The Murder Atlas</i><span class="compass" aria-hidden="true"></span><strong><small>The Murder Atlas</small> Natchez</strong><em>On the way</em></a>
-    </div>
+  <section class="band">
+    <h2>They’ll talk to you like one of their own</h2>
+    <p class="lede">Every investigator speaks the way people did that year, and every page looks like something printed then. Here’s what you’ll hear.</p>
+    <ol class="plates" id="years"></ol>
+  </section>
+
+  <section class="band how">
+    <h2>How a trip goes</h2>
+    <ol class="steps">
+      <li><img src="img/royal-1920.webp" alt="Royal Street around 1920, with iron balconies and children in the road" style="object-position: 50% 62%"><h3>Stand where it happened</h3><p>The machine gives you an address in today’s city. You walk there.</p></li>
+      <li><img src="img/atlas/hospital-street.webp" alt="Old map of Hospital Street"><h3>Let the years go by</h3><p>Open the stop and the dates fly past until you’re in the year of the murder.</p></li>
+      <li><img src="img/teaser/axeman.webp" alt="Newspaper column headed That Ax-Man’s Letter" style="object-position: 40% 70%"><h3>Take the file</h3><p>The investigator tells you what they have: old maps, sworn statements, newspapers from the day.</p></li>
+      <li><img src="img/door.webp" alt="Engraved doorway on Royal Street" style="object-position: 50% 30%"><h3>Find what’s still there</h3><p>A sign, a plaque, a carved name. It stands in your time, not theirs, and the case needs it.</p></li>
+      <li><img src="img/teaser/hennessy.webp" alt="Drawing of a man firing a revolver in a dark street" style="object-position: 70% 60%"><h3>Close the case</h3><p>Sort what’s proved from what people only say. Then the machine tells you how it all turned out.</p></li>
+    </ol>
   </section>
 
   <section class="band disguise">
     <div>
-      <h2>Nobody there knows what you are</h2>
-      <p class="lede">In 1834, 1890 or 1927, the investigator on the case takes you for a colleague. They’ll brief you, show you the evidence and ask what you make of it. Don’t mention the phone.</p>
-      <p>The cases are real, and so are the places. You’ll need something that’s still standing there today, and only you can go and read it.</p>
+      <h2>Your time machine</h2>
+      <p class="lede">It’s the phone you already carry, and there’s no app to install.</p>
+      <p>The investigators know their own year. The machine knows yours. Between the two of them you’ll have what you need.</p>
+      <div class="actions"><a class="button quiet" href="how-it-works.html">Read the manual</a></div>
     </div>
     <div class="console">
-      <h2>Your time machine</h2>
-      <p>It’s the phone in your hand. There’s no app to install.</p>
       <ul class="dials-list">
         <li><h3>Sets the year</h3><p>Open a stop and it winds back to the year it happened.</p></li>
         <li><h3>Listens</h3><p>It plays the street and the music of that year, and can start when you arrive.</p></li>
@@ -72,21 +91,9 @@
     </div>
   </section>
 
-  <section class="band">
-    <h2>Every stop looks like its year</h2>
-    <p class="lede">Walk into 1834 and you get a broadside. Walk into 1927 and you get a tabloid.</p>
-    <ol class="plates" id="years"></ol>
-  </section>
-
-  <section class="band how">
-    <h2>How a case works</h2>
-    <ol class="steps">
-      <li><img src="img/atlas/hospital-street.webp" alt="Old map of Hospital Street"><h3>Go to the spot</h3><p>You get the address and the walk. Take the stops in order or any way you like.</p></li>
-      <li><img src="img/door.webp" alt="Engraved doorway on Royal Street" style="object-position: 50% 30%"><h3>Find what’s there</h3><p>A sign, a plaque, a carved name. You need it for the first puzzle, and you can’t look it up in the file.</p></li>
-      <li><img src="img/teaser/axeman.webp" alt="Newspaper column headed That Ax-Man’s Letter" style="object-position: 40% 70%"><h3>Work the evidence</h3><p>Old maps, sworn statements, newspapers from the day. Then sort what’s proved from what people only say.</p></li>
-      <li><img src="img/teaser/hennessy.webp" alt="Drawing of a man firing a revolver in a dark street" style="object-position: 70% 60%"><h3>Close the case</h3><p>The clock runs only while a case is open. Close them all to get your time and rank.</p></li>
-    </ol>
-    <div class="actions"><a class="button quiet" href="how-it-works.html">What you need to play</a></div>
+  <section class="departure">
+    <h2>You’re ready</h2>
+    <p>Open <strong>Cities</strong> at the top of the page and choose where you’re going. New Orleans is open now. Somebody there has been waiting since 1834.</p>
   </section>
 </main>
 <footer class="foot">

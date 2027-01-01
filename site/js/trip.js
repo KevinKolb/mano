@@ -33,7 +33,7 @@ function loadPrint() {
 // Draws the dates, the light and the newsprint rushing toward you.
 function tunnel(canvas, phone) {
   const pen = canvas.getContext("2d"), scale = Math.min(2, devicePixelRatio || 1);
-  const width = canvas.width = innerWidth * scale, height = canvas.height = innerHeight * scale;
+  const width = canvas.width = canvas.clientWidth * scale, height = canvas.height = canvas.clientHeight * scale;
   const reach = Math.hypot(width, height) / 2, small = Math.min(width, height);
   const lights = Array.from({ length: phone ? 70 : 130 }, () => ({ angle: Math.random() * 7, far: .1 + Math.random() * .9, off: .15 + Math.random() * .5 }));
   let dates = [], owed = 0, lastAngle = 0, way = 0;
@@ -151,7 +151,7 @@ export function travel(year, quiet = false) {
   ride({ year, step: 150, fly: 1900, land: 550, sound: !quiet && "stop", done: (veil) => { veil.classList.add("gone"); setTimeout(() => veil.remove(), 500); } });
 }
 
-// From the home page into a city's atlas. The second time you choose the same city, it's quicker.
+// From the Cities page into a city's atlas. The second time you choose the same city, it's quicker.
 export function rideOnChoosing(links) {
   let going = null;
   if (!STILL.matches) readyTripSound("city", "again");
@@ -172,4 +172,41 @@ export function rideOnChoosing(links) {
   });
   // Coming back with the Back button shows the page as it was left, so clear the trip away.
   addEventListener("pageshow", () => { going = null; stopTripSound(); document.querySelector(".travel")?.remove(); });
+}
+
+// The machine idling behind the welcome on the front page: dates drift by while the dial visits each year and rests there.
+// It waits while it's off screen. The button stops it, and it starts out stopped for people who ask for less motion.
+export function drift(canvas, dial, button, years) {
+  loadPrint();
+  const count = dial.querySelector("b"), [outer, inner] = dial.querySelectorAll("i");
+  const MOVE = 2.6, REST = 2.4;
+  let draw, wide = 0, clock = 0, turned = 0, last = 0, running = false, seen = true, stopped = STILL.matches;
+  const fit = () => { if (wide === canvas.clientWidth) return; wide = canvas.clientWidth; draw = tunnel(canvas, innerWidth < 700); if (!running) for (let i = 0; i < 90; i++) show(.05); };
+  function show(seconds) {
+    clock += seconds;
+    const leg = Math.floor(clock / (MOVE + REST)), from = leg ? years[(leg - 1) % years.length] : new Date().getFullYear(), to = years[leg % years.length];
+    const moved = part(clock % (MOVE + REST), 0, MOVE), here = Math.round(from + (to - from) * smooth(moved));
+    const speed = .13 + .5 * Math.sin(moved * Math.PI);
+    draw(here, speed, seconds);
+    if (count.textContent !== String(here)) count.textContent = here;
+    turned += speed * seconds;
+    outer.style.rotate = `${turned * -60}deg`;
+    inner.style.rotate = `${turned * 95}deg`;
+  }
+  const frame = (now) => {
+    running = seen && !stopped;
+    if (!running) return;
+    show(Math.min(.05, (now - (last || now)) / 1000));
+    last = now;
+    requestAnimationFrame(frame);
+  };
+  const go = () => { if (running || stopped || !seen) return; running = true; last = 0; requestAnimationFrame(frame); };
+  const label = () => { button.textContent = stopped ? "Start the dates" : "Stop the dates"; };
+  button.addEventListener("click", () => { stopped = !stopped; label(); go(); });
+  button.hidden = false;
+  label();
+  fit();
+  addEventListener("resize", fit);
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; go(); }).observe(canvas);
+  go();
 }
